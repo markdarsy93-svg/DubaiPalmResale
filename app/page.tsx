@@ -5,9 +5,9 @@ const services = [
   ["03", "Off-Market Access", "Private opportunities and carefully filtered stock through established relationships across Dubai's luxury property market."],
 ];
 const properties = [
-  ["Waterfront", "A life shaped by the water", "Palm Jumeirah · Palm Jebel Ali · Dubai Islands"],
-  ["Villas", "Space, privacy, distinction", "The Oasis · District One · Emirates Hills"],
-  ["New Releases", "Be first to what matters", "Priority access · Direct opportunities"],
+  ["Waterfront", "A life shaped by the water", "DAMAC Islands · Palm Jumeirah · Dubai Islands"],
+  ["Villas", "Space, privacy, distinction", "Jumeirah Golf Estates · The Heights · The Oasis"],
+  ["New Releases", "Be first to what matters", "Sobha Sanctuary · Cedarwood Estates · The Heights"],
 ];
 
 export default function Home() {
