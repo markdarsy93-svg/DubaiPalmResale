@@ -9,6 +9,15 @@ const properties = [
   ["Villas", "Space, privacy, distinction", "Jumeirah Golf Estates · The Heights · The Oasis"],
   ["New Releases", "Be first to what matters", "Sobha Sanctuary · Cedarwood Estates · The Heights"],
 ];
+const privateOpportunities = [
+  ["01", "Off-Market Villas", "Owner-direct and motivated-seller opportunities shared discreetly with qualified buyers."],
+  ["02", "Priority Launch Access", "Early registration, selected allocations and first-look access to sought-after new releases."],
+  ["03", "Preferred Terms", "Limited developer incentives, payment-plan advantages and private pricing when available."],
+];
+const developers = [
+  "EMAAR", "NAKHEEL", "MERAAS", "WASL", "BINGHATTI", "DAMAC",
+  "SOBHA REALTY", "ELLINGTON", "SELECT GROUP", "ALDAR", "OMNIYAT", "DUBAI PROPERTIES",
+];
 
 export default function Home() {
   return <main>
@@ -16,7 +25,7 @@ export default function Home() {
       <div className="shade" />
       <nav className="nav shell">
         <a className="brand" href="#home"><b>M<span>&amp;</span>A</b><i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i></a>
-        <div className="links"><a href="#expertise">Expertise</a><a href="#collections">Collections</a><a href="#about">About</a></div>
+        <div className="links"><a href="#expertise">Expertise</a><a href="#collections">Collections</a><a href="#private-list">Private List</a><a href="#about">About</a></div>
         <a className="navCta" href="#contact">Private consultation <Arrow /></a>
       </nav>
       <div className="heroBody shell">
@@ -38,6 +47,21 @@ export default function Home() {
     <section className="collections section" id="collections">
       <header className="sectionHead shell"><div><p className="eyebrow">Curated for you</p><h2>Discover Dubai,<br />exceptionally.</h2></div><p>Not more property. Better property.<br />A focused selection for how you want to live.</p></header>
       <div className="cards shell">{properties.map(([type,title,sub],i)=><article className={`card card${i}`} key={type}><div><p>{type}</p><h3>{title}</h3><span>{sub}</span><a href="#contact"><Arrow /></a></div></article>)}</div>
+    </section>
+
+    <section className="privateList section" id="private-list">
+      <div className="shell privateIntro">
+        <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>
+        <div><p>Some of Dubai's most compelling opportunities never need a public listing. We privately match qualified clients with selected inventory and time-sensitive terms.</p><a className="button ghost" href="#contact">Request today's private list <Arrow /></a></div>
+      </div>
+      <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}><Arrow /></a></article>)}</div>
+      <p className="shell availability">Inventory, pricing and incentives are subject to availability and confirmation at the time of enquiry.</p>
+    </section>
+
+    <section className="developers section">
+      <div className="shell developerHead"><div><p className="eyebrow">Developer network</p><h2>Access across the<br />UAE's leading names.</h2></div><p>From landmark master communities to design-led boutique residences, we source the right opportunity across the market.</p></div>
+      <div className="shell developerGrid">{developers.map((developer,i)=><div className={`devMark dev${i}`} key={developer}>{developer}</div>)}</div>
+      <p className="shell developerNote">Developer names and trademarks remain the property of their respective owners. Inclusion does not imply an exclusive partnership.</p>
     </section>
 
     <section className="about section" id="about">
