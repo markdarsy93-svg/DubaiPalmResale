@@ -13,8 +13,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mark & Alice | Dubai Private Property Advisory",
-  description: "Private access to Dubai's exceptional villas, waterfront residences and investment opportunities.",
+  metadataBase: new URL("https://mark-and-alice.markdarsy93.chatgpt.site"),
+  title: "Mark & Alice | Dubai Luxury Villa & Property Advisory",
+  description: "Private access to Dubai's exceptional villas, waterfront homes and new communities, including Palm Jumeirah, Palm Jebel Ali, The Oasis, Dubai Hills and Sobha Sanctuary.",
+  keywords: [
+    "Dubai luxury villas",
+    "Palm Jumeirah property",
+    "Palm Jebel Ali villas",
+    "Dubai Hills villas",
+    "Emirates Hills mansions",
+    "The Oasis Emaar",
+    "Sobha Sanctuary",
+    "Dubai property advisor",
+  ],
+  openGraph: {
+    title: "Mark & Alice | Dubai Private Property Advisory",
+    description: "A private route to landmark villas, waterfront homes and the communities shaping Dubai's next chapter.",
+    type: "website",
+    locale: "en_AE",
+  },
   other: {
     "codex-preview": "development",
   },
