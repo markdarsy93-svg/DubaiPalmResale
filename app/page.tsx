@@ -169,12 +169,28 @@ export default function Home() {
       <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}><Arrow /></a></article>)}</div>
     </section>
 
-    <section className="proofBand">
-      <div className="shell proofGrid">
-        <div><b>AED 200M+</b><span>Palm Jebel Ali sales</span></div>
-        <div><b>8+ years</b><span>Dubai real estate experience</span></div>
-        <div><b>1:1</b><span>Private client attention</span></div>
-        <div><b>A–Z</b><span>Acquisition to transfer</span></div>
+    <section className="advisorBios section" id="about" aria-labelledby="advisors-title">
+      <header className="shell biosHeading">
+        <div><p className="eyebrow">Your private advisors</p><h2 id="advisors-title">Two perspectives.<br /><em>One standard.</em></h2></div>
+        <p>Individual expertise, shared judgment and one clear commitment to the client's interests.</p>
+      </header>
+      <div className="shell bioGrid">
+        <article className="bioCard">
+          <div className="bioIdentity"><span>01 · Mark's bio</span><b>MD</b></div>
+          <h3>Mark Darsy</h3>
+          <h4>Senior Property Consultant · Dubai Villa Specialist</h4>
+          <p>With more than eight years in Dubai real estate, Mark specialises in secondary and off-plan villa communities. He combines market evidence, developer relationships and hands-on negotiation experience to help buyers identify the right property and sellers position it correctly.</p>
+          <p>His track record includes more than AED 200 million in Palm Jebel Ali sales, with transactions personally guided from valuation and negotiation through NOC, conveyancing and trustee-office transfer.</p>
+          <div className="bioProof"><span><b>8+ years</b>Dubai real estate</span><span><b>AED 200M+</b>Palm Jebel Ali sales</span><span><b>A–Z</b>Transaction guidance</span></div>
+        </article>
+        <article className="bioCard">
+          <div className="bioIdentity"><span>02 · Alice's bio</span><b>AA</b></div>
+          <h3>Alice Al Raheb</h3>
+          <h4>Dubai Property Consultant · Private Client Advisor</h4>
+          <p>With more than six years in Dubai residential sales, Alice brings a relationship-led approach to every client brief. She focuses on understanding lifestyle, investment priorities and timing before presenting a carefully considered shortlist.</p>
+          <p>Her strength is making complex decisions feel clear and organised, while ensuring buyers and investors remain informed, supported and personally looked after from the first conversation through completion.</p>
+          <div className="bioProof"><span><b>6+ years</b>Dubai real estate</span><span><b>1:1</b>Private client care</span><span><b>Clear</b>Buyer guidance</span></div>
+        </article>
       </div>
     </section>
 
@@ -189,7 +205,7 @@ export default function Home() {
       <div className="processGrid shell">{process.map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div>
     </section>
 
-    <section className="about section" id="about">
+    <section className="about section" id="our-approach">
       <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>Dubai · Advising globally</small></div></div>
       <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark's specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client's interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation <Arrow /></a></div>
     </section>

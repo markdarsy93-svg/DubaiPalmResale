@@ -131,12 +131,23 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .opportunityGrid small{color:#ffffff7e;font-size:11px;line-height:1.7}
 .opportunityGrid article>a{top:34px;bottom:auto}
 
-.proofBand{background:var(--gold);color:var(--ink)}
-.proofGrid{display:grid;grid-template-columns:repeat(4,1fr)}
-.proofGrid>div{min-height:178px;padding:42px 36px 36px 0;display:flex;flex-direction:column;justify-content:center}
-.proofGrid>div+div{padding-left:36px;border-left:1px solid #10221b35}
-.proofGrid b{font:400 31px Georgia}
-.proofGrid span{margin-top:13px;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
+.advisorBios{background:var(--gold);color:var(--ink)}
+.biosHeading{display:grid;grid-template-columns:1.2fr .8fr;gap:12vw;align-items:end;margin-bottom:62px}
+.biosHeading .eyebrow{color:#10221b99}
+.biosHeading h2 em{color:var(--ink);font-style:italic}
+.biosHeading>p{max-width:430px;margin:0;color:#10221baa;font:16px/1.8 Georgia,"Times New Roman",serif}
+.bioGrid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid #10221b46;border-left:1px solid #10221b46}
+.bioCard{min-height:630px;padding:48px 50px 46px;display:flex;flex-direction:column;border-right:1px solid #10221b46;border-bottom:1px solid #10221b46}
+.bioIdentity{display:flex;align-items:center;justify-content:space-between;margin-bottom:64px}
+.bioIdentity>span{font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+.bioIdentity>b{width:58px;height:58px;display:grid;place-items:center;border:1px solid #10221b59;border-radius:50%;font:400 17px Georgia}
+.bioCard h3{margin:0 0 11px;font:400 clamp(42px,4.2vw,62px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.bioCard h4{margin:0 0 31px;font-size:9px;font-weight:500;letter-spacing:.16em;line-height:1.6;text-transform:uppercase}
+.bioCard>p{max-width:600px;margin:0 0 17px;color:#10221bb5;font:15px/1.75 Georgia,"Times New Roman",serif}
+.bioProof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;padding-top:31px;border-top:1px solid #10221b46}
+.bioProof>span{padding-right:18px;font-size:7px;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
+.bioProof>span+span{padding-left:18px;border-left:1px solid #10221b46}
+.bioProof b{display:block;margin-bottom:8px;font:400 20px Georgia;letter-spacing:0;text-transform:none}
 
 .developers{background:var(--paper)}
 .developerHead{display:grid;grid-template-columns:1.2fr .8fr;gap:12vw;align-items:end;margin-bottom:66px}
@@ -214,7 +225,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .heroActions .button{width:100%}
   .heroRail{display:none}
   .marquee div{font-size:7px;letter-spacing:.16em}
-  .intro,.addressIntro,.privateIntro,.developerHead,.contactGrid{grid-template-columns:1fr;gap:48px}
+  .intro,.addressIntro,.privateIntro,.developerHead,.contactGrid,.biosHeading{grid-template-columns:1fr;gap:48px}
   .copy{padding-top:0}
   .services,.opportunityGrid{grid-template-columns:1fr}
   .services article,.services article+article{padding:40px 0;border-left:0}
@@ -233,11 +244,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .opportunityGrid article,.opportunityGrid article+article{min-height:245px;padding:32px 0;border-left:0}
   .opportunityGrid article+article{border-top:1px solid #ffffff2b}
   .opportunityGrid article+article>div{left:0}
-  .proofGrid{grid-template-columns:repeat(2,1fr)}
-  .proofGrid>div{min-height:145px;padding:30px 20px 30px 0}
-  .proofGrid>div+div{padding-left:20px}
-  .proofGrid>div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid #10221b35}
-  .proofGrid>div:nth-child(4){border-top:1px solid #10221b35}
+  .bioGrid{grid-template-columns:1fr}
+  .bioCard{min-height:610px;padding:38px 32px}
+  .bioIdentity{margin-bottom:48px}
   .developerGrid{grid-template-columns:repeat(2,1fr)}
   .devMark{height:105px;font-size:12px}
   .process{padding-top:0}
@@ -261,7 +270,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .heroBody{min-height:678px}
   .hero h1{font-size:51px}
   .community{padding:28px 24px}
-  .proofGrid b{font-size:24px}
+  .bioCard{min-height:auto}
+  .bioProof{grid-template-columns:1fr;margin-top:32px}
+  .bioProof>span{padding:13px 0}
+  .bioProof>span+span{padding-left:0;border-top:1px solid #10221b46;border-left:0}
   .footer{grid-template-columns:1fr}
   .footer>div{grid-column:auto}
 }
