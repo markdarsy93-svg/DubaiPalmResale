@@ -3,7 +3,7 @@ import { ServiceSlug, serviceNav, WHATSAPP, whatsappHref } from "../service-data
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
-const visibleServices = serviceNav.slice(0, 2);
+const visibleServices = serviceNav;
 
 export function SiteHeader({ current }: { current?: ServiceSlug }) {
   return <nav className="nav shell" aria-label="Primary navigation">

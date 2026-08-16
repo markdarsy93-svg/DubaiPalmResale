@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ServiceConfig, serviceNav, whatsappHref } from "../service-data";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
 
-const visibleServices = serviceNav.slice(0, 2);
+const visibleServices = serviceNav;
 
 export function ServicePage({ config }: { config: ServiceConfig }) {
   const related = visibleServices.filter((service)=>service.slug !== config.slug);

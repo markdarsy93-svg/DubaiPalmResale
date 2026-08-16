@@ -124,7 +124,7 @@ export default function Home() {
     <section className="serviceHub section" aria-labelledby="services-title">
       <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">Advice for every<br />property decision.</h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
       <div className="serviceHubGrid shell">
-        {serviceNav.slice(0,2).map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
+        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
       </div>
     </section>
 
@@ -209,7 +209,7 @@ export default function Home() {
       <form onSubmit={submitEnquiry}>
         <label>Full name<input name="name" placeholder="Your name" required /></label>
         <label>WhatsApp / phone<input name="phone" type="tel" placeholder="+971" /></label>
-        <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select an address</option>{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option><option>Selling my villa</option></select></label>
+        <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select a service or address</option>{serviceNav.map((service)=><option key={service.slug}>{service.label}</option>)}{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option></select></label>
         <label>Budget / asking price<input name="budget" placeholder="AED" /></label>
         <button className="button gold" type="submit">Continue on WhatsApp <Arrow /></button>
         <small>Your details are used only to respond to this enquiry.</small>
