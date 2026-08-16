@@ -38,8 +38,10 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .links a{position:relative}
 .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--gold);transition:right .3s ease}
 .links a:hover:after{right:0}
+.links a.active:after{right:0}
 .navCta{display:flex;align-items:center;gap:25px;padding:14px 0;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .navCta span{color:var(--gold)}
+.mobileMenu{display:none}
 .heroBody{min-height:calc(100svh - 100px);position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:30px 0 190px}
 .hero h1{max-width:1100px;margin:0 0 34px;font-size:clamp(64px,7.5vw,118px);line-height:.89}
 .lede{max-width:620px;margin:0 0 36px;color:#ffffffbd;font:17px/1.7 Georgia,"Times New Roman",serif}
@@ -73,6 +75,69 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .services article>span,.processGrid article>span{color:var(--gold);font:italic 13px Georgia}
 .services h3,.processGrid h3{margin:42px 0 18px;font:400 28px Georgia,"Times New Roman",serif}
 .services p,.processGrid p{margin:0;color:#66706b;font-size:12px;line-height:1.8}
+
+.serviceHub{background:var(--paper)}
+.serviceHubGrid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.serviceHubGrid>a{min-height:275px;padding:34px 34px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:start;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.serviceHubGrid>a:hover{background:var(--ink);color:#fff}
+.serviceHubGrid>a>span{color:var(--gold);font:italic 13px Georgia}
+.serviceHubGrid>a>div{align-self:end}
+.serviceHubGrid h3{margin:0 0 13px;font:400 38px Georgia,"Times New Roman",serif}
+.serviceHubGrid p{margin:0;color:#68716d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.serviceHubGrid>a:hover p{color:#ffffff78}
+.serviceHubGrid>a>span:last-child{align-self:end}
+
+.serviceHero{min-height:88svh;position:relative;overflow:hidden;color:#fff;background:#091b17 center/cover no-repeat}
+.serviceHero:after{content:"";position:absolute;right:-20vw;bottom:-42vw;width:72vw;height:72vw;border:1px solid #ffffff15;border-radius:50%;pointer-events:none}
+.service-buy{background-image:url("/hero-dubai-villa.png")}
+.service-sell{background-image:url("/hero-damac-villa.jpg")}
+.service-rent{background-image:url("/collection-villas.jpg")}
+.service-mortgage{background-image:url("/collection-new-releases.jpg")}
+.service-property-management{background-image:url("/collection-waterfront.jpg")}
+.service-snagging{background-image:url("/hero-damac-villa.jpg")}
+.serviceHeroBody{min-height:calc(88svh - 100px);position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:70px;padding:72px 0 95px}
+.serviceHeroBody>div:first-child{max-width:1000px}
+.serviceHeroBody h1{margin:0 0 34px;font-size:clamp(64px,7vw,108px);line-height:.9}
+.serviceHeroBody .lede{max-width:680px}
+.serviceStamp{width:122px;height:162px;padding:21px 19px;display:grid;grid-template-columns:1fr auto;align-content:space-between;border:1px solid #ffffff4a;background:#071b15a8;backdrop-filter:blur(14px)}
+.serviceStamp span{grid-column:1/-1;color:var(--gold-light);font:400 50px Georgia}
+.serviceStamp small{font-size:7px;letter-spacing:.18em;text-transform:uppercase}
+.serviceStamp b{font:400 10px Georgia}
+
+.serviceIntro{display:grid;grid-template-columns:1.14fr .86fr;gap:12vw;align-items:start}
+.serviceIntro h2{max-width:760px}
+.serviceIntro>div:last-child{padding-top:36px}
+.serviceIntro>div:last-child>p{margin:0;color:#52605a;font:17px/1.8 Georgia,"Times New Roman",serif}
+.serviceBenefits{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.serviceBenefits article{min-height:340px;padding:44px 44px 44px 0;display:flex;flex-direction:column}
+.serviceBenefits article+article{padding-left:44px;border-left:1px solid var(--line)}
+.serviceBenefits article>span{color:var(--gold);font:italic 13px Georgia}
+.serviceBenefits h3{margin:92px 0 18px;font:400 29px Georgia}
+.serviceBenefits p{margin:0;color:#68716d;font-size:12px;line-height:1.8}
+
+.serviceFocus{position:relative;overflow:hidden;background:var(--ink);color:#f5f0e7}
+.serviceFocus:before{content:"";position:absolute;top:-420px;right:-280px;width:760px;height:760px;border:1px solid #b99b692b;border-radius:50%}
+.focusHeader{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:12vw;align-items:end;margin-bottom:74px}
+.focusHeader>p{margin:0;color:#ffffff8a;font:16px/1.8 Georgia,"Times New Roman",serif}
+.focusGrid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff2b;border-left:1px solid #ffffff2b}
+.focusGrid>div{min-height:180px;padding:29px 30px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #ffffff2b;border-bottom:1px solid #ffffff2b}
+.focusGrid span{color:var(--gold);font:italic 12px Georgia}
+.focusGrid p{margin:0;max-width:300px;color:#ffffffc1;font:17px/1.4 Georgia,"Times New Roman",serif}
+
+.serviceProcess{background:var(--paper)}
+.serviceNotice{margin-top:28px;color:#8b918d;font-size:8px;letter-spacing:.1em;line-height:1.7;text-transform:uppercase}
+.relatedServices{padding-top:0;background:var(--paper)}
+.relatedGrid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.relatedGrid>a{min-height:150px;padding:30px;display:grid;grid-template-columns:1fr auto;align-content:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.relatedGrid>a:hover{background:var(--ink);color:#fff}
+.relatedGrid>a>span:first-child{font:400 28px Georgia}
+.relatedGrid small{grid-column:1;color:#78817c;margin-top:10px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.relatedGrid>a>span:last-child{grid-column:2;grid-row:1/3;align-self:center}
+.serviceCta{position:relative;overflow:hidden;background:#2b241e;color:#fff}
+.serviceCta:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b241ef2,#2b241ebe),url("/hero-damac-villa.jpg") center/cover no-repeat;opacity:.5}
+.serviceCta>div{position:relative}
+.serviceCta h2{margin-bottom:28px}
+.serviceCta>div>p:not(.eyebrow){max-width:620px;margin:0 0 34px;color:#ffffff91;font:16px/1.8 Georgia,"Times New Roman",serif}
 
 .collections{background:var(--cream)}
 .sectionHead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:62px}
@@ -191,7 +256,7 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .contact form>small{grid-column:1/-1;color:#ffffff58;text-align:center}
 
 .footer{min-height:178px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:28px;color:#65706b;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.footer>div{display:flex;gap:18px}
+.footer>div{display:flex;flex-wrap:wrap;gap:18px}
 .footer>span{font-size:7px}
 .floatingCta{position:fixed;z-index:20;right:24px;bottom:24px;min-width:138px;height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gold);color:var(--ink);box-shadow:0 15px 45px #0004;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
 
@@ -215,6 +280,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .section{padding:82px 0}
   .nav{height:82px}
   .links{display:none}
+  .mobileMenu{display:block;position:relative;margin-left:auto}
+  .mobileMenu summary{list-style:none;padding:12px 14px;border:1px solid #ffffff45;color:#fff;font-size:8px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+  .mobileMenu summary::-webkit-details-marker{display:none}
+  .mobileMenu>div{width:270px;position:absolute;z-index:30;top:48px;right:0;padding:12px 18px;background:#10221bf5;border:1px solid #ffffff35;box-shadow:0 18px 45px #0006}
+  .mobileMenu>div a{min-height:46px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;color:#fff;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
   .navCta{font-size:0}
   .navCta span{font-size:16px}
   .hero{min-height:800px;background-position:68% center}
@@ -226,8 +296,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .heroRail{display:none}
   .marquee div{font-size:7px;letter-spacing:.16em}
   .intro,.addressIntro,.privateIntro,.developerHead,.contactGrid,.biosHeading{grid-template-columns:1fr;gap:48px}
+  .serviceIntro,.focusHeader{grid-template-columns:1fr;gap:48px}
+  .serviceIntro>div:last-child{padding-top:0}
+  .serviceHero{min-height:760px}
+  .serviceHeroBody{min-height:678px;grid-template-columns:1fr;padding:74px 0 90px}
+  .serviceHeroBody h1{font-size:clamp(52px,14vw,73px)}
+  .serviceStamp{display:none}
   .copy{padding-top:0}
   .services,.opportunityGrid{grid-template-columns:1fr}
+  .serviceHubGrid,.serviceBenefits,.focusGrid,.relatedGrid{grid-template-columns:1fr}
+  .serviceHubGrid>a{min-height:220px}
+  .serviceBenefits article,.serviceBenefits article+article{min-height:250px;padding:36px 0;border-left:0}
+  .serviceBenefits article+article{border-top:1px solid var(--line)}
+  .serviceBenefits h3{margin-top:55px}
+  .focusGrid>div{min-height:145px}
   .services article,.services article+article{padding:40px 0;border-left:0}
   .services article+article{border-top:1px solid var(--line)}
   .sectionHead{display:block}

@@ -1,16 +1,9 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-
-const WHATSAPP = "https://wa.me/971585414999";
-
-const Arrow = () => <span aria-hidden="true">↗</span>;
-
-const services = [
-  ["01", "Private acquisition", "A discreet search across developer releases, genuine resale stock and opportunities that never reach the public market."],
-  ["02", "Villa intelligence", "Position, plot, view, payment status and long-term value assessed before a property reaches your shortlist."],
-  ["03", "End-to-end execution", "From first briefing and negotiation to NOC, trustee coordination and completion, every step stays personally managed."],
-];
+import Link from "next/link";
+import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { serviceNav, WHATSAPP } from "./service-data";
 
 const collections = [
   {
@@ -102,11 +95,7 @@ export default function Home() {
   return <main>
     <section className="hero" id="home">
       <div className="shade" />
-      <nav className="nav shell" aria-label="Primary navigation">
-        <a className="brand" href="#home" aria-label="Mark and Alice home"><b>M<span>&amp;</span>A</b><i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i></a>
-        <div className="links"><a href="#addresses">Addresses</a><a href="#private-list">Private list</a><a href="#expertise">Expertise</a><a href="#about">About</a></div>
-        <a className="navCta" href="#contact">Private consultation <Arrow /></a>
-      </nav>
+      <SiteHeader />
 
       <div className="heroBody shell">
         <p className="eyebrow light">Dubai · Private Property Advisory</p>
@@ -132,7 +121,12 @@ export default function Home() {
       <div className="copy"><p>We advise buyers, investors and owners across Dubai's most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice <Arrow /></a></div>
     </section>
 
-    <section className="services shell" aria-label="Advisory services">{services.map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</section>
+    <section className="serviceHub section" aria-labelledby="services-title">
+      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">Advice for every<br />property decision.</h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
+      <div className="serviceHubGrid shell">
+        {serviceNav.slice(0,2).map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
+      </div>
+    </section>
 
     <section className="collections section">
       <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From established trophy addresses to the next generation of master communities.</p></header>
@@ -222,12 +216,7 @@ export default function Home() {
       </form>
     </div></section>
 
-    <footer className="footer shell">
-      <a className="brand" href="#home"><b>M<span>&amp;</span>A</b><i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i></a>
-      <p>Dubai, United Arab Emirates</p>
-      <div><a href="https://www.instagram.com/markdarsy_therealtor/" target="_blank" rel="noreferrer">Instagram</a><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a><a href="#contact">Contact</a></div>
-      <span>© 2026 Mark &amp; Alice</span>
-    </footer>
-    <a className="floatingCta" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like to discuss Dubai property opportunities.")}`} target="_blank" rel="noreferrer" aria-label="Contact Mark and Alice on WhatsApp"><span>WhatsApp</span><Arrow /></a>
+    <SiteFooter />
+    <FloatingWhatsapp />
   </main>;
 }
