@@ -101,8 +101,8 @@ export default function Home() {
 
       <div className="heroBody shell">
         <p className="eyebrow light">Dubai · Private Property Advisory</p>
-        <h1>Dubai's exceptional<br />addresses. <em>Curated.</em></h1>
-        <p className="lede">A private route to landmark villas, waterfront homes and the new communities shaping Dubai's next chapter.</p>
+        <h1>Dubai&apos;s exceptional<br />addresses. <em>Curated.</em></h1>
+        <p className="lede">A private route to landmark villas, waterfront homes and the new communities shaping Dubai&apos;s next chapter.</p>
         <div className="heroActions">
           <a className="button gold" href="#addresses">Explore the collection <Arrow /></a>
           <a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like to receive today's private Dubai property selection.")}`} target="_blank" rel="noreferrer">Request private list <Arrow /></a>
@@ -120,7 +120,7 @@ export default function Home() {
 
     <section className="intro section shell" id="expertise">
       <div><p className="eyebrow">A more considered standard</p><h2>Not more property.<br /><em>Better property.</em></h2></div>
-      <div className="copy"><p>We advise buyers, investors and owners across Dubai's most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice <Arrow /></a></div>
+      <div className="copy"><p>We advise buyers, investors and owners across Dubai&apos;s most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice <Arrow /></a></div>
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
@@ -160,7 +160,7 @@ export default function Home() {
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>
-        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`} target="_blank" rel="noreferrer">Request today's private list <Arrow /></a></div>
+        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`} target="_blank" rel="noreferrer">Request today&apos;s private list <Arrow /></a></div>
       </div>
       <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}><Arrow /></a></article>)}</div>
     </section>
@@ -168,11 +168,11 @@ export default function Home() {
     <section className="advisorBios section" id="about" aria-labelledby="advisors-title">
       <header className="shell biosHeading">
         <div><p className="eyebrow">Your private advisors</p><h2 id="advisors-title">Two perspectives.<br /><em>One standard.</em></h2></div>
-        <p>Individual expertise, shared judgment and one clear commitment to the client's interests.</p>
+        <p>Individual expertise, shared judgment and one clear commitment to the client&apos;s interests.</p>
       </header>
       <div className="shell bioGrid">
         <article className="bioCard">
-          <div className="bioIdentity"><span>01 · Mark's bio</span><b>MD</b></div>
+          <div className="bioIdentity"><span>01 · Mark&apos;s bio</span><b>MD</b></div>
           <h3>Mark Darsy</h3>
           <h4>Senior Property Consultant · Dubai Villa Specialist</h4>
           <p>With more than eight years in Dubai real estate, Mark specialises in secondary and off-plan villa communities. He combines market evidence, developer relationships and hands-on negotiation experience to help buyers identify the right property and sellers position it correctly.</p>
@@ -180,7 +180,7 @@ export default function Home() {
           <div className="bioProof"><span><b>8+ years</b>Dubai real estate</span><span><b>AED 200M+</b>Palm Jebel Ali sales</span><span><b>A–Z</b>Transaction guidance</span></div>
         </article>
         <article className="bioCard">
-          <div className="bioIdentity"><span>02 · Alice's bio</span><b>AA</b></div>
+          <div className="bioIdentity"><span>02 · Alice&apos;s bio</span><b>AA</b></div>
           <h3>Alice Al Raheb</h3>
           <h4>Dubai Property Consultant · Private Client Advisor</h4>
           <p>With more than six years in Dubai residential sales, Alice brings a relationship-led approach to every client brief. She focuses on understanding lifestyle, investment priorities and timing before presenting a carefully considered shortlist.</p>
@@ -191,7 +191,7 @@ export default function Home() {
     </section>
 
     <section className="developers section">
-      <div className="shell developerHead"><div><p className="eyebrow">Developer network</p><h2>Access across the<br />UAE's leading names.</h2></div><p>We compare the market across master developers and design-led brands, then select the opportunity that best fits your brief.</p></div>
+      <div className="shell developerHead"><div><p className="eyebrow">Developer network</p><h2>Access across the<br />UAE&apos;s leading names.</h2></div><p>We compare the market across master developers and design-led brands, then select the opportunity that best fits your brief.</p></div>
       <div className="shell developerGrid">{developers.map((developer,i)=><div className={`devMark dev${i}`} key={developer}>{developer}</div>)}</div>
       <p className="shell developerNote">Developer names and trademarks remain the property of their respective owners. Inclusion does not imply an exclusive partnership.</p>
     </section>
@@ -203,7 +203,7 @@ export default function Home() {
 
     <section className="about section" id="our-approach">
       <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>Dubai · Advising globally</small></div></div>
-      <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark's specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client's interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation <Arrow /></a></div>
+      <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark&apos;s specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client&apos;s interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation <Arrow /></a></div>
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">

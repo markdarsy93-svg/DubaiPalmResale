@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
+import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
 
 const GOOGLE_ANALYTICS_ID = "G-SX0TWE0JS4";
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     description: "Private access to Dubai villas, waterfront homes and landmark communities.",
     images: ["/hero-dubai-villa.png"],
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: languageAlternates() },
   robots: { index: true, follow: true },
   icons: {
     icon: "/favicon.svg",
@@ -64,6 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="codex-preview" content="development" />
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}

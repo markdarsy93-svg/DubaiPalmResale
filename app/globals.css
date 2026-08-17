@@ -42,6 +42,27 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .navCta{display:flex;align-items:center;gap:25px;padding:14px 0;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .navCta span{color:var(--gold)}
 .mobileMenu{display:none}
+.languageMenu{position:relative;flex:0 0 auto}
+.languageMenu summary{list-style:none;min-width:42px;padding:10px 9px;border:1px solid #ffffff45;color:#fff;text-align:center;font-size:8px;letter-spacing:.12em;cursor:pointer}
+.languageMenu summary::-webkit-details-marker{display:none}
+.languageMenu>div{min-width:150px;position:absolute;z-index:40;top:46px;right:0;padding:8px 14px;background:#10221bf8;border:1px solid #ffffff35;box-shadow:0 18px 45px #0006}
+.languageMenu a{min-height:36px;display:flex;align-items:center;color:#ffffffb8;border-bottom:1px solid #ffffff18;font-size:10px;letter-spacing:.06em}
+.languageMenu a:last-child{border-bottom:0}
+.languageMenu a.active{color:var(--gold-light)}
+.localizedPage[dir="rtl"]{text-align:right}
+.localizedPage[dir="rtl"] .languageMenu>div{right:auto;left:0}
+.localizedPage[dir="rtl"] .shade{background:linear-gradient(270deg,rgba(2,14,11,.93) 0%,rgba(2,14,11,.67) 43%,rgba(2,14,11,.13) 78%),linear-gradient(0deg,rgba(2,14,11,.76),transparent 58%)}
+.localizedPage[dir="rtl"] .directContact{padding-left:0;padding-right:19px;border-left:0;border-right:1px solid var(--gold)}
+.localizedPage[dir="rtl"] .collectionTop,.localizedPage[dir="rtl"] .collectionBottom{left:32px;right:32px}
+.localizedPage[dir="rtl"] .collectionBottom small{padding-right:0;padding-left:56px}
+.localizedPage[dir="rtl"] .collectionBottom a{right:auto;left:0}
+.localizedPage[dir="rtl"] .heroRail>div+div{border-left:0;border-right:1px solid #ffffff2d}
+.localizedPage[dir="rtl"] .opportunityGrid article+article{padding-left:0;padding-right:34px;border-left:0;border-right:1px solid #ffffff2b}
+.localizedPage[dir="rtl"] .opportunityGrid article>div{left:58px;right:0}
+.localizedPage[dir="rtl"] .opportunityGrid article+article>div{left:58px;right:34px}
+.localizedPage[dir="rtl"] .opportunityGrid article>a{right:auto;left:0}
+.localizedPage[lang="ar"] h1,.localizedPage[lang="ar"] h2,.localizedPage[lang="zh"] h1,.localizedPage[lang="zh"] h2{letter-spacing:0;line-height:1.08}
+.localizedPage[lang="ar"] .eyebrow,.localizedPage[lang="ar"] .button,.localizedPage[lang="ar"] .textLink,.localizedPage[lang="ar"] .community>a,.localizedPage[lang="zh"] .eyebrow,.localizedPage[lang="zh"] .button,.localizedPage[lang="zh"] .textLink,.localizedPage[lang="zh"] .community>a{letter-spacing:.08em;text-transform:none}
 .heroBody{min-height:calc(100svh - 100px);position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:30px 0 190px}
 .hero h1{max-width:1100px;margin:0 0 34px;font-size:clamp(64px,7.5vw,118px);line-height:.89}
 .lede{max-width:620px;margin:0 0 36px;color:#ffffffbd;font:17px/1.7 Georgia,"Times New Roman",serif}
@@ -265,7 +286,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:1050px){
   .shell{width:calc(100% - 56px)}
   .links{display:none}
-  .mobileMenu{display:block;position:relative;margin-left:auto}
+  .languageMenu{margin-inline-start:auto}
+  .mobileMenu{display:block;position:relative;margin-inline-start:0}
   .mobileMenu summary{list-style:none;padding:12px 14px;border:1px solid #ffffff45;color:#fff;font-size:8px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
   .mobileMenu summary::-webkit-details-marker{display:none}
   .mobileMenu>div{width:270px;position:absolute;z-index:30;top:48px;right:0;padding:12px 18px;background:#10221bf5;border:1px solid #ffffff35;box-shadow:0 18px 45px #0006}
@@ -326,6 +348,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .opportunityGrid article,.opportunityGrid article+article{min-height:245px;padding:32px 0;border-left:0}
   .opportunityGrid article+article{border-top:1px solid #ffffff2b}
   .opportunityGrid article+article>div{left:0}
+  .localizedPage[dir="rtl"] .opportunityGrid article,.localizedPage[dir="rtl"] .opportunityGrid article+article{padding:32px 0;border-right:0}
+  .localizedPage[dir="rtl"] .opportunityGrid article+article{border-top:1px solid #ffffff2b}
+  .localizedPage[dir="rtl"] .opportunityGrid article>div,.localizedPage[dir="rtl"] .opportunityGrid article+article>div{left:58px;right:0}
   .bioGrid{grid-template-columns:1fr}
   .bioCard{min-height:610px;padding:38px 32px}
   .bioIdentity{margin-bottom:48px}

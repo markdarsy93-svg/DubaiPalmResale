@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { ServiceConfig, serviceNav, whatsappHref } from "../service-data";
+import { localizedPath, localeDetails, type Locale } from "../i18n";
+import { serviceNavFor, serviceUi } from "../localized-service-data";
+import { ServiceConfig, whatsappHref } from "../service-data";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
 
-const visibleServices = serviceNav;
-
-export function ServicePage({ config }: { config: ServiceConfig }) {
+export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; locale?: Locale }) {
+  const visibleServices = serviceNavFor(locale);
+  const ui = serviceUi[locale];
   const related = visibleServices.filter((service)=>service.slug !== config.slug);
 
-  return <main className="servicePage">
+  return <main className="servicePage localizedPage" lang={locale} dir={localeDetails[locale].dir}>
     <section className={`serviceHero service-${config.slug}`}>
       <div className="shade" />
-      <SiteHeader current={config.slug} />
+      <SiteHeader current={config.slug} locale={locale} />
       <div className="serviceHeroBody shell">
         <div>
           <p className="eyebrow light">{config.eyebrow}</p>
@@ -18,16 +20,16 @@ export function ServicePage({ config }: { config: ServiceConfig }) {
           <p className="lede">{config.lede}</p>
           <div className="heroActions">
             <a className="button gold" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{config.cta} <Arrow /></a>
-            <a className="button ghost" href="#process">How it works <Arrow /></a>
+            <a className="button ghost" href="#process">{ui.how} <Arrow /></a>
           </div>
         </div>
-        <div className="serviceStamp"><span>{config.index}</span><small>Service</small><b>/ 06</b></div>
+        <div className="serviceStamp"><span>{config.index}</span><small>{ui.service}</small><b>/ 06</b></div>
       </div>
     </section>
 
     <section className="serviceIntro section shell">
-      <div><p className="eyebrow">A considered approach</p><h2>{config.introTitle}</h2></div>
-      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">Discuss your brief <Arrow /></a></div>
+      <div><p className="eyebrow">{ui.approach}</p><h2>{config.introTitle}</h2></div>
+      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{ui.discuss} <Arrow /></a></div>
     </section>
 
     <section className="serviceBenefits shell" aria-label={`${config.eyebrow} benefits`}>
@@ -45,28 +47,28 @@ export function ServicePage({ config }: { config: ServiceConfig }) {
     </section>
 
     <section className="serviceProcess section" id="process">
-      <header className="sectionHead shell"><div><p className="eyebrow">The process</p><h2>Clear from first brief<br />to the next step.</h2></div><p>One point of contact, a documented route forward and no unnecessary noise.</p></header>
+      <header className="sectionHead shell"><div><p className="eyebrow">{ui.process}</p><h2>{ui.processTitle}</h2></div><p>{ui.processCopy}</p></header>
       <div className="processGrid shell">{config.process.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
       {config.notice && <p className="serviceNotice shell">{config.notice}</p>}
     </section>
 
     {related.length > 0 && <section className="relatedServices section">
-      <header className="sectionHead shell"><div><p className="eyebrow">Continue your journey</p><h2>Related services.</h2></div><p>Explore the next part of your Dubai property decision.</p></header>
+      <header className="sectionHead shell"><div><p className="eyebrow">{ui.relatedEyebrow}</p><h2>{ui.relatedTitle}</h2></div><p>{ui.relatedCopy}</p></header>
       <div className="relatedGrid shell">
-        {related.map((service)=><Link href={`/${service.slug}`} key={service.slug}><span>{service.label}</span><small>{service.summary}</small><Arrow /></Link>)}
+        {related.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}><span>{service.label}</span><small>{service.summary}</small><Arrow /></Link>)}
       </div>
     </section>}
 
     <section className="serviceCta section">
       <div className="shell">
-        <p className="eyebrow light">Private consultation</p>
-        <h2>Tell us what<br /><em>you need.</em></h2>
-        <p>Share the property, objective, budget and timing. Mark and Alice will review the brief personally and respond with a clear next step.</p>
+        <p className="eyebrow light">{ui.consultation}</p>
+        <h2>{ui.tellUs}</h2>
+        <p>{ui.ctaCopy}</p>
         <a className="button gold" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{config.cta} <Arrow /></a>
       </div>
     </section>
 
-    <SiteFooter />
-    <FloatingWhatsapp message={config.whatsapp} />
+    <SiteFooter locale={locale} />
+    <FloatingWhatsapp message={config.whatsapp} locale={locale} />
   </main>;
 }

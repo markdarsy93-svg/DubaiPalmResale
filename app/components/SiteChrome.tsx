@@ -1,42 +1,72 @@
 import Link from "next/link";
-import { ServiceSlug, serviceNav, WHATSAPP, whatsappHref } from "../service-data";
+import { localeDetails, locales, localizedPath, type Locale } from "../i18n";
+import { serviceNavFor } from "../localized-service-data";
+import { ServiceSlug, WHATSAPP, whatsappHref } from "../service-data";
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
-const visibleServices = serviceNav;
+const chromeUi: Record<Locale, { menu: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
+  en: { menu: "Menu", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
+  ar: { menu: "القائمة", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس عبر واتساب" },
+  fr: { menu: "Menu", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice sur WhatsApp" },
+  ru: { menu: "Меню", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис в WhatsApp" },
+  zh: { menu: "菜单", communities: "社区", about: "关于我们", consultation: "私人咨询", location: "阿联酋迪拜", home: "Mark 与 Alice 首页", contact: "通过 WhatsApp 联系 Mark 与 Alice" },
+  tr: { menu: "Menü", communities: "Bölgeler", about: "Hakkımızda", consultation: "Özel danışmanlık", location: "Dubai, Birleşik Arap Emirlikleri", home: "Mark ve Alice ana sayfa", contact: "Mark ve Alice ile WhatsApp üzerinden iletişim" },
+};
 
-export function SiteHeader({ current }: { current?: ServiceSlug }) {
-  return <nav className="nav shell" aria-label="Primary navigation">
-    <Link className="brand" href="/" aria-label="Mark and Alice home">
+function LanguageSwitcher({ locale, current }: { locale: Locale; current?: ServiceSlug }) {
+  return <details className="languageMenu">
+    <summary aria-label="Select language">{localeDetails[locale].short}</summary>
+    <div>
+      {locales.map((item) => <Link
+        className={item === locale ? "active" : ""}
+        href={localizedPath(item, current)}
+        hrefLang={item}
+        lang={item}
+        key={item}
+      >{localeDetails[item].name}</Link>)}
+    </div>
+  </details>;
+}
+
+export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; locale?: Locale }) {
+  const visibleServices = serviceNavFor(locale);
+  const ui = chromeUi[locale];
+  const home = localizedPath(locale);
+  return <nav className="nav shell" aria-label={ui.menu}>
+    <Link className="brand" href={home} aria-label={ui.home}>
       <b>M<span>&amp;</span>A</b>
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
     </Link>
     <div className="links serviceLinks">
-      {visibleServices.map((service)=><Link className={current === service.slug ? "active" : ""} href={`/${service.slug}`} key={service.slug}>{service.label}</Link>)}
-      <Link href="/#addresses">Communities</Link>
-      <Link href="/#about">About</Link>
+      {visibleServices.map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      <Link href={`${home}#addresses`}>{ui.communities}</Link>
+      <Link href={`${home}#about`}>{ui.about}</Link>
     </div>
+    <LanguageSwitcher locale={locale} current={current} />
     <details className="mobileMenu">
-      <summary>Menu</summary>
+      <summary>{ui.menu}</summary>
       <div>
-        {visibleServices.map((service)=><Link href={`/${service.slug}`} key={service.slug}>{service.label}<Arrow /></Link>)}
-        <Link href="/#addresses">Communities<Arrow /></Link>
-        <Link href="/#about">About<Arrow /></Link>
+        {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}<Arrow /></Link>)}
+        <Link href={`${home}#addresses`}>{ui.communities}<Arrow /></Link>
+        <Link href={`${home}#about`}>{ui.about}<Arrow /></Link>
       </div>
     </details>
-    <Link className="navCta" href="/#contact">Private consultation <Arrow /></Link>
+    <Link className="navCta" href={`${home}#contact`}>{ui.consultation} <Arrow /></Link>
   </nav>;
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const visibleServices = serviceNavFor(locale);
+  const ui = chromeUi[locale];
   return <footer className="footer shell">
-    <Link className="brand" href="/">
+    <Link className="brand" href={localizedPath(locale)}>
       <b>M<span>&amp;</span>A</b>
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
     </Link>
-    <p>Dubai, United Arab Emirates</p>
+    <p>{ui.location}</p>
     <div>
-      {visibleServices.map((service)=><Link href={`/${service.slug}`} key={service.slug}>{service.label}</Link>)}
+      {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <a href="https://www.instagram.com/markdarsy_therealtor/" target="_blank" rel="noreferrer">Instagram</a>
       <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
     </div>
@@ -44,6 +74,6 @@ export function SiteFooter() {
   </footer>;
 }
 
-export function FloatingWhatsapp({ message = "Hello Mark & Alice, I would like to discuss Dubai property opportunities." }: { message?: string }) {
-  return <a className="floatingCta" href={whatsappHref(message)} target="_blank" rel="noreferrer" aria-label="Contact Mark and Alice on WhatsApp"><span>WhatsApp</span><Arrow /></a>;
+export function FloatingWhatsapp({ message = "Hello Mark & Alice, I would like to discuss Dubai property opportunities.", locale = "en" }: { message?: string; locale?: Locale }) {
+  return <a className="floatingCta" href={whatsappHref(message)} target="_blank" rel="noreferrer" aria-label={chromeUi[locale].contact}><span>WhatsApp</span><Arrow /></a>;
 }
