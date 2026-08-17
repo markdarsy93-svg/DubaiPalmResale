@@ -182,10 +182,11 @@ export default function Home() {
         <article className="bioCard">
           <div className="bioIdentity"><span>02 · Alice&apos;s bio</span><b>AA</b></div>
           <h3>Alice Al Raheb</h3>
-          <h4>Dubai Property Consultant · Private Client Advisor</h4>
-          <p>With more than six years in Dubai residential sales, Alice brings a relationship-led approach to every client brief. She focuses on understanding lifestyle, investment priorities and timing before presenting a carefully considered shortlist.</p>
-          <p>Her strength is making complex decisions feel clear and organised, while ensuring buyers and investors remain informed, supported and personally looked after from the first conversation through completion.</p>
-          <div className="bioProof"><span><b>6+ years</b>Dubai real estate</span><span><b>1:1</b>Private client care</span><span><b>Clear</b>Buyer guidance</span></div>
+          <h4>Dubai Property Associate Director · Private Client Advisor</h4>
+          <p>With over 10 years of experience in Dubai&apos;s real estate market, Alice Al Raheb specialises in advising private clients, investors and homeowners across some of the city&apos;s most sought-after residential opportunities.</p>
+          <p>Her approach is personal, strategic and relationship-led. By understanding each client&apos;s lifestyle, investment objectives and long-term priorities, Alice provides carefully selected opportunities tailored to their individual goals.</p>
+          <p>With extensive knowledge of Dubai&apos;s luxury, off-plan and investment markets, Alice is known for making complex property decisions feel clear and considered. From the first conversation and property selection through negotiation, acquisition and completion, she provides a seamless, highly personalised service built on trust, market knowledge and long-term relationships.</p>
+          <div className="bioProof"><span><b>10+ years</b>Dubai real estate</span><span><b>1:1</b>Private client strategy</span><span><b>A–Z</b>Acquisition guidance</span></div>
         </article>
       </div>
     </section>
