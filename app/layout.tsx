@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
 import { SITE_NAME, SITE_URL } from "./seo";
+
+const GOOGLE_ANALYTICS_ID = "G-SX0TWE0JS4";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,6 +65,19 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+        />
+        <script
+          id="google-analytics"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GOOGLE_ANALYTICS_ID}');`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -106,6 +122,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <GoogleAnalyticsEvents />
         {children}
       </body>
     </html>

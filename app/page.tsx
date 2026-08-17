@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
+import { trackWhatsappForm } from "./components/GoogleAnalytics";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -89,6 +90,7 @@ export default function Home() {
       `Interest: ${interest}`,
       `Budget: ${budget || "Not specified"}`,
     ].join("\\n");
+    trackWhatsappForm(interest);
     window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
 
