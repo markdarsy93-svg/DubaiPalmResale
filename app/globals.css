@@ -281,6 +281,138 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .footer>span{font-size:7px}
 .floatingCta{position:fixed;z-index:20;right:24px;bottom:24px;min-width:138px;height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gold);color:var(--ink);box-shadow:0 15px 45px #0004;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
 
+/* Palm Jebel Ali Frond F final-launch popup */
+.launchPopupBackdrop{position:fixed;z-index:1000;inset:0;padding:28px;display:grid;place-items:center;background:rgba(3,13,10,.82);backdrop-filter:blur(12px);animation:popupFade .45s ease both}
+.launchPopup{width:min(1040px,100%);min-height:620px;position:relative;display:grid;grid-template-columns:.88fr 1.12fr;overflow:hidden;background:#efe9dc;color:#10221b;box-shadow:0 45px 120px #0009;animation:popupLift .55s cubic-bezier(.2,.8,.2,1) both}
+.launchPopup:after{content:"";position:absolute;inset:14px;border:1px solid rgba(16,34,27,.18);pointer-events:none}
+.launchPopupClose{position:absolute;z-index:3;top:22px;right:22px;width:42px;height:42px;border:1px solid rgba(16,34,27,.3);background:#efe9dce6;color:#10221b;font:300 26px/1 Arial;cursor:pointer}
+.launchPopup[dir="rtl"] .launchPopupClose{right:auto;left:22px}
+.launchPopupImage{min-height:620px;background:linear-gradient(0deg,rgba(6,18,15,.46),rgba(6,18,15,.02) 65%),url("/frond-f-coral.jpg") center/cover no-repeat}
+.launchPopupCopy{position:relative;padding:70px 70px 54px;display:flex;flex-direction:column;justify-content:center}
+.launchPopupCopy .eyebrow{margin-bottom:15px;color:#886f49}
+.launchPopupFlag{width:max-content;margin-bottom:25px;padding:9px 13px;border:1px solid #9c443b;color:#8f332d;font-size:7px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.launchPopupCopy h2{margin:0 0 24px;font-size:clamp(48px,5.2vw,72px);line-height:.92}
+.launchPopupCopy>p{max-width:490px;margin:0;color:#58635e;font:16px/1.7 Georgia,"Times New Roman",serif}
+.launchPopupStats{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 32px;border-block:1px solid rgba(16,34,27,.2)}
+.launchPopupStats span{min-height:82px;padding:20px 12px 16px 0;font-size:7px;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}
+.launchPopupStats span+span{padding-left:14px;border-left:1px solid rgba(16,34,27,.2)}
+.launchPopupStats b{display:block;margin-bottom:7px;font:400 21px Georgia;letter-spacing:-.02em;text-transform:none}
+.launchPopupActions{display:flex;align-items:center;gap:26px}
+.launchPrimary{background:#9b453c;color:#fff}
+.launchPopupActions .textLink{font-size:7px}
+.launchPopupCopy>small{margin-top:24px;color:#7c8580;font-size:7px;letter-spacing:.08em;line-height:1.5;text-transform:uppercase}
+.launchRibbon{position:fixed;z-index:80;left:24px;bottom:24px;height:48px;padding:0 18px;display:flex;align-items:center;gap:24px;border:1px solid #b99b6966;background:#9b453cf2;color:#fff;box-shadow:0 15px 45px #0004;font-size:7px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.launchRibbon span{font-size:13px}
+@keyframes popupFade{from{opacity:0}to{opacity:1}}
+@keyframes popupLift{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Palm Jebel Ali Frond F one-page launch feature */
+.frondLaunch{background:#f6f1e7}
+.frondHero{min-height:100svh;position:relative;overflow:hidden;color:#fff;background:#091b17 url("/frond-f-hero.jpg") center/cover no-repeat}
+.frondHeroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,15,.95) 0%,rgba(7,18,15,.72) 46%,rgba(7,18,15,.12) 78%),linear-gradient(0deg,rgba(7,18,15,.84),transparent 55%)}
+.frondHeroBody{min-height:calc(100svh - 100px);position:relative;z-index:1;padding:9vh 0 185px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.frondLaunchTag{margin:0 0 25px;display:flex;align-items:center;gap:12px;color:#e4c59c;font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.frondLaunchTag span{width:38px;height:1px;background:#c76559}
+.frondHero h1{max-width:900px;margin:0 0 28px;font-size:clamp(63px,7.6vw,118px);line-height:.88}
+.frondHero h1 em{color:#e9c8a4;font-style:italic}
+.frondHeroBody>p:not(.eyebrow){max-width:665px;margin:0;color:#ffffffad;font:18px/1.7 Georgia,"Times New Roman",serif}
+.frondButton{background:#a74c42;color:#fff}
+.frondHeroNumbers{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff35;border-left:1px solid #ffffff35}
+.frondHeroNumbers span{min-height:132px;padding:28px 25px;display:flex;flex-direction:column;justify-content:flex-end;border-right:1px solid #ffffff35;color:#ffffff8c;font-size:7px;letter-spacing:.14em;text-transform:uppercase}
+.frondHeroNumbers b{margin-bottom:9px;color:#fff;font:400 27px Georgia;letter-spacing:-.02em;text-transform:none}
+.launchNavLink{color:#e7c4a0!important}
+
+.frondStatement{display:grid;grid-template-columns:1.05fr .95fr;gap:12vw;align-items:end}
+.frondStatement h2 em{color:#9b453c;font-style:italic}
+.frondStatementCopy p{margin:0 0 20px;color:#5e6863;font:17px/1.8 Georgia,"Times New Roman",serif}
+.frondStatementCopy .textLink{margin-top:18px}
+
+.frondPosition{min-height:780px;display:grid;grid-template-columns:1.02fr .98fr;background:#173029;color:#fff}
+.frondPositionImage{min-height:780px;overflow:hidden;background:#20506a}
+.frondPositionImage img{width:100%;height:100%;display:block;object-fit:cover}
+.frondPositionCopy{padding:105px 8vw;display:flex;flex-direction:column;justify-content:center}
+.frondPositionCopy h2{margin-bottom:34px}
+.frondPositionCopy h2 em{color:#dfb58c;font-style:italic}
+.frondPositionCopy>p:not(.eyebrow){max-width:600px;margin:0 0 43px;color:#ffffff94;font:16px/1.85 Georgia,"Times New Roman",serif}
+.frondPositionPoints{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid #ffffff2c;border-left:1px solid #ffffff2c}
+.frondPositionPoints span{min-height:116px;padding:25px;border-right:1px solid #ffffff2c;border-bottom:1px solid #ffffff2c;color:#ffffff6f;font-size:8px;line-height:1.5;letter-spacing:.11em;text-transform:uppercase}
+.frondPositionPoints b{display:block;margin-bottom:11px;color:#fff;font:400 20px Georgia;letter-spacing:0;text-transform:none}
+
+.frondCollections{background:#f2ece1}
+.frondCollectionIntro{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:120px}
+.frondCollectionIntro article{min-height:620px;position:relative;overflow:hidden;color:#fff;background-position:center;background-size:cover}
+.frondCollectionIntro article:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,15,.93),rgba(6,20,15,.05) 68%)}
+.frondCollectionIntro .beach{background-image:url("/frond-f-beach.jpg")}
+.frondCollectionIntro .coral{background-image:url("/frond-f-coral.jpg")}
+.frondCollectionIntro article>div{position:absolute;z-index:1;left:38px;right:38px;bottom:37px}
+.frondCollectionIntro span{font-size:8px;letter-spacing:.19em;text-transform:uppercase}
+.frondCollectionIntro h3{margin:14px 0 12px;font:400 43px/1 Georgia,"Times New Roman",serif}
+.frondCollectionIntro p{margin:0;color:#ffffff9c;font-size:11px}
+.frondCollectionIntro b{position:absolute;right:0;bottom:3px;color:#edc6a0;font:400 19px Georgia}
+
+.frondDesignHeading{margin-top:96px;margin-bottom:36px;display:grid;grid-template-columns:100px 1fr;align-items:end;border-bottom:1px solid rgba(16,34,27,.18);padding-bottom:31px}
+.frondDesignHeading>span{color:#a74c42;font:italic 14px Georgia}
+.frondDesignHeading .eyebrow{margin-bottom:13px}
+.frondDesignHeading h2{font-size:clamp(41px,4.7vw,67px)}
+.frondVillaGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.frondVillaCard{display:grid;grid-template-columns:.92fr 1.08fr;min-height:470px;background:#fbf8f1;border:1px solid rgba(16,34,27,.13)}
+.frondFloorplan{position:relative;overflow:hidden;display:grid;place-items:center;background:#e9e1d2}
+.frondFloorplan img{width:100%;height:100%;display:block;object-fit:contain;transition:transform .45s ease}
+.frondFloorplan:hover img{transform:scale(1.025)}
+.frondFloorplan>span{position:absolute;left:18px;right:18px;bottom:17px;padding:11px 12px;display:flex;justify-content:space-between;background:#10221be8;color:#fff;font-size:7px;letter-spacing:.14em;text-transform:uppercase}
+.frondVillaInfo{padding:34px 31px;display:flex;flex-direction:column}
+.frondVillaInfo>div:first-child{display:flex;justify-content:space-between;color:#8d7061;font-size:7px;letter-spacing:.14em;text-transform:uppercase}
+.frondVillaInfo small{font-size:7px}
+.frondVillaInfo h3{margin:46px 0 15px;font:400 33px/1 Georgia,"Times New Roman",serif}
+.frondVillaInfo>p{min-height:48px;margin:0 0 24px;color:#6c746f;font-size:11px;line-height:1.6}
+.frondVillaInfo dl{margin:0;border-top:1px solid rgba(16,34,27,.15)}
+.frondVillaInfo dl>div{padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:1px solid rgba(16,34,27,.15)}
+.frondVillaInfo dt{color:#7e8682;font-size:7px;letter-spacing:.12em;text-transform:uppercase}
+.frondVillaInfo dd{margin:0;font:400 12px Georgia;text-align:right}
+.frondVillaInfo>a{margin-top:auto;padding-top:19px;display:flex;justify-content:space-between;color:#9b453c;font-size:7px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.coralHeading{margin-top:125px}
+
+.frondPriceBand{position:relative;overflow:hidden;background:#813d36;color:#fff}
+.frondPriceBand:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#d9937155,transparent 32%),linear-gradient(110deg,#5f2824,#9c483e)}
+.frondPriceBand>.shell{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:10vw}
+.frondPriceBand h2{font-size:clamp(47px,5vw,75px)}
+.frondPrices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff38;border-left:1px solid #ffffff38}
+.frondPrices>div{min-height:160px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #ffffff38;border-bottom:1px solid #ffffff38}
+.frondPrices span{color:#ffffff83;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
+.frondPrices b{font:400 29px Georgia}
+.frondPriceBand>.shell>p{grid-column:2;margin:20px 0 0;color:#ffffff67;font-size:7px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase}
+
+.frondPayment{background:#f6f1e7}
+.frondPayment .sectionHead h2 em{color:#9b453c;font-style:italic}
+.frondPaymentGrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(16,34,27,.18);border-left:1px solid rgba(16,34,27,.18)}
+.frondPaymentGrid article{min-height:215px;padding:25px 27px;display:flex;flex-direction:column;border-right:1px solid rgba(16,34,27,.18);border-bottom:1px solid rgba(16,34,27,.18)}
+.frondPaymentGrid article.final{grid-column:span 2;background:#173029;color:#fff}
+.frondPaymentGrid article>span{color:#9b453c;font:italic 11px Georgia}
+.frondPaymentGrid article.final>span{color:#e4b68e}
+.frondPaymentGrid b{margin:32px 0 7px;font:400 34px Georgia}
+.frondPaymentGrid h3{margin:0;font-size:8px;font-weight:500;letter-spacing:.13em;text-transform:uppercase}
+.frondPaymentGrid p{margin:auto 0 0;color:#78817c;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.frondPaymentGrid article.final p{color:#ffffff80}
+.frondCompletion{margin-top:26px;padding:24px 0;display:flex;justify-content:space-between;border-block:1px solid rgba(16,34,27,.18)}
+.frondCompletion span{font-size:8px;letter-spacing:.15em;text-transform:uppercase}
+.frondCompletion b{font:400 22px Georgia}
+
+.frondLifestyle{min-height:760px;display:grid;grid-template-columns:1.12fr .88fr;background:#173029;color:#fff}
+.frondLifestyleImage{min-height:760px;background:url("/frond-f-lifestyle.jpg") center/cover no-repeat}
+.frondLifestyleCopy{padding:95px 8vw;display:flex;flex-direction:column;justify-content:center}
+.frondLifestyleCopy h2{margin-bottom:34px}
+.frondLifestyleCopy>p:not(.eyebrow){margin:0 0 36px;color:#ffffff94;font:16px/1.85 Georgia,"Times New Roman",serif}
+.frondLifestyleCopy .button{align-self:flex-start}
+
+.frondFinalCta{position:relative;overflow:hidden;background:#0d211a;color:#fff;text-align:center}
+.frondFinalCta:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,19,14,.78),rgba(5,19,14,.91)),url("/frond-f-hero.jpg") center/cover no-repeat}
+.frondFinalCta>.shell{position:relative;display:flex;flex-direction:column;align-items:center}
+.frondFinalCta h2{font-size:clamp(50px,6.4vw,93px)}
+.frondFinalCta h2 em{color:#e4b68e;font-style:italic}
+.frondFinalCta>.shell>p:not(.eyebrow){max-width:640px;margin:30px auto;color:#ffffff91;font:16px/1.8 Georgia,"Times New Roman",serif}
+.frondFinalCta>.shell>div{display:flex;gap:12px}
+.frondFinalCta small{max-width:940px;margin-top:47px;color:#ffffff50;font-size:7px;letter-spacing:.09em;line-height:1.7;text-transform:uppercase}
+
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
 
 @media(max-width:1050px){
@@ -301,6 +433,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .processGrid article:nth-child(3){border-left:0;border-top:1px solid var(--line)}
   .processGrid article:nth-child(4){border-top:1px solid var(--line)}
   .heroRail{width:calc(100% - 56px)}
+  .launchPopup{grid-template-columns:.78fr 1.22fr}
+  .launchPopupCopy{padding:62px 50px 48px}
+  .frondHeroNumbers{width:calc(100% - 56px)}
+  .frondVillaGrid{grid-template-columns:1fr}
+  .frondVillaCard{min-height:430px}
+  .frondPriceBand>.shell{grid-template-columns:1fr;gap:55px}
+  .frondPriceBand>.shell>p{grid-column:1}
 }
 
 @media(max-width:760px){
@@ -369,6 +508,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .footer{padding:48px 0 85px;grid-template-columns:1fr 1fr}
   .footer>div{grid-column:1/-1}
   .floatingCta{right:16px;bottom:16px}
+  .launchPopupBackdrop{padding:12px;place-items:center}
+  .launchPopup{max-height:calc(100svh - 24px);min-height:0;display:block;overflow-y:auto}
+  .launchPopupImage{min-height:210px;background-position:center 54%}
+  .launchPopupCopy{padding:37px 28px 34px}
+  .launchPopupCopy h2{font-size:47px}
+  .launchPopupStats{grid-template-columns:1fr}
+  .launchPopupStats span{min-height:0;padding:13px 0;display:flex;align-items:center;justify-content:space-between}
+  .launchPopupStats span+span{padding-left:0;border-left:0;border-top:1px solid rgba(16,34,27,.2)}
+  .launchPopupStats b{margin:0}
+  .launchPopupActions{align-items:stretch;flex-direction:column;gap:18px}
+  .launchPopupActions .button{width:100%}
+  .launchRibbon{left:16px;bottom:76px;height:42px;padding:0 14px}
+  .frondHero{min-height:900px;background-position:61% center}
+  .frondHeroBody{min-height:760px;padding:75px 0 210px}
+  .frondHero h1{font-size:54px}
+  .frondHeroBody>p:not(.eyebrow){font-size:15px}
+  .frondHeroNumbers{width:calc(100% - 36px);grid-template-columns:1fr 1fr}
+  .frondHeroNumbers span{min-height:82px;padding:15px}
+  .frondHeroNumbers b{font-size:19px}
+  .frondStatement{grid-template-columns:1fr;gap:48px}
+  .frondPosition,.frondLifestyle{grid-template-columns:1fr}
+  .frondPositionImage,.frondLifestyleImage{min-height:470px}
+  .frondPositionCopy,.frondLifestyleCopy{padding:75px 24px}
+  .frondCollectionIntro{grid-template-columns:1fr;margin-bottom:80px}
+  .frondCollectionIntro article{min-height:510px}
+  .frondDesignHeading{grid-template-columns:55px 1fr;margin-top:70px}
+  .frondVillaCard{grid-template-columns:1fr;min-height:0}
+  .frondFloorplan{min-height:320px}
+  .frondVillaInfo{min-height:410px}
+  .frondVillaInfo h3{margin-top:38px}
+  .frondPaymentGrid{grid-template-columns:repeat(2,1fr)}
+  .frondPaymentGrid article.final{grid-column:span 2}
+  .frondPrices{grid-template-columns:1fr}
+  .frondPrices>div{min-height:130px}
+  .frondFinalCta>.shell>div{width:100%;flex-direction:column}
+  .frondFinalCta .button{width:100%}
 }
 
 @media(max-width:480px){
@@ -383,6 +558,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .bioProof>span+span{padding-left:0;border-top:1px solid #10221b46;border-left:0}
   .footer{grid-template-columns:1fr}
   .footer>div{grid-column:auto}
+  .launchPopupCopy{padding:34px 22px 30px}
+  .launchPopupImage{min-height:175px}
+  .launchPopupClose{top:16px;right:16px}
+  .launchPopup[dir="rtl"] .launchPopupClose{left:16px}
+  .frondHero h1{font-size:48px}
+  .frondCollectionIntro article>div{left:25px;right:25px;bottom:26px}
+  .frondCollectionIntro b{position:static;display:block;margin-top:18px}
+  .frondFloorplan{min-height:260px}
+  .frondPaymentGrid article{min-height:185px;padding:22px 18px}
+  .frondCompletion{gap:20px;align-items:flex-end}
+  .frondCompletion b{text-align:right}
 }
 
 @media(prefers-reduced-motion:reduce){

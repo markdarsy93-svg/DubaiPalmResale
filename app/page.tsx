@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
+import { FrondFPopup } from "./components/FrondFPopup";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -220,6 +221,7 @@ export default function Home() {
     </div></section>
 
     <SiteFooter />
+    <FrondFPopup />
     <FloatingWhatsapp />
   </main>;
 }

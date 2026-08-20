@@ -5,13 +5,13 @@ import { ServiceSlug, WHATSAPP, whatsappHref } from "../service-data";
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
-const chromeUi: Record<Locale, { menu: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
-  en: { menu: "Menu", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
-  ar: { menu: "القائمة", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس عبر واتساب" },
-  fr: { menu: "Menu", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice sur WhatsApp" },
-  ru: { menu: "Меню", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис в WhatsApp" },
-  zh: { menu: "菜单", communities: "社区", about: "关于我们", consultation: "私人咨询", location: "阿联酋迪拜", home: "Mark 与 Alice 首页", contact: "通过 WhatsApp 联系 Mark 与 Alice" },
-  tr: { menu: "Menü", communities: "Bölgeler", about: "Hakkımızda", consultation: "Özel danışmanlık", location: "Dubai, Birleşik Arap Emirlikleri", home: "Mark ve Alice ana sayfa", contact: "Mark ve Alice ile WhatsApp üzerinden iletişim" },
+const chromeUi: Record<Locale, { menu: string; launch: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
+  en: { menu: "Menu", launch: "Final launch", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
+  ar: { menu: "القائمة", launch: "الإطلاق الأخير", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس عبر واتساب" },
+  fr: { menu: "Menu", launch: "Lancement final", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice sur WhatsApp" },
+  ru: { menu: "Меню", launch: "Финальный запуск", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис в WhatsApp" },
+  zh: { menu: "菜单", launch: "最终发布", communities: "社区", about: "关于我们", consultation: "私人咨询", location: "阿联酋迪拜", home: "Mark 与 Alice 首页", contact: "通过 WhatsApp 联系 Mark 与 Alice" },
+  tr: { menu: "Menü", launch: "Son lansman", communities: "Bölgeler", about: "Hakkımızda", consultation: "Özel danışmanlık", location: "Dubai, Birleşik Arap Emirlikleri", home: "Mark ve Alice ana sayfa", contact: "Mark ve Alice ile WhatsApp üzerinden iletişim" },
 };
 
 function LanguageSwitcher({ locale, current }: { locale: Locale; current?: ServiceSlug }) {
@@ -40,6 +40,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
     </Link>
     <div className="links serviceLinks">
       {visibleServices.map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      <Link className="launchNavLink" href="/palm-jebel-ali-frond-f">{ui.launch}</Link>
       <Link href={`${home}#addresses`}>{ui.communities}</Link>
       <Link href={`${home}#about`}>{ui.about}</Link>
     </div>
@@ -48,6 +49,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       <summary>{ui.menu}</summary>
       <div>
         {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}<Arrow /></Link>)}
+        <Link href="/palm-jebel-ali-frond-f">{ui.launch}<Arrow /></Link>
         <Link href={`${home}#addresses`}>{ui.communities}<Arrow /></Link>
         <Link href={`${home}#about`}>{ui.about}<Arrow /></Link>
       </div>
