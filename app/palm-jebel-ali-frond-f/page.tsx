@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FloatingWhatsapp, SiteFooter, SiteHeader, Arrow } from "../components/SiteChrome";
 import { beachVillas, coralVillas, paymentPlan, type FrondVilla } from "../frond-f-data";
+import { PALM_MODIFIED, PALM_REVIEWED } from "../palm-jebel-ali-guide-data";
 import { WHATSAPP } from "../service-data";
 import { SITE_NAME, SITE_URL } from "../seo";
 
 const enquiry = `${WHATSAPP}?text=${encodeURIComponent("Hello Mark, please send me the current availability and best options for the final Palm Jebel Ali Frond F launch.")}`;
+const officialSource = "https://www.nakheel.com/en/media-centre/press-releases/news-detail/2026/08/20/nakheel-unveils-limited-collection-of-44-beachfront-villas-on-palm-jebel-ali-s-frond-f";
 
 export const metadata: Metadata = {
   title: "Palm Jebel Ali Frond F Final Launch",
@@ -52,11 +54,27 @@ function VillaCard({ villa, collection }: { villa: FrondVilla; collection: "Beac
 export default function FrondFLaunchPage() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Palm Jebel Ali Frond F Final Launch",
-    url: `${SITE_URL}/palm-jebel-ali-frond-f`,
-    description: "Palm Jebel Ali Frond F final launch details, villa collections, starting prices and payment schedule.",
-    about: { "@type": "Place", name: "Palm Jebel Ali, Dubai" },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/palm-jebel-ali-frond-f#page`,
+        name: "Palm Jebel Ali Frond F Final Launch",
+        url: `${SITE_URL}/palm-jebel-ali-frond-f`,
+        description: "Palm Jebel Ali Frond F final launch details, villa collections, starting prices and payment schedule.",
+        dateModified: PALM_MODIFIED,
+        inLanguage: "en-AE",
+        about: { "@type": "Place", name: "Palm Jebel Ali, Dubai" },
+        isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Palm Jebel Ali villas for sale", item: `${SITE_URL}/palm-jebel-ali-villas-for-sale` },
+          { "@type": "ListItem", position: 3, name: "Frond F final launch", item: `${SITE_URL}/palm-jebel-ali-frond-f` },
+        ],
+      },
+    ],
   };
 
   return <main className="frondLaunch">
@@ -66,6 +84,7 @@ export default function FrondFLaunchPage() {
       <div className="frondHeroShade" />
       <SiteHeader />
       <div className="shell frondHeroBody">
+        <nav className="palmBreadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali</Link><span>/</span><b>Frond F</b></nav>
         <p className="eyebrow light">Palm Jebel Ali · Frond F</p>
         <div className="frondLaunchTag"><span /> The final frond launch</div>
         <h1>One final release.<br /><em>Beyond comparison.</em></h1>
@@ -74,6 +93,7 @@ export default function FrondFLaunchPage() {
           <a className="button frondButton" href={enquiry} target="_blank" rel="noreferrer">Request live availability <Arrow /></a>
           <a className="button ghost" href="#collections">Explore the collections <Arrow /></a>
         </div>
+        <small className="reviewed">Reviewed {PALM_REVIEWED} · Official release facts cross-checked</small>
       </div>
       <div className="frondHeroNumbers shell">
         <span><b>44</b> final-release villas</span>
@@ -97,12 +117,12 @@ export default function FrondFLaunchPage() {
       <div className="frondPositionCopy">
         <p className="eyebrow light">A landmark waterfront destination</p>
         <h2>Dubai&apos;s next<br /><em>great coastline.</em></h2>
-        <p>Palm Jebel Ali is planned as a new global waterfront address with expansive beaches, island neighbourhoods and direct connectivity to Dubai&apos;s southern growth corridor.</p>
+        <p>Palm Jebel Ali is planned as a new global waterfront address with expansive beaches, island neighbourhoods and direct connectivity to Dubai&apos;s southern growth corridor. Nakheel&apos;s 20 August 2026 update names NAGA, SAOTA, LW Design and LOCI among the architecture and design practices shaping Frond F.</p>
         <div className="frondPositionPoints">
-          <span><b>Beachfront</b>Direct sand and sea access</span>
-          <span><b>G+2</b>Three levels of private living</span>
-          <span><b>Roof lounges</b>Elevated entertaining spaces</span>
-          <span><b>Private plots</b>Generous land and water frontage</span>
+          <span><b>120 km</b>Planned coastline</span>
+          <span><b>90 km</b>Planned beachfront</span>
+          <span><b>10 designs</b>Across Beach and Coral</span>
+          <span><b>44 villas</b>In the limited Frond F release</span>
         </div>
       </div>
     </section>
@@ -164,6 +184,23 @@ export default function FrondFLaunchPage() {
       </div>
     </section>
 
+    <section className="palmRelated section shell" aria-labelledby="frond-research-title">
+      <header className="sectionHead"><div><p className="eyebrow">Buyer intelligence</p><h2 id="frond-research-title">Understand the villa<br /><em>before the number.</em></h2></div><p>Use the release details with a wider pricing, resale and collection comparison.</p></header>
+      <div>
+        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read the launch and resale price</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-beach-collection"><span>Beach Collection</span><h3>Compare all four Beach designs</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-coral-collection"><span>Coral Collection</span><h3>Compare all six Coral designs</h3><Arrow /></Link>
+      </div>
+    </section>
+
+    <section className="palmSourceBand">
+      <div className="shell">
+        <div><p className="eyebrow light">Verified project context</p><h2>Official facts.<br /><em>Private comparison.</em></h2></div>
+        <div><p>Frond F project facts are cross-checked against Nakheel&apos;s 20 August 2026 announcement and the supplied developer brochure, floor plans and payment schedule. Exact price, plot, area, availability and terms must be confirmed for the selected villa.</p><a className="textLink" href={officialSource} target="_blank" rel="noreferrer">Read the official Nakheel release <Arrow /></a><small>Starting prices and schedules shown are release references and may change.</small></div>
+      </div>
+    </section>
+
     <section className="frondFinalCta section">
       <div className="shell">
         <p className="eyebrow light">Palm Jebel Ali · Final frond launch</p>
@@ -181,4 +218,3 @@ export default function FrondFLaunchPage() {
     <FloatingWhatsapp message="Hello Mark, please send me the current availability and best options for the final Palm Jebel Ali Frond F launch." />
   </main>;
 }
-

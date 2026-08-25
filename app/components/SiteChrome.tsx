@@ -69,6 +69,8 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
     <p>{ui.location}</p>
     <div>
       {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali</Link>
+      <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
       <a href="https://www.instagram.com/markdarsy_therealtor/" target="_blank" rel="noreferrer">Instagram</a>
       <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
     </div>

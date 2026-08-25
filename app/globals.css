@@ -575,3 +575,125 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+/* Palm Jebel Ali search and advisory guides */
+.palmGuide{background:#f7f3eb}
+.palmGuideHero{min-height:940px;position:relative;overflow:hidden;color:#fff;background:#071a14 url("/frond-f-hero.jpg") center 44%/cover no-repeat}
+.palmGuideShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,19,14,.97) 0%,rgba(5,19,14,.78) 48%,rgba(5,19,14,.25) 82%),linear-gradient(0deg,rgba(5,19,14,.94),transparent 58%)}
+.palmGuideHeroBody{min-height:690px;position:relative;z-index:2;padding:72px 0 225px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.palmBreadcrumb{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 55px;color:#ffffff70;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.palmBreadcrumb a:hover{color:#e2c398}
+.palmBreadcrumb b{color:#fff;font-weight:500}
+.palmGuideHero h1{max-width:1040px;margin:0 0 30px;font-size:clamp(66px,7.3vw,112px);line-height:.88}
+.palmGuideHero h1 em{color:#e4bd92;font-style:italic}
+.palmGuideHeroBody>p:not(.eyebrow){max-width:700px;margin:0;color:#ffffffb0;font:18px/1.75 Georgia,"Times New Roman",serif}
+.palmGuideHeroBody .heroActions{margin-top:34px}
+.reviewed{margin-top:25px;color:#ffffff61;font-size:7px;letter-spacing:.15em;text-transform:uppercase}
+.palmGuideStats{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff31;border-left:1px solid #ffffff31;background:#071a148c;backdrop-filter:blur(14px)}
+.palmGuideStats span{min-height:142px;padding:28px 26px;display:flex;flex-direction:column;justify-content:flex-end;border-right:1px solid #ffffff31;color:#ffffff75;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.palmGuideStats b{margin-bottom:10px;color:#fff;font:400 29px Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-transform:none}
+
+.palmGuideSummary{display:grid;grid-template-columns:1fr 1fr;gap:12vw;align-items:start}
+.palmGuideSummary h2 em,.palmComparison h2 em,.palmQuestions h2 em,.palmRelated h2 em{color:#9b453c;font-style:italic}
+.palmGuideSummary>div:last-child{padding-top:35px}
+.palmGuideSummary>div:last-child p{margin:0 0 22px;color:#53605a;font:18px/1.82 Georgia,"Times New Roman",serif}
+
+.palmGuideContent{background:#eee7da}
+.palmGuideContentGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:7vw;align-items:start}
+.palmGuideArticles{border-top:1px solid rgba(16,34,27,.18)}
+.palmGuideArticles article{padding:55px 0 65px;display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid rgba(16,34,27,.18)}
+.palmGuideArticles article>span{grid-row:1/8;color:#9b453c;font:italic 13px Georgia,"Times New Roman",serif}
+.palmGuideArticles h2{grid-column:2;margin:0 0 28px;font-size:clamp(38px,4vw,59px);line-height:1}
+.palmGuideArticles p{grid-column:2;max-width:760px;margin:0 0 18px;color:#59645f;font:16px/1.82 Georgia,"Times New Roman",serif}
+.palmGuideArticles ul{grid-column:2;margin:16px 0 0;padding:0;list-style:none;border-top:1px solid rgba(16,34,27,.15)}
+.palmGuideArticles li{position:relative;padding:15px 12px 15px 25px;border-bottom:1px solid rgba(16,34,27,.15);color:#46544e;font-size:11px;line-height:1.55}
+.palmGuideArticles li:before{content:"";position:absolute;left:3px;top:21px;width:6px;height:6px;background:#b99b69;transform:rotate(45deg)}
+.advisorLens{position:sticky;top:24px;padding:52px 44px;background:#10251d;color:#fff;box-shadow:0 28px 80px #17241d24}
+.advisorLens h2{margin:0 0 35px;font-size:clamp(39px,3.7vw,56px);line-height:1.02}
+.advisorLens ol{margin:0 0 34px;padding:0;list-style:none;border-top:1px solid #ffffff24}
+.advisorLens li{min-height:72px;padding:17px 0;display:grid;grid-template-columns:38px 1fr;gap:9px;align-items:start;border-bottom:1px solid #ffffff24;color:#ffffffb5;font:14px/1.55 Georgia,"Times New Roman",serif}
+.advisorLens li span{color:#d7b17f;font:italic 10px Georgia}
+.advisorLens .button{width:100%;margin-top:8px}
+.advisorLens>small{display:block;margin-top:23px;color:#ffffff57;font-size:7px;letter-spacing:.12em;line-height:1.7;text-transform:uppercase}
+
+.palmComparison{display:grid;grid-template-columns:.72fr 1.28fr;gap:8vw;align-items:start}
+.palmComparisonTable{border-top:1px solid rgba(16,34,27,.18);border-left:1px solid rgba(16,34,27,.18)}
+.palmComparisonTable>div{display:grid;grid-template-columns:.75fr 1.125fr 1.125fr}
+.palmComparisonTable b,.palmComparisonTable span{min-height:92px;padding:22px;display:flex;align-items:center;border-right:1px solid rgba(16,34,27,.18);border-bottom:1px solid rgba(16,34,27,.18);font-size:11px;line-height:1.55}
+.palmComparisonTable .head b{min-height:62px;background:#10251d;color:#fff;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.palmComparisonTable span{color:#5c6762}
+.palmComparisonTable .label{color:#10221b;font:400 15px Georgia,"Times New Roman",serif}
+
+.palmQuestions{display:grid;grid-template-columns:.78fr 1.22fr;gap:9vw;align-items:start}
+.palmQuestions>div{border-top:1px solid rgba(16,34,27,.18)}
+.palmQuestions details{border-bottom:1px solid rgba(16,34,27,.18)}
+.palmQuestions summary{min-height:90px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;list-style:none;cursor:pointer;font:400 22px/1.3 Georgia,"Times New Roman",serif}
+.palmQuestions summary::-webkit-details-marker{display:none}
+.palmQuestions summary span{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(16,34,27,.26);color:#9b453c;font:400 18px Arial;transition:transform .2s}
+.palmQuestions details[open] summary span{transform:rotate(45deg)}
+.palmQuestions details p{max-width:680px;margin:0;padding:0 48px 28px 0;color:#64706a;font:15px/1.75 Georgia,"Times New Roman",serif}
+
+.palmSourceBand{padding:105px 0;background:#813d36;color:#fff}
+.palmSourceBand>.shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:10vw;align-items:center}
+.palmSourceBand h2{font-size:clamp(48px,5vw,74px)}
+.palmSourceBand h2 em{color:#e8c29b;font-style:italic}
+.palmSourceBand>div>div:last-child>p{margin:0;color:#ffffffb0;font:16px/1.85 Georgia,"Times New Roman",serif}
+.palmSourceBand .textLink{color:#fff}
+.palmSourceBand small{display:block;margin-top:25px;color:#ffffff62;font-size:7px;letter-spacing:.11em;line-height:1.7;text-transform:uppercase}
+
+.palmRelated>div{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(16,34,27,.18);border-left:1px solid rgba(16,34,27,.18)}
+.palmRelated>div>a{min-height:205px;padding:30px;display:grid;grid-template-columns:1fr auto;align-content:space-between;border-right:1px solid rgba(16,34,27,.18);border-bottom:1px solid rgba(16,34,27,.18);transition:background .25s,color .25s}
+.palmRelated>div>a:hover{background:#10251d;color:#fff}
+.palmRelated>div>a>span:first-child{grid-column:1/-1;color:#9b453c;font-size:7px;letter-spacing:.15em;text-transform:uppercase}
+.palmRelated>div>a:hover>span:first-child{color:#e8c29b}
+.palmRelated h3{max-width:520px;margin:45px 0 0;font:400 27px/1.1 Georgia,"Times New Roman",serif}
+.palmRelated>div>a>span:last-child{align-self:end;color:#b99b69}
+.palmRelated>.textLink{margin-top:32px}
+
+.palmGuideCta{position:relative;overflow:hidden;background:#071a14;color:#fff;text-align:center}
+.palmGuideCta:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,19,14,.87),rgba(5,19,14,.94)),url("/frond-f-lifestyle.jpg") center/cover no-repeat}
+.palmGuideCta>.shell{position:relative;display:flex;flex-direction:column;align-items:center}
+.palmGuideCta h2{max-width:1000px;font-size:clamp(53px,6vw,90px)}
+.palmGuideCta>div>p:not(.eyebrow){max-width:680px;margin:30px auto 34px;color:#ffffff9c;font:17px/1.8 Georgia,"Times New Roman",serif}
+.palmGuideCta .button{min-width:310px}
+.palmGuideCta small{margin-top:27px;color:#ffffff50;font-size:7px;letter-spacing:.13em;text-transform:uppercase}
+
+@media(max-width:1050px){
+  .palmGuideContentGrid{grid-template-columns:1fr;gap:65px}
+  .advisorLens{position:relative;top:0}
+  .palmComparison,.palmQuestions{grid-template-columns:1fr;gap:55px}
+}
+
+@media(max-width:760px){
+  .palmGuideHero{min-height:900px;background-position:64% center}
+  .palmGuideHeroBody{min-height:690px;padding:62px 0 245px}
+  .palmBreadcrumb{margin-bottom:40px}
+  .palmGuideHero h1{font-size:52px}
+  .palmGuideHeroBody>p:not(.eyebrow){font-size:15px}
+  .palmGuideHeroBody .heroActions{width:100%}
+  .palmGuideHeroBody .button{width:100%}
+  .palmGuideStats{width:calc(100% - 36px);grid-template-columns:repeat(2,1fr)}
+  .palmGuideStats span{min-height:89px;padding:15px}
+  .palmGuideStats b{font-size:20px}
+  .palmGuideSummary,.palmSourceBand>.shell{grid-template-columns:1fr;gap:45px}
+  .palmGuideSummary>div:last-child{padding-top:0}
+  .palmGuideContentGrid{gap:48px}
+  .palmGuideArticles article{grid-template-columns:43px 1fr;padding:42px 0 50px}
+  .palmGuideArticles h2{font-size:39px}
+  .advisorLens{padding:42px 28px}
+  .palmComparisonTable{overflow-x:auto}
+  .palmComparisonTable>div{min-width:680px}
+  .palmQuestions summary{min-height:80px;font-size:18px}
+  .palmSourceBand{padding:78px 0}
+  .palmRelated>div{grid-template-columns:1fr}
+  .palmGuideCta .button{width:100%;min-width:0}
+}
+
+@media(max-width:480px){
+  .palmGuideHero h1{font-size:46px}
+  .palmBreadcrumb b{display:none}
+  .palmGuideArticles article{grid-template-columns:1fr}
+  .palmGuideArticles article>span{grid-row:auto;margin-bottom:20px}
+  .palmGuideArticles h2,.palmGuideArticles p,.palmGuideArticles ul{grid-column:1}
+  .palmGuideStats span{font-size:6px}
+}

@@ -83,7 +83,7 @@ export function FrondFPopup({ locale = "en" }: { locale?: Locale }) {
     const timer = window.setTimeout(() => {
       setReady(true);
       if (!dismissed) setOpen(true);
-    }, 850);
+    }, 12000);
 
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") dismiss();
@@ -136,4 +136,3 @@ export function FrondFPopup({ locale = "en" }: { locale?: Locale }) {
     {ready && !open && <button className="launchRibbon" type="button" onClick={() => setOpen(true)}>{copy.reopen}<Arrow /></button>}
   </>;
 }
-

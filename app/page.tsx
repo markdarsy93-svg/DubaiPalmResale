@@ -158,6 +158,17 @@ export default function Home() {
       <p className="availability shell">Project descriptions are for orientation only. Availability, pricing, specifications and incentives require confirmation at the time of enquiry.</p>
     </section>
 
+    <section className="palmRelated section shell" aria-labelledby="palm-insights-title">
+      <header className="sectionHead"><div><p className="eyebrow">Palm Jebel Ali intelligence</p><h2 id="palm-insights-title">Decide with<br /><em>better evidence.</em></h2></div><p>Buyer, pricing and resale guidance for Dubai&apos;s next major waterfront villa market.</p></header>
+      <div>
+        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-resale"><span>Resale guide</span><h3>Premiums, payments and transfer checks</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read Palm Jebel Ali villa prices</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-market-report-2026"><span>Market report · 2026</span><h3>The latest evidence and owner strategy</h3><Arrow /></Link>
+      </div>
+      <Link className="textLink" href="/palm-jebel-ali-frond-f">Explore the complete Frond F release <Arrow /></Link>
+    </section>
+
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>

@@ -22,5 +22,9 @@ export function localizedPath(locale: Locale, page?: ServiceSlug) {
 }
 
 export function languageAlternates(page?: ServiceSlug) {
-  return Object.fromEntries(locales.map((locale) => [locale, localizedPath(locale, page)]));
+  const englishPath = localizedPath("en", page);
+  return Object.fromEntries([
+    ...locales.map((locale) => [locale, localizedPath(locale, page)]),
+    ["x-default", englishPath],
+  ]);
 }
