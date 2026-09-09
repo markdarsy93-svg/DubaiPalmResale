@@ -12,10 +12,11 @@ declare global {
 const isWhatsappLink = (href: string) =>
   href.includes("wa.me/") || href.includes("whatsapp.com/");
 
-function sendLeadEvent(method: "whatsapp_link" | "whatsapp_form", details: Record<string, string>) {
-  window.gtag?.("event", "generate_lead", {
+function sendContactEvent(method: "whatsapp_link" | "whatsapp_form", details: Record<string, string>) {
+  // Starting a WhatsApp conversation does not confirm a sent or received enquiry.
+  window.gtag?.("event", method === "whatsapp_form" ? "whatsapp_brief_prepared" : "whatsapp_contact_started", {
     method,
-    page_location: window.location.href,
+    page_location: window.location.origin + window.location.pathname,
     page_path: window.location.pathname,
     ...details,
   });
@@ -23,7 +24,8 @@ function sendLeadEvent(method: "whatsapp_link" | "whatsapp_form", details: Recor
 
 export function trackWhatsappForm(interest: string) {
   if (typeof window === "undefined") return;
-  sendLeadEvent("whatsapp_form", { service: interest || "Dubai property" });
+  const service = ["buy", "sell", "Buy", "Sell", "Rent", "Mortgage", "Property management", "Snagging"].includes(interest) ? interest.toLowerCase() : "property_enquiry";
+  sendContactEvent("whatsapp_form", { service });
 }
 
 export function GoogleAnalyticsEvents() {
@@ -35,7 +37,7 @@ export function GoogleAnalyticsEvents() {
       if (!anchor || !isWhatsappLink(anchor.href)) return;
 
       const linkText = anchor.textContent?.replace(/\s+/g, " ").trim() || "WhatsApp";
-      sendLeadEvent("whatsapp_link", { link_text: linkText.slice(0, 100) });
+      sendContactEvent("whatsapp_link", { link_text: linkText.slice(0, 100) });
     };
 
     document.addEventListener("click", trackWhatsappLink, true);

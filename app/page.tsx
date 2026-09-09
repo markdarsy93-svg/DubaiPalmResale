@@ -90,9 +90,10 @@ export default function Home() {
       `Phone: ${phone || "Not provided"}`,
       `Interest: ${interest}`,
       `Budget: ${budget || "Not specified"}`,
-    ].join("\\n");
+      "Source: dubaipalmresale.com/",
+    ].join("\n");
     trackWhatsappForm(interest);
-    window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    window.location.assign(`${WHATSAPP}?text=${encodeURIComponent(message)}`);
   }
 
   return <main>
@@ -227,7 +228,7 @@ export default function Home() {
         <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select a service or address</option>{serviceNav.map((service)=><option key={service.slug}>{service.label}</option>)}{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option></select></label>
         <label>Budget / asking price<input name="budget" placeholder="AED" /></label>
         <button className="button gold" type="submit">Continue on WhatsApp <Arrow /></button>
-        <small>Your details are used only to respond to this enquiry.</small>
+        <small>WhatsApp opens with your brief. Press Send there to share it with us. Your details are used only to respond to this enquiry.</small>
       </form>
     </div></section>
 

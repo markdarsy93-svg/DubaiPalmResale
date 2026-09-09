@@ -160,6 +160,7 @@ gtag('config', '${GOOGLE_ANALYTICS_ID}');`,
                   jobTitle: "Senior Property Consultant · Dubai Villa Specialist",
                   worksFor: { "@id": `${SITE_URL}/#organization` },
                   sameAs: [
+                    "https://www.linkedin.com/in/markdarsy",
                     "https://www.instagram.com/markdarsy_therealtor/",
                     "https://www.facebook.com/61584814370427/",
                     "https://palmjebelali-resale.com/",

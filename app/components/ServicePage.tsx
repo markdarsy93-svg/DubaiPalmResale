@@ -3,11 +3,14 @@ import { localizedPath, localeDetails, type Locale } from "../i18n";
 import { serviceNavFor, serviceUi } from "../localized-service-data";
 import { ServiceConfig, whatsappHref } from "../service-data";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { PropertyBrief } from "./PropertyBrief";
 
 export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; locale?: Locale }) {
   const visibleServices = serviceNavFor(locale);
   const ui = serviceUi[locale];
   const related = visibleServices.filter((service)=>service.slug !== config.slug);
+  const briefIntent = locale === "en" && (config.slug === "buy" || config.slug === "sell") ? config.slug : null;
+  const enquiryHref = briefIntent ? "#private-brief" : whatsappHref(config.whatsapp);
 
   return <main className="servicePage localizedPage" lang={locale} dir={localeDetails[locale].dir}>
     <section className={`serviceHero service-${config.slug}`}>
@@ -19,7 +22,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
           <h1>{config.title}<br /><em>{config.emphasis}</em></h1>
           <p className="lede">{config.lede}</p>
           <div className="heroActions">
-            <a className="button gold" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{config.cta} <Arrow /></a>
+            <a className="button gold" href={enquiryHref} target={briefIntent ? undefined : "_blank"} rel="noreferrer">{config.cta} <Arrow /></a>
             <a className="button ghost" href="#process">{ui.how} <Arrow /></a>
           </div>
         </div>
@@ -59,12 +62,14 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
       </div>
     </section>}
 
+    {briefIntent && <PropertyBrief intent={briefIntent} />}
+
     <section className="serviceCta section">
       <div className="shell">
         <p className="eyebrow light">{ui.consultation}</p>
         <h2>{ui.tellUs}</h2>
         <p>{ui.ctaCopy}</p>
-        <a className="button gold" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{config.cta} <Arrow /></a>
+        <a className="button gold" href={enquiryHref} target={briefIntent ? undefined : "_blank"} rel="noreferrer">{config.cta} <Arrow /></a>
       </div>
     </section>
 

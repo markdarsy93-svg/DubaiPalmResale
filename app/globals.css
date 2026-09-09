@@ -269,12 +269,18 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .directContact span{color:#ffffff6d;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
 .directContact b{margin-top:8px;font:400 22px Georgia}
 .contact form{display:grid;grid-template-columns:1fr 1fr;gap:30px 22px}
-.contact label{color:#ffffff80;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
-.contact input,.contact select{width:100%;margin-top:5px;padding:13px 0;border:0;border-bottom:1px solid #ffffff45;background:none;color:#fff;font-size:13px;outline:none}
-.contact input:focus,.contact select:focus{border-color:var(--gold)}
+.contact label{color:#ffffffce;font-size:14px;letter-spacing:.02em}
+.contact input,.contact select,.contact textarea{width:100%;margin-top:5px;padding:13px 0;border:0;border-bottom:1px solid #ffffff70;background:none;color:#fff;font-size:16px;outline:none}
+.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:4px}
+.contact textarea{resize:vertical;min-height:100px}
+.contact select option{background:#2b241e;color:#fff}
+.briefWide{grid-column:1/-1}
+.ownerHandover{margin-top:30px;padding:24px;border:1px solid #ffffff45}
+.ownerHandover h3{font-size:22px;margin:0 0 12px}
+.ownerHandover p,.ownerHandover a{font-size:16px;line-height:1.7;color:#ffffffe0}
 .contact option{color:var(--ink)}
 .contact form .gold{grid-column:1/-1}
-.contact form>small{grid-column:1/-1;color:#ffffff58;text-align:center}
+.contact form>small{grid-column:1/-1;color:#ffffffbd;text-align:center;font-size:14px;line-height:1.6}
 
 .footer{min-height:178px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:28px;color:#65706b;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
 .footer>div{display:flex;flex-wrap:wrap;gap:18px}

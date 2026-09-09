@@ -45,7 +45,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     ].join("\n");
 
     trackWhatsappForm(interest || copy.contact.other);
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    window.location.assign(whatsappLink(message));
   }
 
   return <main className="localizedPage" lang={locale} dir={localeDetails[locale].dir}>
