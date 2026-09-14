@@ -82,7 +82,12 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
 
     <section className="section shell palmGuideSummary" id="guide">
       <div><p className="eyebrow">The answer first</p><h2>A clearer way to<br /><em>read the market.</em></h2></div>
-      <div>{guide.summary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      <div>
+        {guide.summary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {guide.slug !== "palm-jebel-ali-villas-for-sale" && <p className="palmPillarLink">
+          Start with the complete <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link> buyer guide to compare current purchase routes, plots, collections and due diligence in one place.
+        </p>}
+      </div>
     </section>
 
     <section className="palmGuideContent section">

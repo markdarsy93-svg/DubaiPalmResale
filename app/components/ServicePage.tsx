@@ -35,6 +35,18 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
       <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{ui.discuss} <Arrow /></a></div>
     </section>
 
+    {locale === "en" && config.slug === "buy" && <aside className="palmSeoRoute shell" aria-label="Palm Jebel Ali buyer guide">
+      <span>Palm Jebel Ali intelligence</span>
+      <p>Buying on Dubai&apos;s new palm?</p>
+      <Link href="/palm-jebel-ali-villas-for-sale">Compare Palm Jebel Ali villas for sale <Arrow /></Link>
+    </aside>}
+
+    {locale === "en" && config.slug === "sell" && <aside className="palmSeoRoute shell" aria-label="Palm Jebel Ali market guidance">
+      <span>Palm Jebel Ali intelligence</span>
+      <p>Position your villa against the buyer&apos;s full choice.</p>
+      <Link href="/palm-jebel-ali-villas-for-sale">Review Palm Jebel Ali villas for sale <Arrow /></Link>
+    </aside>}
+
     <section className="serviceBenefits shell" aria-label={`${config.eyebrow} benefits`}>
       {config.benefits.map(([number,title,copy])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
     </section>

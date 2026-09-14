@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "./seo";
 
-export const PALM_REVIEWED = "25 August 2026";
-export const PALM_MODIFIED = "2026-08-25";
+export const PALM_REVIEWED = "14 September 2026";
+export const PALM_MODIFIED = "2026-09-14";
 
 export type PalmGuideSlug =
   | "palm-jebel-ali-villas-for-sale"
@@ -52,7 +52,7 @@ export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
     eyebrow: "Palm Jebel Ali buyer guide",
     title: "Palm Jebel Ali villas",
     emphasis: "for sale.",
-    lede: "A focused route to developer releases, verified resales and private beachfront opportunities—compared by position, design, payment status and long-term fit.",
+    lede: "Palm Jebel Ali villas for sale can include developer releases, verified resales and private beachfront opportunities—compared here by position, design, payment status and long-term fit.",
     description: "Explore Palm Jebel Ali villas for sale with a specialist comparison of releases, resales, villa collections, plots, prices and buyer due diligence.",
     keywords: ["Palm Jebel Ali villas for sale", "buy Palm Jebel Ali villa", "Palm Jebel Ali property", "Palm Jebel Ali beachfront villa"],
     stats: [["120 km", "planned coastline"], ["90 km", "planned beachfront"], ["5–7", "bedrooms in Frond F"], ["44", "Frond F villas"]],
