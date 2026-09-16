@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
+import LaunchCollection from "./components/LaunchCollection";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
@@ -138,6 +139,8 @@ export default function Home() {
         <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`Explore ${item.label}`}><Arrow /></a></div>
       </article>)}</div>
     </section>
+
+    <LaunchCollection />
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">

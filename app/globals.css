@@ -1,5 +1,38 @@
 @import "tailwindcss";
 
+.launchCollection{background:#f1ede4;scroll-margin-top:30px}
+.launchCollection h2 em{color:#82704c}
+.launchFilters{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.launchFilters button{min-height:44px;padding:12px 19px;border:1px solid #10221b33;background:transparent;font-size:11px;cursor:pointer}
+.launchFilters button[aria-pressed="true"]{background:#10221b;color:#fff;border-color:#10221b}
+.launchFilters button:focus-visible,.launchCard a:focus-visible{outline:2px solid #82704c;outline-offset:4px}
+.launchReviewed{font-size:11px;line-height:1.6;color:#636a60;margin-block:22px 35px}
+.launchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.launchCard{background:#fbfaf7;border:1px solid #10221b20;display:flex;flex-direction:column}
+.launchCardBody{padding:38px;display:flex;flex-direction:column;flex:1}
+.launchCard h3{font:36px/1.1 Georgia,serif;letter-spacing:-.03em;margin:18px 0 12px}
+.launchCard p{font-size:14px;line-height:1.75;color:#525f55}
+.launchCard .launchStatus{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#806a45;margin:0 0 24px}
+.launchLocation{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.launchLocation span{color:#657266}
+.launchCard .launchPlace{margin:0 0 14px;font-size:12px}
+.launchCard .launchType{font-size:11px;color:#10221b;font-weight:bold}
+.launchCard ul{padding:18px 0;margin:12px 0;list-style:none;border-block:1px solid #10221b20;display:grid;gap:10px;font-size:13px}
+.launchCard .launchNote{font-size:11px;line-height:1.65;margin-bottom:25px}
+.launchActions{display:flex;flex-wrap:wrap;gap:22px;margin-top:auto}
+.launchCard .launchSource{font-size:10px;color:#637163;text-decoration:underline;margin-top:24px;line-height:1.6}
+.launchFeature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.launchFeature>img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.launchEmpty{grid-column:1/-1;padding:48px;background:#fbfaf7;border:1px solid #10221b20}
+.launchEmpty h3{font:32px Georgia,serif;margin:16px 0}
+.launchEmpty>p:not(.eyebrow){max-width:620px;line-height:1.8;font-size:14px}
+.launchEmpty .textLink{margin-top:24px}
+.launchPageHeader{background:#10221b;color:#fff}
+.launchPageIntro{padding-block:85px 100px}
+.launchPageIntro h1{font-size:clamp(52px,7vw,96px);line-height:1;margin:0 0 30px}
+.launchPageIntro>p:last-child{max-width:580px;font:18px/1.7 Georgia,serif;color:#fff9}
+@media(max-width:760px){.launchGrid,.launchFeature{grid-template-columns:1fr}.launchFeature>img{min-height:0;height:280px}.launchCardBody{padding:28px}.launchCard h3{font-size:31px}.launchFilters button{padding:12px 14px}.launchEmpty{padding:28px}.launchPageIntro{padding-block:65px}.launchCard .textLink{font-size:10px}}
+
 :root{
   --ink:#10221b;
   --ink-2:#183029;

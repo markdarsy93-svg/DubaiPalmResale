@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   const serviceSlugs = Object.keys(serviceConfigs) as ServiceSlug[];
   const routes = [
+    { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/palm-jebel-ali-frond-f", changeFrequency: "daily" as const, priority: 1 },
     ...palmGuideSlugs.map((slug) => ({
       path: `/${slug}`,
