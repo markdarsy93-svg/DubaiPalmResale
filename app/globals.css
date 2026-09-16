@@ -287,31 +287,6 @@ h2{margin:0;font-size:clamp(48px,5.2vw,78px);line-height:.99}
 .footer>span{font-size:7px}
 .floatingCta{position:fixed;z-index:20;right:24px;bottom:24px;min-width:138px;height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gold);color:var(--ink);box-shadow:0 15px 45px #0004;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
 
-/* Palm Jebel Ali Frond F final-launch popup */
-.launchPopupBackdrop{position:fixed;z-index:1000;inset:0;padding:28px;display:grid;place-items:center;background:rgba(3,13,10,.82);backdrop-filter:blur(12px);animation:popupFade .45s ease both}
-.launchPopup{width:min(1040px,100%);min-height:620px;position:relative;display:grid;grid-template-columns:.88fr 1.12fr;overflow:hidden;background:#efe9dc;color:#10221b;box-shadow:0 45px 120px #0009;animation:popupLift .55s cubic-bezier(.2,.8,.2,1) both}
-.launchPopup:after{content:"";position:absolute;inset:14px;border:1px solid rgba(16,34,27,.18);pointer-events:none}
-.launchPopupClose{position:absolute;z-index:3;top:22px;right:22px;width:42px;height:42px;border:1px solid rgba(16,34,27,.3);background:#efe9dce6;color:#10221b;font:300 26px/1 Arial;cursor:pointer}
-.launchPopup[dir="rtl"] .launchPopupClose{right:auto;left:22px}
-.launchPopupImage{min-height:620px;background:linear-gradient(0deg,rgba(6,18,15,.46),rgba(6,18,15,.02) 65%),url("/frond-f-coral.jpg") center/cover no-repeat}
-.launchPopupCopy{position:relative;padding:70px 70px 54px;display:flex;flex-direction:column;justify-content:center}
-.launchPopupCopy .eyebrow{margin-bottom:15px;color:#886f49}
-.launchPopupFlag{width:max-content;margin-bottom:25px;padding:9px 13px;border:1px solid #9c443b;color:#8f332d;font-size:7px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.launchPopupCopy h2{margin:0 0 24px;font-size:clamp(48px,5.2vw,72px);line-height:.92}
-.launchPopupCopy>p{max-width:490px;margin:0;color:#58635e;font:16px/1.7 Georgia,"Times New Roman",serif}
-.launchPopupStats{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 32px;border-block:1px solid rgba(16,34,27,.2)}
-.launchPopupStats span{min-height:82px;padding:20px 12px 16px 0;font-size:7px;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}
-.launchPopupStats span+span{padding-left:14px;border-left:1px solid rgba(16,34,27,.2)}
-.launchPopupStats b{display:block;margin-bottom:7px;font:400 21px Georgia;letter-spacing:-.02em;text-transform:none}
-.launchPopupActions{display:flex;align-items:center;gap:26px}
-.launchPrimary{background:#9b453c;color:#fff}
-.launchPopupActions .textLink{font-size:7px}
-.launchPopupCopy>small{margin-top:24px;color:#7c8580;font-size:7px;letter-spacing:.08em;line-height:1.5;text-transform:uppercase}
-.launchRibbon{position:fixed;z-index:80;left:24px;bottom:24px;height:48px;padding:0 18px;display:flex;align-items:center;gap:24px;border:1px solid #b99b6966;background:#9b453cf2;color:#fff;box-shadow:0 15px 45px #0004;font-size:7px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
-.launchRibbon span{font-size:13px}
-@keyframes popupFade{from{opacity:0}to{opacity:1}}
-@keyframes popupLift{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
-
 /* Palm Jebel Ali Frond F one-page launch feature */
 .frondLaunch{background:#f6f1e7}
 .frondHero{min-height:100svh;position:relative;overflow:hidden;color:#fff;background:#091b17 url("/frond-f-hero.jpg") center/cover no-repeat}
@@ -439,8 +414,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .processGrid article:nth-child(3){border-left:0;border-top:1px solid var(--line)}
   .processGrid article:nth-child(4){border-top:1px solid var(--line)}
   .heroRail{width:calc(100% - 56px)}
-  .launchPopup{grid-template-columns:.78fr 1.22fr}
-  .launchPopupCopy{padding:62px 50px 48px}
   .frondHeroNumbers{width:calc(100% - 56px)}
   .frondVillaGrid{grid-template-columns:1fr}
   .frondVillaCard{min-height:430px}
@@ -514,18 +487,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .footer{padding:48px 0 85px;grid-template-columns:1fr 1fr}
   .footer>div{grid-column:1/-1}
   .floatingCta{right:16px;bottom:16px}
-  .launchPopupBackdrop{padding:12px;place-items:center}
-  .launchPopup{max-height:calc(100svh - 24px);min-height:0;display:block;overflow-y:auto}
-  .launchPopupImage{min-height:210px;background-position:center 54%}
-  .launchPopupCopy{padding:37px 28px 34px}
-  .launchPopupCopy h2{font-size:47px}
-  .launchPopupStats{grid-template-columns:1fr}
-  .launchPopupStats span{min-height:0;padding:13px 0;display:flex;align-items:center;justify-content:space-between}
-  .launchPopupStats span+span{padding-left:0;border-left:0;border-top:1px solid rgba(16,34,27,.2)}
-  .launchPopupStats b{margin:0}
-  .launchPopupActions{align-items:stretch;flex-direction:column;gap:18px}
-  .launchPopupActions .button{width:100%}
-  .launchRibbon{left:16px;bottom:76px;height:42px;padding:0 14px}
   .frondHero{min-height:900px;background-position:61% center}
   .frondHeroBody{min-height:760px;padding:75px 0 210px}
   .frondHero h1{font-size:54px}
@@ -564,10 +525,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .bioProof>span+span{padding-left:0;border-top:1px solid #10221b46;border-left:0}
   .footer{grid-template-columns:1fr}
   .footer>div{grid-column:auto}
-  .launchPopupCopy{padding:34px 22px 30px}
-  .launchPopupImage{min-height:175px}
-  .launchPopupClose{top:16px;right:16px}
-  .launchPopup[dir="rtl"] .launchPopupClose{left:16px}
   .frondHero h1{font-size:48px}
   .frondCollectionIntro article>div{left:25px;right:25px;bottom:26px}
   .frondCollectionIntro b{position:static;display:block;margin-top:18px}
