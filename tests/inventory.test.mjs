@@ -8,6 +8,7 @@ const {default:worker}=await import('../dist/server/index.js');
 const request=path=>worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
 test('World Islands keeps only Amali, with other islands removed and DAMAC stock preserved',async()=>{
   const removedProjects=['189','190','386','1445'];
+  for(const id of ['189','190','386'])assert.equal(isListedDeveloper(stock.projects[id].developer),false);
   const removed=stock.units.filter(u=>removedProjects.includes(u.projectId));
   assert.equal(removed.length,8);
   const sitemap=await(await request('/sitemap.xml')).text();

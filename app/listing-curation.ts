@@ -1,7 +1,7 @@
 export const MINIMUM_PRICE_GAP = 1_000_000;
 export const propertyTypes = ["Villa", "Townhouse", "Penthouse"] as const;
 export const isCollectionType = (type: string) => propertyTypes.some(value => value === type);
-export const isListedDeveloper = (developer: string) => !/reportage/i.test(developer);
+export const isListedDeveloper = (developer: string) => !/reportage|heart\s+of\s+europe/i.test(developer);
 export function isListedProject(project: { name: string; developer: string; district: string }) {
   const worldIslands = /\bworld\s+islands?\b/i.test(project.district);
   return isListedDeveloper(project.developer) && (!worldIslands || /^amali island$/i.test(project.name.trim()));
