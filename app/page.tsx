@@ -2,7 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
-import LaunchCollection from "./components/LaunchCollection";
+import DeveloperStock from "./components/DeveloperStock";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
@@ -140,7 +140,7 @@ export default function Home() {
       </div>
     </section>
 
-    <LaunchCollection compact />
+    <DeveloperStock compact />
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">

@@ -6,7 +6,7 @@ import { ServiceSlug, WHATSAPP, whatsappHref } from "../service-data";
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
 const chromeUi: Record<Locale, { menu: string; launch: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
-  en: { menu: "Menu", launch: "New launches", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
+  en: { menu: "Menu", launch: "Developer stock", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
   ar: { menu: "القائمة", launch: "مشاريع جديدة", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس عبر واتساب" },
   fr: { menu: "Menu", launch: "Nouveaux projets", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice sur WhatsApp" },
   ru: { menu: "Меню", launch: "Новые проекты", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис в WhatsApp" },
@@ -70,7 +70,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link>
       <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
-      <Link href="/new-launches">UAE new launches</Link>
+      <Link href="/new-launches">Developer villas &amp; townhouses</Link>
       <a href="https://palmjebelali-resale.com/" target="_blank" rel="noreferrer">Palm Jebel Ali resale</a>
       <a href="https://www.instagram.com/markdarsy_therealtor/" target="_blank" rel="noreferrer">Instagram</a>
       <a href="https://www.facebook.com/61584814370427/" target="_blank" rel="noreferrer">Facebook</a>
