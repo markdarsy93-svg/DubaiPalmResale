@@ -1,0 +1,29 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { palmFilm } from "./CinematicHero";
+import { Arrow } from "./SiteChrome";
+
+const films = [
+  { title: "An island, imagined.", place: "Palm Jebel Ali", image: "/frond-f-hero.jpg", source: "https://www.nakheel.com/en/developments/nakheel-collections/palmjebelali", caption: "The island vision / Nakheel" },
+  { title: "At the water’s edge.", place: "The Beach Collection", image: "/frond-f-beach.jpg", source: "https://www.youtube.com/watch?v=1tVgkIZPjrg", caption: "The Beach Collection / Nakheel" },
+];
+
+export default function PropertyCinema() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  function open(index: number) { setActive(index); dialog.current?.showModal(); }
+  function close() { dialog.current?.close(); setActive(null); }
+  return <section className="propertyCinema section" id="property-films" aria-labelledby="cinema-heading">
+    <header className="sectionHead shell"><div><p className="eyebrow">Architecture in motion</p><h2 id="cinema-heading">A different<br /><em>perspective.</em></h2></div><p>Step inside the vision for Palm Jebel Ali. Discover the island and its beachfront architecture through Nakheel’s project films.</p></header>
+    <div className="cinemaGrid shell">{films.map((film, index) => <article key={film.title}><button className="cinemaPoster" onClick={() => open(index)} aria-label={`Watch ${film.place} film`}><img src={film.image} alt={film.place} width="1000" height="700" loading="lazy" /><span className="filmPlay" aria-hidden="true">▷</span><span className="filmCaption">{film.caption}</span></button><div className="cinemaInfo"><div><p className="eyebrow">{film.place}</p><h3>{film.title}</h3></div><button className="textLink" onClick={() => open(index)}>Play film <Arrow /></button></div></article>)}</div>
+    <div className="cinemaNote shell"><p>Developer visualisations show the project vision. Designs and specifications are subject to the developer’s final confirmation.</p><Link className="textLink" href="/palm-jebel-ali-villas-for-sale">Explore Palm Jebel Ali <Arrow /></Link></div>
+    <dialog className="filmDialog" ref={dialog} onCancel={() => setActive(null)} onClose={() => setActive(null)} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-label={active === null ? "Property film" : films[active].place + " film"}>
+      <div className="filmDialogHeader"><p>{active !== null ? films[active].caption : "Property film"}</p><button onClick={close} aria-label="Close film">Close ×</button></div>
+      {active === 0 && <video key="island" src={palmFilm} poster="/frond-f-hero.jpg" controls autoPlay playsInline preload="metadata" />}
+      {active === 1 && <iframe key="beach" title="Nakheel — Discover the Beach Collection at Palm Jebel Ali" src="https://www.youtube-nocookie.com/embed/1tVgkIZPjrg?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
+      {active !== null && <a className="filmSource" href={films[active].source} target="_blank" rel="noreferrer">Watch on the developer’s source <Arrow /></a>}
+    </dialog>
+  </section>;
+}

@@ -26,7 +26,7 @@ export default function DeveloperStock({ compact = false, initialEmirate = "", i
       && (!search.trim() || `${project.name} ${project.developer} ${project.district}`.toLowerCase().includes(search.trim().toLowerCase()));
   }), [emirate, developer, type, beds, budget, search]);
   const filtered = useMemo(() => curateListings(matching, luxuryFeaturedIds, compact ? luxuryFeatured : []).sort((a, b) => sort === "price-desc" ? b.price - a.price : sort === "size-desc" ? b.size - a.size : a.price - b.price), [matching, sort, compact]);
-  const visible = compact ? filtered.slice(0, 3) : filtered.slice((page - 1) * 24, page * 24);
+  const visible = compact ? filtered.slice(0, 4) : filtered.slice((page - 1) * 24, page * 24);
   const resetPage = (setter: (value: string) => void) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { setter(event.target.value); setPage(1); };
   const chooseEmirate = (value: string) => { setEmirate(value); setDeveloper(""); setPage(1); };
   const changePage = (next: number) => { setPage(next); document.getElementById("developer-stock")?.scrollIntoView({ block: "start" }); };

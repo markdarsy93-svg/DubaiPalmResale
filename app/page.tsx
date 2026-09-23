@@ -5,8 +5,10 @@ import Link from "next/link";
 import DeveloperStock from "./components/DeveloperStock";
 import LuxuryHighlights from "./components/LuxuryHighlights";
 import WhyDubai from "./components/WhyDubai";
+import CinematicHero from "./components/CinematicHero";
+import PropertyCinema from "./components/PropertyCinema";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
-import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { Arrow, FloatingWhatsapp, SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
 const collections = [
@@ -99,31 +101,12 @@ export default function Home() {
   }
 
   return <main className="luxuryHome">
-    <section className="hero" id="home">
-      <div className="shade" />
-      <SiteHeader />
-
-      <div className="heroBody shell">
-        <p className="eyebrow light">Mark &amp; Alice · Private Property Advisory</p>
-        <h1>A life beyond<br /><em>the exceptional.</em></h1>
-        <p className="lede">Landmark villas, waterfront townhouses and penthouse enquiries. Your private route to the Emirates&apos; most remarkable addresses.</p>
-        <div className="heroActions">
-          <a className="button gold" href="#super-luxury">Explore super luxury <Arrow /></a>
-          <a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like to receive today's private Dubai property selection.")}`} target="_blank" rel="noreferrer">Request private list <Arrow /></a>
-        </div>
-      </div>
-
-      <div className="heroRail">
-        <a href="#super-luxury"><span>01</span><b>Super luxury</b><small>Our standout developer selection</small></a>
-        <a href="#developer-stock"><span>02</span><b>Explore the Emirates</b><small>Dubai · Abu Dhabi · Beyond</small></a>
-        <a href="#why-dubai"><span>03</span><b>Why Dubai</b><small>A city for your next chapter</small></a>
-      </div>
-    </section>
-
-    <section className="marquee" aria-label="Specialist services"><div>VILLA ACQUISITION <i>◆</i> OFF-MARKET ACCESS <i>◆</i> WATERFRONT SPECIALISTS <i>◆</i> PRIVATE SALES <i>◆</i> LAUNCH ADVISORY <i>◆</i> VILLA ACQUISITION</div></section>
+    <CinematicHero />
+    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors <Arrow /></a><span>Dubai · Abu Dhabi · The Emirates</span></div>
 
     <LuxuryHighlights />
     <DeveloperStock compact />
+    <PropertyCinema />
     <WhyDubai />
 
     <section className="intro section shell" id="expertise">
@@ -140,7 +123,7 @@ export default function Home() {
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
-      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">Advice for every<br />property decision.</h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
+      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">A complete<br /><em>perspective.</em></h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
       <div className="serviceHubGrid shell">
         {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
       </div>

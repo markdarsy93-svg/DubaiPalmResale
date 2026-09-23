@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { SiteHeader, Arrow } from "./SiteChrome";
+
+export const palmFilm = "https://www.nakheel.com/videos/nakheelcorporatelibraries/default-video-library/palm-jebel-ali.mp4?sfvrsn=a35b6dcb_6";
+
+export default function CinematicHero() {
+  const stage = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const frame = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [reduced, setReduced] = useState(true);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const update = () => {
+      setReduced(preference.matches);
+      setEnabled(!preference.matches && !connection?.saveData);
+    };
+    update();
+    preference.addEventListener("change", update);
+    return () => { preference.removeEventListener("change", update); cancelAnimationFrame(frame.current); };
+  }, []);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element || !enabled) return;
+    let visible = true;
+    const sync = () => {
+      if (visible && !document.hidden) element.play().catch(() => setPlaying(false));
+      else element.pause();
+    };
+    const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: .1 });
+    if (stage.current) observer.observe(stage.current);
+    document.addEventListener("visibilitychange", sync);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); element.pause(); };
+  }, [enabled]);
+
+  function move(event: React.PointerEvent<HTMLElement>) {
+    if (reduced || !enabled || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      stage.current?.style.setProperty("--scene-x", `${x * 16}px`);
+      stage.current?.style.setProperty("--scene-y", `${y * 12}px`);
+      stage.current?.style.setProperty("--scene-rotate", `${x * 3}deg`);
+    });
+  }
+  function reset() {
+    cancelAnimationFrame(frame.current);
+    stage.current?.style.setProperty("--scene-x", "0px");
+    stage.current?.style.setProperty("--scene-y", "0px");
+    stage.current?.style.setProperty("--scene-rotate", "0deg");
+  }
+  return <section className="cinematicHero" id="home" ref={stage} onPointerMove={move} onPointerLeave={reset} style={{ "--scene-x": "0px", "--scene-y": "0px", "--scene-rotate": "0deg" } as CSSProperties}>
+    <div className={`cinematicBackdrop ${loaded ? "isPlaying" : ""}`} aria-hidden="true">
+      <img src="/frond-f-hero.jpg" alt="" width="1920" height="1080" fetchPriority="high" />
+      {enabled && <video ref={video} src={palmFilm} muted loop playsInline preload="none" onPlaying={() => { setLoaded(true); setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => { setLoaded(false); setEnabled(false); }} />}
+    </div>
+    <div className="cinematicVeil" />
+    <SiteHeader />
+    <div className="cinematicTitle shell">
+      <p className="eyebrow">Dubai &amp; the Emirates / Private property advisory</p>
+      <h1><span>Mark <i>&amp;</i></span><span className="copperName">Alice.</span></h1>
+      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="button gold" href="#developer-stock">Explore the portfolio <Arrow /></a></div>
+    </div>
+    <Link className="floatingResidence" href="/properties/5955-v9"><img src="/stock/5955.webp" alt="Raffles Villas on Palm Jumeirah" width="720" height="405" /><span>In the collection / Palm Jumeirah</span><b>Raffles Villas <Arrow /></b></Link>
+    <div className="cinematicBottom shell"><a href="#super-luxury">Scroll to discover <span aria-hidden="true">↓</span></a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>
+    <p className="cinematicCredit">Palm Jebel Ali · Developer film by Nakheel</p>
+  </section>;
+}

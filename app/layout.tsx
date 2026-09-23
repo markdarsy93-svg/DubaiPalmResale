@@ -4,6 +4,7 @@ import "./globals.css";
 import "./luxury.css";
 import "./inventory.css";
 import "./collection.css";
+import "./cinematic.css";
 import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
