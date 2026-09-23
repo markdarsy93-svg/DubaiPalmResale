@@ -1,11 +1,42 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile,stat} from 'node:fs/promises';
-import {curateListings,isCollectionType,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
+import {curateListings,isCollectionType,isListedDeveloper,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
 const stock=JSON.parse(await readFile(new URL('../app/data/developer-inventory.json',import.meta.url),'utf8'));
 const details=JSON.parse(await readFile(new URL('../app/data/property-details.json',import.meta.url),'utf8'));
 const {default:worker}=await import('../dist/server/index.js');
 const request=path=>worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
+test('Reportage stock is removed from catalogue filters, public routes and sitemap',async()=>{
+  const removedProjects=Object.entries(stock.projects).filter(([,p])=>/reportage/i.test(p.developer));
+  assert.equal(removedProjects.length,8);
+  const removedIds=new Set(removedProjects.map(([id])=>id));
+  assert.equal(stock.units.filter(u=>removedIds.has(u.projectId)&&isCollectionType(u.type)).length,502);
+  const sitemap=await(await request('/sitemap.xml')).text();
+  for(const unit of stock.units.filter(u=>removedIds.has(u.projectId)))assert.ok(!sitemap.includes('/properties/'+unit.id));
+  for(const [projectId,p] of removedProjects){
+    assert.equal(isListedDeveloper(p.developer),false);
+    const unit=stock.units.find(u=>u.projectId===projectId);
+    assert.equal((await request('/properties/'+unit.id)).status,404);
+  }
+  for(const path of ['/','/new-launches','/new-launches?emirate=Dubai&type=Townhouse']){
+    const html=await(await request(path)).text();
+    const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+    assert.doesNotMatch(visible,/Reportage|Taormina Village|Verdana|Reportage Hills/i);
+  }
+});
+test('Modon has an official project showcase without invented individual stock',async()=>{
+  const {modonEast}=await import('../app/modon-media.ts');
+  const response=await request('/modon-nawayef-east');assert.equal(response.status,200);
+  const html=await response.text();
+  assert.match(html,/Individual availability on enquiry/);assert.match(html,/not photographs of completed or individually available units/);
+  assert.match(html,/Confirm on enquiry/);assert.match(html,/preload="none"/);
+  for(const src of [modonEast.video,modonEast.source])assert.ok(html.includes(src));
+  assert.ok(html.includes('world.modon.com/abu-dhabi/hudayriyat/'));
+  for(const photo of modonEast.images){assert.ok(html.includes(photo.url));assert.ok((await stat(new URL('../public'+photo.url,import.meta.url))).size>10000);}
+  assert.equal(modonEast.images.length,6);
+  assert.equal(stock.units.filter(u=>/modon/i.test(stock.projects[u.projectId].developer)).length,0);
+  for(const path of ['/','/new-launches','/sitemap.xml'])assert.ok((await(await request(path)).text()).includes('/modon-nawayef-east'));
+});
 test('the imported developer stock has unique eligible units and real images',async()=>{
   assert.equal(stock.coverage.projectsReviewed,108);assert.equal(stock.coverage.uponRequest.length,11);assert.equal(stock.units.length,2448);assert.equal(new Set(stock.units.map(u=>u.id)).size,2448);assert.equal(stock.coverage.complete,false);
   assert.equal(stock.units.filter(u=>stock.projects[u.projectId].emirate==='Dubai').length,1813);assert.equal(stock.units.filter(u=>stock.projects[u.projectId].emirate==='Abu Dhabi').length,635);
@@ -33,7 +64,7 @@ test('floor drawings match imported unit references and all local media exist',a
 
 test('curation preserves source prices and enforces AED 1M gaps across filters',()=>{
   const before=JSON.stringify(stock);
-  const eligible=stock.units.filter(unit=>isCollectionType(unit.type));
+  const eligible=stock.units.filter(unit=>isCollectionType(unit.type)&&isListedDeveloper(stock.projects[unit.projectId].developer));
   const preferred=['777-7','5955-v9','7198-bayn-views-v-01-sw'];
   const featured=eligible.filter(unit=>preferred.includes(unit.id));
   for(const emirate of ['', 'Dubai', 'Abu Dhabi', 'Sharjah'])for(const type of ['', 'Villa', 'Townhouse', 'Penthouse']){
