@@ -202,10 +202,10 @@ export default function Home() {
           <div className="bioIdentity"><span>02 · Alice&apos;s bio</span><b>AA</b></div>
           <h3>Alice Al Raheb</h3>
           <h4>Dubai Property Associate Director · Private Client Advisor</h4>
-          <p>With over 10 years of experience in Dubai&apos;s real estate market, Alice Al Raheb specialises in advising private clients, investors and homeowners across some of the city&apos;s most sought-after residential opportunities.</p>
+          <p>With over 10 years of experience in Dubai&apos;s real estate market, Alice Al Raheb specialises in advising private clients, investors and homeowners across some of the city&apos;s most sought-after residential opportunities. She closes AED 1 billion in property transactions annually.</p>
           <p>Her approach is personal, strategic and relationship-led. By understanding each client&apos;s lifestyle, investment objectives and long-term priorities, Alice provides carefully selected opportunities tailored to their individual goals.</p>
           <p>With extensive knowledge of Dubai&apos;s luxury, off-plan and investment markets, Alice is known for making complex property decisions feel clear and considered. From the first conversation and property selection through negotiation, acquisition and completion, she provides a seamless, highly personalised service built on trust, market knowledge and long-term relationships.</p>
-          <div className="bioProof"><span><b>10+ years</b>Dubai real estate</span><span><b>1:1</b>Private client strategy</span><span><b>A–Z</b>Acquisition guidance</span></div>
+          <div className="bioProof"><span><b>10+ years</b>Dubai real estate</span><span><b>AED 1B</b>Annual property transactions</span><span><b>A–Z</b>Acquisition guidance</span></div>
         </article>
       </div>
     </section>
