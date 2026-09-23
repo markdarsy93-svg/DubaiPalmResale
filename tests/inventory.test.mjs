@@ -1,11 +1,35 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile,stat} from 'node:fs/promises';
-import {curateListings,isCollectionType,isListedDeveloper,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
+import {curateListings,isCollectionType,isListedDeveloper,isListedProject,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
 const stock=JSON.parse(await readFile(new URL('../app/data/developer-inventory.json',import.meta.url),'utf8'));
 const details=JSON.parse(await readFile(new URL('../app/data/property-details.json',import.meta.url),'utf8'));
 const {default:worker}=await import('../dist/server/index.js');
 const request=path=>worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
+test('World Islands keeps only Amali, with other islands removed and DAMAC stock preserved',async()=>{
+  const removedProjects=['189','190','386','1445'];
+  const removed=stock.units.filter(u=>removedProjects.includes(u.projectId));
+  assert.equal(removed.length,8);
+  const sitemap=await(await request('/sitemap.xml')).text();
+  for(const unit of removed){
+    assert.equal((await request('/properties/'+unit.id)).status,404);
+    assert.ok(!sitemap.includes('/properties/'+unit.id));
+  }
+  const retained=stock.units.filter(u=>isCollectionType(u.type)&&isListedProject(stock.projects[u.projectId]));
+  assert.deepEqual([...new Set(retained.filter(u=>stock.projects[u.projectId].district==='The World Islands').map(u=>u.projectId))],['777']);
+  assert.equal((await request('/properties/777-7')).status,200);
+  assert.ok(sitemap.includes('/properties/777-7'));
+  const damac=stock.units.filter(u=>stock.projects[u.projectId].developer==='DAMAC Properties'&&isCollectionType(u.type));
+  assert.ok(damac.length>0);
+  for(const unit of damac){assert.ok(retained.includes(unit));assert.ok(sitemap.includes('/properties/'+unit.id));}
+  assert.equal((await request('/properties/'+damac[0].id)).status,200);
+  for(const path of ['/','/new-launches','/new-launches?emirate=Dubai&type=Villa']){
+    const html=await(await request(path)).text();
+    const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+    assert.doesNotMatch(visible,/Germany Island Villas|Sweden Beach Palace|The Floating Seahorse|Zuha Island|The Heart of Europe/);
+    if(path==='/')assert.match(visible,/Amali Island/);
+  }
+});
 test('Reportage stock is removed from catalogue filters, public routes and sitemap',async()=>{
   const removedProjects=Object.entries(stock.projects).filter(([,p])=>/reportage/i.test(p.developer));
   assert.equal(removedProjects.length,8);
@@ -64,7 +88,7 @@ test('floor drawings match imported unit references and all local media exist',a
 
 test('curation preserves source prices and enforces AED 1M gaps across filters',()=>{
   const before=JSON.stringify(stock);
-  const eligible=stock.units.filter(unit=>isCollectionType(unit.type)&&isListedDeveloper(stock.projects[unit.projectId].developer));
+  const eligible=stock.units.filter(unit=>isCollectionType(unit.type)&&isListedProject(stock.projects[unit.projectId]));
   const preferred=['777-7','5955-v9','7198-bayn-views-v-01-sw'];
   const featured=eligible.filter(unit=>preferred.includes(unit.id));
   for(const emirate of ['', 'Dubai', 'Abu Dhabi', 'Sharjah'])for(const type of ['', 'Villa', 'Townhouse', 'Penthouse']){

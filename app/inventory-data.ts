@@ -1,9 +1,9 @@
 import snapshot from "./data/developer-inventory.json";
-import { isCollectionType, isListedDeveloper } from "./listing-curation";
+import { isCollectionType, isListedProject } from "./listing-curation";
 export type StockProject = {name:string;developer:string;district:string;emirate:string;image:string;sourceUrl:string;completion:string;ownership:string;furnishing:string};
 export type StockUnit = {id:string;projectId:string;number:string;type:string;layout?:string;bedrooms:number|null;size:number;price:number;pricePerSqft:number|null;height:string;floor:string;view:string};
 export const inventory = snapshot as {checkedAt:string;projects:Record<string,StockProject>;units:StockUnit[];featured:string[];coverage:{projectsReviewed:number;projectsWithUnits:number;uponRequest:string[]}};
-export const collectionUnits = inventory.units.filter(unit => isCollectionType(unit.type) && isListedDeveloper(inventory.projects[unit.projectId].developer));
+export const collectionUnits = inventory.units.filter(unit => isCollectionType(unit.type) && isListedProject(inventory.projects[unit.projectId]));
 export const luxuryFeaturedIds = ["777-7", "5955-v9", "7198-bayn-views-v-01-sw"];
 export const luxuryFeatured = luxuryFeaturedIds.flatMap(id => collectionUnits.find(unit => unit.id === id) || []);
 export const money=(n:number)=>`AED ${n.toLocaleString("en-US",{maximumFractionDigits:2})}`;
