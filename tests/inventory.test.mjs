@@ -64,3 +64,22 @@ test('homepage features and Emirate links render; excluded property types cannot
     assert.ok(!sitemap.includes('/properties/'+unit.id));
   }
 });
+
+test('Aldar media and layouts stay attached to their exact stock records',async()=>{
+  const media=JSON.parse(await readFile(new URL('../app/data/developer-media.json',import.meta.url),'utf8'));
+  for(const [id,entry] of Object.entries(media)){
+    const unit=stock.units.find(u=>u.id===id);assert.equal(unit.projectId,'1777');assert.equal(unit.type,'Villa');
+    assert.match(entry.sourceUrl,/^https:\/\/world\.aldar\.com\/uae\/dubai\/athlon\/property\/Zeston-/);
+    assert.match(entry.video,new RegExp('v_p_'+unit.bedrooms+'b_b\\.mp4'));
+    const html=await(await request('/properties/'+id)).text();
+    assert.match(html,/Explore in 3D/);assert.match(html,/panoramic interior visualisations/);assert.match(html,/not photographs of a completed home/);
+    assert.ok(html.includes(entry.video));assert.ok(html.includes(unit.price.toLocaleString('en-US',{maximumFractionDigits:2})));
+    for(const asset of [...entry.images,...entry.floorPlans]){assert.ok(html.includes(asset.url));assert.ok((await stat(new URL('../public'+asset.url,import.meta.url))).size>1000);}
+    const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,'');
+    assert.ok(!visible.includes(unit.number));assert.doesNotMatch(visible,/Zeston-11-01|Zeston-51-01|Delphi-103-04/);
+  }
+  const other=await(await request('/properties/1777-athlon-zeston-v-46-01')).text();
+  assert.ok(!other.includes('/stock/aldar/'));assert.ok(!other.includes('id="developer-media"'));
+  const home=await(await request('/')).text();assert.match(home,/Athlon \/ Five-bedroom villa/);assert.match(home,/Athlon \/ Six-bedroom villa/);
+  for(const id of Object.keys(media))assert.ok(home.includes('/properties/'+id));
+});

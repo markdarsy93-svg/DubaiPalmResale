@@ -1,0 +1,60 @@
+{
+  "1777-athlon-zeston-v-11-01": {
+    "developer": "Aldar",
+    "checkedAt": "24 September 2026",
+    "sourceUrl": "https://world.aldar.com/uae/dubai/athlon/property/Zeston-11-01?unitstate=interior&scheme=S1&furnished=true",
+    "tourUrl": "https://world.aldar.com/uae/dubai/athlon/property/Zeston-11-01/0?scheme=S1&unitstate=interior&furnished=true",
+    "video": "https://world.aldar.com/assets/container_projects/project_1-0-0_uae_dubai_athlon/backplate_video_property/backplate_video_property_day_v_p_5b_b.mp4?v5",
+    "images": [
+      {
+        "url": "/stock/aldar/five-living.jpg",
+        "label": "Formal living room"
+      },
+      {
+        "url": "/stock/aldar/five-dining.jpg",
+        "label": "Dining room"
+      },
+      {
+        "url": "/stock/aldar/five-kitchen.jpg",
+        "label": "Kitchen"
+      }
+    ],
+    "floorPlans": [
+      {
+        "url": "/stock/aldar/five-ground.webp",
+        "label": "Ground floor · Aldar furnished visualisation"
+      },
+      {
+        "url": "/stock/aldar/five-first.webp",
+        "label": "First floor · Aldar furnished visualisation"
+      }
+    ]
+  },
+  "1777-athlon-zeston-v-51-01": {
+    "developer": "Aldar",
+    "checkedAt": "24 September 2026",
+    "sourceUrl": "https://world.aldar.com/uae/dubai/athlon/property/Zeston-51-01?unitstate=interior&scheme=S1&furnished=true",
+    "tourUrl": "https://world.aldar.com/uae/dubai/athlon/property/Zeston-51-01/0?scheme=S1&unitstate=interior&furnished=true",
+    "video": "https://world.aldar.com/assets/container_projects/project_1-0-0_uae_dubai_athlon/backplate_video_property/backplate_video_property_day_v_p_6b_b.mp4?v5",
+    "images": [
+      {
+        "url": "/stock/aldar/six-living.jpg",
+        "label": "Formal living room"
+      },
+      {
+        "url": "/stock/aldar/six-dining.jpg",
+        "label": "Dining room"
+      },
+      {
+        "url": "/stock/aldar/six-kitchen.jpg",
+        "label": "Kitchen"
+      }
+    ],
+    "floorPlans": [
+      {
+        "url": "/stock/aldar/six-ground.webp",
+        "label": "Ground floor · Aldar furnished visualisation"
+      }
+    ]
+  }
+}

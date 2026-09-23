@@ -3,6 +3,7 @@ import { inventory, money, layoutLabel, type StockUnit } from "../inventory-data
 import { floorDrawings, handoverLabel, paymentSummary, propertyDetails } from "../property-details";
 import { Arrow } from "./SiteChrome";
 import DepthImage from "./DepthImage";
+import { developerMedia } from "../developer-media";
 
 export default function PropertyCard({ unit }: { unit: StockUnit }) {
   const project = inventory.projects[unit.projectId];
@@ -14,6 +15,7 @@ export default function PropertyCard({ unit }: { unit: StockUnit }) {
       <p className="stockLocation">{project.emirate}<span> / {project.district}</span></p>
       <h3><Link href={`/properties/${unit.id}`}>{project.name}</Link></h3>
       <p className="stockReference">{project.developer}</p>
+      {developerMedia[unit.id]&&<Link className="stockMediaLink" href={`/properties/${unit.id}#developer-media`}>Film · Interior panoramas · 3D tour <Arrow/></Link>}
       <div className="stockSpecs"><span>{layoutLabel(unit)}</span><span>{unit.size.toLocaleString("en-US")} ft²</span></div>
       <p className="stockPrice">{money(unit.price)}</p>
       <dl className="stockExtra">
