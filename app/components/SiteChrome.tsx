@@ -39,10 +39,9 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
     </Link>
     <div className="links serviceLinks">
-      {visibleServices.map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      {visibleServices.slice(0, 2).map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <Link className="launchNavLink" href="/new-launches">{ui.launch}</Link>
       <Link href={`${home}#addresses`}>{ui.communities}</Link>
-      <Link href={`${home}#about`}>{ui.about}</Link>
     </div>
     <LanguageSwitcher locale={locale} current={current} />
     <details className="mobileMenu">

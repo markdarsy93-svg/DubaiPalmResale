@@ -15,16 +15,17 @@ const launches = [
   { name: "Azizi Florence", developer: "Azizi Developments", emirate: "Sharjah", location: "Sharjah", status: "Recent launch · 10 September 2026", type: "Villas · Townhouses · Apartments", description: "A new freehold master community announced for Sharjah, with villas, townhouses, apartments and a substantial central park. A recent addition to the UAE family-home market.", details: ["3-bedroom townhouses announced from AED 1.89M", "Freehold master community"], source: "https://www.zawya.com/en/press-release/companies-news/azizi-developments-introduces-aed-30bln-master-planned-community-azizi-florence-in-sharjah-483429", sourceLabel: "Developer press release · 9 September 2026", note: "Launch event announced for 10 September. Starting price is announcement-stage guidance; current availability and terms require confirmation." },
 ];
 
-export default function LaunchCollection() {
+export default function LaunchCollection({ compact = false }: { compact?: boolean }) {
   const [emirate, setEmirate] = useState("All emirates");
-  const visible = launches.filter(project => emirate === "All emirates" || project.emirate === emirate);
-  return <section className="launchCollection section" id="new-launches">
+  const visible = compact ? [launches[4], launches[0], launches[2]] : launches.filter(project => emirate === "All emirates" || project.emirate === emirate);
+  return <section className={`launchCollection section ${compact ? "launchEdit" : ""}`} id="new-launches">
     <header className="sectionHead shell"><div><p className="eyebrow">The UAE launch collection</p><h2>New places.<br /><em>New possibilities.</em></h2></div><p>Selected villas, townhouses and emerging apartment opportunities across the Emirates. Explore by location and speak to us about the latest release.</p></header>
-    <div className="launchFilters shell" role="group" aria-label="Filter launches by emirate">{emirates.map(item => <button key={item} aria-pressed={item === emirate} onClick={() => setEmirate(item)}>{item}</button>)}</div>
+    {!compact && <div className="launchFilters shell" role="group" aria-label="Filter launches by emirate">{emirates.map(item => <button key={item} aria-pressed={item === emirate} onClick={() => setEmirate(item)}>{item}</button>)}</div>}
     <p className="launchReviewed shell">Reviewed 16 September 2026 · Featured projects and recent releases. A listing here does not imply it first launched this week.</p>
     <div className="launchGrid shell" aria-live="polite">
       {visible.map(project => <article className={`launchCard ${project.image ? "launchFeature" : ""}`} key={project.name}>
         {project.image && <img src={project.image} alt="Modon artist’s impression of Wadeem Gardens" width={1080} height={600} loading="lazy" />}
+        {compact && project.href === "/palm-jebel-ali-frond-f" && <img src="/frond-f-beach.jpg" alt="Palm Jebel Ali Beach villa architectural rendering" width={1080} height={600} loading="lazy" />}
         <div className="launchCardBody"><p className="launchStatus">{project.status}</p><div className="launchLocation">{project.emirate} <span> / {project.developer}</span></div><h3>{project.name}</h3><p className="launchPlace">{project.location}</p><p className="launchType">{project.type}</p><p>{project.description}</p><ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul><p className="launchNote">{project.note}</p>
           <div className="launchActions">{project.href && <Link className="textLink" href={project.href}>View project <Arrow /></Link>}<a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me confirmed launch details and current availability for ${project.name} in ${project.emirate}.`)}`} target="_blank" rel="noreferrer">{project.status.startsWith("Early") ? "Register interest" : "Request latest details"} <Arrow /></a></div>
           {project.source && <a className="launchSource" href={project.source} target="_blank" rel="noreferrer">{project.sourceLabel} ↗</a>}
@@ -32,5 +33,6 @@ export default function LaunchCollection() {
       </article>)}
       {visible.length === 0 && <div className="launchEmpty"><p className="eyebrow">{emirate}</p><h3>Your next address, thoughtfully selected.</h3><p>Our next verified launch selection for {emirate} will appear here. Tell us what you are looking for and we will help you explore current opportunities.</p><a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, I am interested in villa and townhouse launches in ${emirate}. Please send me confirmed opportunities.`)}`} target="_blank" rel="noreferrer">Discuss {emirate} <Arrow /></a></div>}
     </div>
+    {compact && <div className="shell launchAll"><Link className="textLink" href="/new-launches">Explore all UAE launches <Arrow /></Link><p>View the full collection, release details and emirate filters.</p></div>}
   </section>;
 }

@@ -47,7 +47,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     window.location.assign(whatsappLink(message));
   }
 
-  return <main className="localizedPage" lang={locale} dir={localeDetails[locale].dir}>
+  return <main className="localizedPage luxuryHome" lang={locale} dir={localeDetails[locale].dir}>
     <section className="hero" id="home">
       <div className="shade" />
       <SiteHeader locale={locale} />

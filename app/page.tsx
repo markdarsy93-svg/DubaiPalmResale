@@ -96,14 +96,14 @@ export default function Home() {
     window.location.assign(`${WHATSAPP}?text=${encodeURIComponent(message)}`);
   }
 
-  return <main>
+  return <main className="luxuryHome">
     <section className="hero" id="home">
       <div className="shade" />
       <SiteHeader />
 
       <div className="heroBody shell">
         <p className="eyebrow light">Dubai · Private Property Advisory</p>
-        <h1>Dubai&apos;s exceptional<br />addresses. <em>Curated.</em></h1>
+        <h1>Exceptional addresses.<br /><em>Personally curated.</em></h1>
         <p className="lede">A private route to landmark villas, waterfront homes and the new communities shaping Dubai&apos;s next chapter.</p>
         <div className="heroActions">
           <a className="button gold" href="#addresses">Explore the collection <Arrow /></a>
@@ -112,9 +112,9 @@ export default function Home() {
       </div>
 
       <div className="heroRail">
-        <div><span>01</span><b>Waterfront icons</b><small>Palm Jumeirah · Palm Jebel Ali</small></div>
-        <div><span>02</span><b>Private estates</b><small>Emirates Hills · Dubai Hills</small></div>
-        <div><span>03</span><b>Future communities</b><small>The Oasis · Sobha Sanctuary</small></div>
+        <a href="#collections"><span>01</span><b>Waterfront icons</b><small>Palm Jumeirah · Palm Jebel Ali</small></a>
+        <a href="#collections"><span>02</span><b>Private estates</b><small>Emirates Hills · Dubai Hills</small></a>
+        <a href="#collections"><span>03</span><b>Future communities</b><small>The Oasis · Sobha Sanctuary</small></a>
       </div>
     </section>
 
@@ -125,14 +125,7 @@ export default function Home() {
       <div className="copy"><p>We advise buyers, investors and owners across Dubai&apos;s most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice <Arrow /></a></div>
     </section>
 
-    <section className="serviceHub section" aria-labelledby="services-title">
-      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">Advice for every<br />property decision.</h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
-      <div className="serviceHubGrid shell">
-        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
-      </div>
-    </section>
-
-    <section className="collections section">
+    <section className="collections section" id="collections">
       <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From established trophy addresses to the next generation of master communities.</p></header>
       <div className="collectionGrid shell">{collections.map((item, index)=><article className={`collectionCard ${item.image} collection${index}`} key={item.label}>
         <div className="collectionTop"><span>0{index + 1}</span><p>{item.label}</p></div>
@@ -140,7 +133,14 @@ export default function Home() {
       </article>)}</div>
     </section>
 
-    <LaunchCollection />
+    <section className="serviceHub section" aria-labelledby="services-title">
+      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">Advice for every<br />property decision.</h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
+      <div className="serviceHubGrid shell">
+        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
+      </div>
+    </section>
+
+    <LaunchCollection compact />
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">
