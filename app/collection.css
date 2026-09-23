@@ -1,0 +1,73 @@
+/* The collection: expansive imagery, quiet details and a clear route into stock. */
+.luxuryHome .hero{min-height:760px;height:92svh;max-height:1080px}
+.luxuryHome .heroBody{padding-top:90px;padding-bottom:52px}
+.luxuryHome .hero h1{font-size:clamp(3.8rem,7.2vw,7.2rem)}
+.luxuryHighlights{background:var(--paper);color:var(--ink)}
+.luxuryHighlights .sectionHead{align-items:end}
+.luxuryHighlights h2 em{color:#8a6840}
+.luxuryIntroduction{max-width:390px}
+.luxuryIntroduction>p{font-size:1rem;line-height:1.8;color:#586267;margin:0 0 24px}
+.luxuryHighlightsGrid{display:grid;grid-template-columns:1fr 1fr;gap:38px 28px}
+.luxuryHighlight{min-width:0}
+.luxuryHighlight0{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;background:#192326;color:#f9f7f2}
+.luxuryHighlightImage{display:block;position:relative;aspect-ratio:1.6;overflow:hidden;background:#263236}
+.luxuryHighlightImage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.luxuryHighlightImage:hover img{transform:scale(1.025)}
+.luxuryHighlightImage>span{position:absolute;top:24px;left:24px;padding:9px 14px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:#faf9f6f0;color:#253236}
+.luxuryHighlight0 .luxuryHighlightImage{aspect-ratio:1.4;min-height:440px}
+.luxuryHighlightBody{padding:28px 0 0}
+.luxuryHighlight0 .luxuryHighlightBody{display:flex;flex-direction:column;justify-content:center;padding:40px}
+.luxuryHighlightBody>.eyebrow{margin:0 0 18px;line-height:1.8}
+.luxuryHighlight0 .eyebrow{color:#d9c39f}
+.luxuryHighlight h3{font:400 clamp(2rem,3.2vw,3.8rem)/1.08 var(--display);margin:0 0 24px;letter-spacing:-.02em}
+.luxuryHighlight h3 a{color:inherit}
+.luxuryHighlightSpecs{font-size:.875rem;color:#586267;line-height:1.9;margin:0 0 24px}
+.luxuryHighlightSpecs span{padding-inline:8px}
+.luxuryHighlight0 .luxuryHighlightSpecs{color:#dedfda}
+.luxuryHighlightBottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #19232630;padding-top:20px}
+.luxuryHighlight0 .luxuryHighlightBottom{border-color:#ffffff40}
+.luxuryHighlightBottom>p{font:400 clamp(1.8rem,2.3vw,2.8rem)/1.2 var(--display);margin:0}
+.luxuryHighlightBottom>a{display:grid;place-items:center;border:1px solid #8b785c;width:50px;height:50px;border-radius:50%;flex-shrink:0;color:inherit;font-size:1.4rem}
+.luxuryFootnote{font-size:.75rem;color:#677174;padding-top:28px;margin-bottom:0;line-height:1.8}
+.homeStockControls{border-top:1px solid #c9c7bf}
+.emirateTabs{display:flex;gap:30px;overflow-x:auto;border-bottom:1px solid #c9c7bf;padding-top:6px;scrollbar-width:thin}
+.emirateTabs button{border:0;border-bottom:2px solid transparent;background:none;flex-shrink:0;padding:20px 0;font-size:1rem;color:#586267;cursor:pointer;min-height:56px}
+.emirateTabs button[aria-pressed="true"]{border-color:#86623e;color:#192326}
+.propertyTypeTabs{display:flex;gap:12px;flex-wrap:wrap;padding-top:26px}
+.propertyTypeTabs button{border:1px solid #c2c0b7;background:transparent;color:#344246;font-size:.875rem;min-height:46px;padding:10px 25px;cursor:pointer}
+.propertyTypeTabs button[aria-pressed="true"]{background:#192326;border-color:#192326;color:white}
+.emirateTabs button:focus-visible,.propertyTypeTabs button:focus-visible{outline:2px solid #9b794e;outline-offset:-4px}
+.stockCollection .sectionHead{padding-bottom:0;margin-bottom:40px}
+.stockCompact{background:#eeeae3}
+.stockCompact .stockCard:last-child{display:block}
+.stockCard{border:0;background:var(--paper)}
+.stockCard h3{font-size:2.15rem;min-height:2.2em}
+.stockLocation{font-size:.75rem;color:#725938}
+.stockReference,.stockSpecs{font-size:.875rem}
+.stockPhoto>span{font-size:.75rem;letter-spacing:.08em}
+.stockCard .textLink{font-size:.875rem;letter-spacing:.03em}
+.stockExtra>div{font-size:.875rem}
+.stockPrice{font-family:var(--display);font-size:2.15rem;color:#192326}
+.stockToolbar span,.stockNote p{font-size:.75rem}
+.stockFilters label{font-size:.75rem;line-height:1.7}
+.stockEmpty{background:#e8e4dc;padding:40px;max-width:1400px}
+.stockEmpty h3{margin:8px 0 18px;font-family:var(--display);font-size:2.7rem;color:#192326}
+.stockEmpty>p{max-width:680px;font-size:1rem;color:#596469;line-height:1.8}
+.whyDubai{position:relative;color:#f8f7f1;background:#14282e;isolation:isolate}
+.whyDubai:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102329eF,#102329bc),url('/collection-waterfront.jpg') center/cover no-repeat}
+.whyDubaiIntro{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:16px 60px}
+.whyDubaiIntro>.eyebrow{grid-column:1/-1;margin:0}
+.whyDubaiIntro h2{font-size:clamp(4.5rem,8vw,8.5rem);margin:10px 0;grid-row:2/4}
+.whyDubaiIntro h2 em{color:#ddc6a0}
+.whyDubaiIntro>p:not(.eyebrow){font:400 2rem/1.35 var(--display);margin:0 0 8px}
+.whyDubaiIntro>.button{justify-self:start;margin-bottom:8px}
+.whyDubaiReasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:72px;border-top:1px solid #ffffff50;padding-top:38px}
+.whyDubaiReasons article{display:flex;flex-direction:column;min-width:0}
+.whyDubaiReasons article>span{font-size:.875rem;color:#d9c39f}
+.whyDubaiReasons h3{font:400 2rem/1.12 var(--display);margin:25px 0 16px}
+.whyDubaiReasons p{font-size:1rem;line-height:1.8;color:#e1e5e4;margin:0 0 24px}
+.whyDubaiReasons a{font-size:.875rem;line-height:1.6;color:#dfc9a6;text-decoration:underline;text-underline-offset:5px;margin-top:auto}
+@media(max-width:1200px){.links.serviceLinks{gap:18px}.luxuryHighlight0{grid-template-columns:1.3fr 1fr}.luxuryHighlight0 .luxuryHighlightBody{padding:30px}.whyDubaiReasons{grid-template-columns:1fr 1fr;gap:35px}}
+@media(max-width:900px){.luxuryHighlight0{grid-template-columns:1fr}.luxuryHighlight0 .luxuryHighlightImage{aspect-ratio:1.9;min-height:0}.luxuryHighlight0 .luxuryHighlightBody{padding:32px}.stockCompact .stockGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stockCompact .stockCard:last-child{grid-column:1/-1}.whyDubaiIntro{gap:20px 30px}}
+@media(max-width:680px){.luxuryHome .hero{height:auto;min-height:760px;max-height:none}.luxuryHome .heroBody{padding-top:140px;padding-bottom:38px;min-height:550px}.luxuryHome .hero h1{font-size:clamp(3rem,12vw,4.8rem)}.luxuryHighlightsGrid{grid-template-columns:1fr;gap:32px}.luxuryHighlight0{grid-column:auto}.luxuryHighlight0 .luxuryHighlightImage{aspect-ratio:1.2}.luxuryHighlight0 .luxuryHighlightBody{padding:26px}.luxuryHighlight h3{font-size:2.7rem}.luxuryHighlightImage{aspect-ratio:1.35}.luxuryHighlightImage>span{top:16px;left:16px}.emirateTabs{gap:25px}.emirateTabs button{font-size:.875rem}.propertyTypeTabs{gap:8px}.propertyTypeTabs button{padding:10px 16px}.stockCompact .stockGrid{grid-template-columns:1fr}.stockCard h3{min-height:0}.stockEmpty{padding:28px}.stockEmpty h3{font-size:2.3rem}.whyDubaiIntro{grid-template-columns:1fr;gap:14px}.whyDubaiIntro h2{grid-row:auto;font-size:5rem;margin-bottom:18px}.whyDubaiIntro>.button{margin-top:12px}.whyDubaiReasons{grid-template-columns:1fr;margin-top:40px;gap:30px}.whyDubaiReasons article+article{border-top:1px solid #ffffff30;padding-top:28px}.whyDubaiReasons h3{margin-top:14px}.whyDubaiReasons p{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.luxuryHighlightImage img{transition:none}}

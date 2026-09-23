@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./luxury.css";
 import "./inventory.css";
+import "./collection.css";
 import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";

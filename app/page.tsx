@@ -3,6 +3,8 @@
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import DeveloperStock from "./components/DeveloperStock";
+import LuxuryHighlights from "./components/LuxuryHighlights";
+import WhyDubai from "./components/WhyDubai";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
 import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
@@ -102,23 +104,27 @@ export default function Home() {
       <SiteHeader />
 
       <div className="heroBody shell">
-        <p className="eyebrow light">Dubai · Private Property Advisory</p>
-        <h1>Exceptional addresses.<br /><em>Personally curated.</em></h1>
-        <p className="lede">A private route to landmark villas, waterfront homes and the new communities shaping Dubai&apos;s next chapter.</p>
+        <p className="eyebrow light">Mark &amp; Alice · Private Property Advisory</p>
+        <h1>A life beyond<br /><em>the exceptional.</em></h1>
+        <p className="lede">Landmark villas, waterfront townhouses and penthouse enquiries. Your private route to the Emirates&apos; most remarkable addresses.</p>
         <div className="heroActions">
-          <a className="button gold" href="#addresses">Explore the collection <Arrow /></a>
+          <a className="button gold" href="#super-luxury">Explore super luxury <Arrow /></a>
           <a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like to receive today's private Dubai property selection.")}`} target="_blank" rel="noreferrer">Request private list <Arrow /></a>
         </div>
       </div>
 
       <div className="heroRail">
-        <a href="#collections"><span>01</span><b>Waterfront icons</b><small>Palm Jumeirah · Palm Jebel Ali</small></a>
-        <a href="#collections"><span>02</span><b>Private estates</b><small>Emirates Hills · Dubai Hills</small></a>
-        <a href="#collections"><span>03</span><b>Future communities</b><small>The Oasis · Sobha Sanctuary</small></a>
+        <a href="#super-luxury"><span>01</span><b>Super luxury</b><small>Our standout developer selection</small></a>
+        <a href="#developer-stock"><span>02</span><b>Explore the Emirates</b><small>Dubai · Abu Dhabi · Beyond</small></a>
+        <a href="#why-dubai"><span>03</span><b>Why Dubai</b><small>A city for your next chapter</small></a>
       </div>
     </section>
 
     <section className="marquee" aria-label="Specialist services"><div>VILLA ACQUISITION <i>◆</i> OFF-MARKET ACCESS <i>◆</i> WATERFRONT SPECIALISTS <i>◆</i> PRIVATE SALES <i>◆</i> LAUNCH ADVISORY <i>◆</i> VILLA ACQUISITION</div></section>
+
+    <LuxuryHighlights />
+    <DeveloperStock compact />
+    <WhyDubai />
 
     <section className="intro section shell" id="expertise">
       <div><p className="eyebrow">A more considered standard</p><h2>Not more property.<br /><em>Better property.</em></h2></div>
@@ -139,8 +145,6 @@ export default function Home() {
         {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
       </div>
     </section>
-
-    <DeveloperStock compact />
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">

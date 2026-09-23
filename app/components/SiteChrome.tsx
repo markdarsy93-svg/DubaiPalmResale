@@ -42,6 +42,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       {visibleServices.slice(0, 2).map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <Link className="launchNavLink" href="/new-launches">{ui.launch}</Link>
       <Link href={`${home}#addresses`}>{ui.communities}</Link>
+      {locale === "en" && <Link href="/#why-dubai">Why Dubai</Link>}
     </div>
     <LanguageSwitcher locale={locale} current={current} />
     <details className="mobileMenu">
@@ -49,6 +50,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       <div>
         {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}<Arrow /></Link>)}
         <Link href="/new-launches">{ui.launch}<Arrow /></Link>
+        {locale === "en" && <Link href="/#why-dubai">Why Dubai<Arrow /></Link>}
         <Link href={`${home}#addresses`}>{ui.communities}<Arrow /></Link>
         <Link href={`${home}#about`}>{ui.about}<Arrow /></Link>
       </div>

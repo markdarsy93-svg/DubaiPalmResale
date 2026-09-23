@@ -3,7 +3,7 @@ import { locales, localizedPath } from "./i18n";
 import { palmGuideSlugs } from "./palm-jebel-ali-guide-data";
 import { serviceConfigs, type ServiceSlug } from "./service-data";
 import { SITE_URL } from "./seo";
-import { inventory } from "./inventory-data";
+import { collectionUnits } from "./inventory-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-09-23T00:00:00+04:00");
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   const serviceSlugs = Object.keys(serviceConfigs) as ServiceSlug[];
   const routes = [
-    ...inventory.units.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...collectionUnits.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/palm-jebel-ali-frond-f", changeFrequency: "daily" as const, priority: 1 },
     ...palmGuideSlugs.map((slug) => ({
