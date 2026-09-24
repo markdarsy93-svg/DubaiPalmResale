@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./luxury.css";
@@ -9,6 +9,8 @@ import "./rentals.css";
 import "./signature-sales.css";
 import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
 import "./mobile-luxury.css";
+import AppRuntime from "./components/AppRuntime";
+import "./property-app.css";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
 
@@ -24,7 +26,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12110e" };
+
 export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Mark & Alice", statusBarStyle: "default" },
+  applicationName: "Mark & Alice",
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Dubai Luxury Villas & Property Advisory | Mark & Alice",
@@ -74,6 +81,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
+    apple: "/app-icons/apple-touch-icon.png",
   },
 };
 
@@ -191,6 +199,7 @@ gtag('config', '${GOOGLE_ANALYTICS_ID}');`,
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <GoogleAnalyticsEvents />
+        <AppRuntime />
         {children}
       </body>
     </html>

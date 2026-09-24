@@ -47,6 +47,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
     <MobileNavigation menuLabel={ui.menu} closeLabel={{ en: "Close", ar: "إغلاق", fr: "Fermer", ru: "Закрыть", zh: "关闭", tr: "Kapat" }[locale]} links={[
       ...visibleServices.map(service => ({ href: localizedPath(locale, service.slug), label: service.label })),
       { href: "/new-launches", label: ui.launch },
+      { href: "/app", label: "Mark & Alice app" },
       ...(locale === "en" ? [{ href: "/#why-dubai", label: "Why Dubai" }] : []),
       { href: `${home}#addresses`, label: ui.communities },
       { href: `${home}#about`, label: ui.about },
@@ -70,6 +71,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link>
       <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
       <Link href="/new-launches">Developer villas &amp; townhouses</Link>
+      <Link href="/app">Mark &amp; Alice app</Link>
       <Link href="/palm-jebel-ali-resale">Palm Jebel Ali resale</Link>
       <a href={WHATSAPP}>Contact</a>
     </div>
