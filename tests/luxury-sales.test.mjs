@@ -27,16 +27,17 @@ test('sale minimum removes low-priced stock from routes and discovery while pres
 });
 
 test('luxury opportunities keep genuine prices and area basis with no duplicated homes',async()=>{
-  assert.ok(homes.length>=8);assert.equal(new Set(homes.map(h=>h.id)).size,homes.length);
+  assert.ok(homes.length>=30&&homes.length<=40);assert.equal(new Set(homes.map(h=>h.id)).size,homes.length);
   assert.equal(new Set(homes.map(h=>[h.community,h.bedrooms,h.areaSqft,h.plotSqft].join('|'))).size,homes.length);
-  assert.deepEqual([...new Set(homes.map(h=>h.community))].sort(),[...priorityCommunities].sort());
+  for(const community of priorityCommunities)assert.ok(homes.some(h=>h.community===community));
+  for(const type of ['Villa','Townhouse','Penthouse'])assert.ok(homes.some(h=>h.type===type));
   assert.ok(homes.filter(h=>h.type==='Villa').length>homes.length/2);
   assert.doesNotMatch(JSON.stringify(homes),/https?:|sourceUrl|broker|agency|Property Finder|ESPACE|fämLuxe|LIVSQUARED|BESTRONG/i);
   const sitemap=await(await request('/sitemap.xml')).text();
   for(const h of homes){
-    assert.ok(h.price>=15000000&&h.areaSqft>0);assert.ok(h.areaLabel&&h.handover&&h.paymentPlan);
+    assert.ok(h.price>=15000000&&h.areaSqft>0);assert.ok(h.areaLabel&&h.handover&&h.paymentPlan);assert.equal(h.furnishing,'Unfurnished');
     const response=await request('/homes/'+h.id);assert.equal(response.status,200);
-    const html=visible(await response.text());assert.ok(html.includes('AED '+h.price.toLocaleString('en-US')));assert.ok(html.includes(h.areaLabel));
+    const html=visible(await response.text());assert.ok(html.includes('AED '+h.price.toLocaleString('en-US')));assert.ok(html.includes(h.areaLabel));assert.ok(html.includes('Advertised unfurnished'));
     assert.ok(sitemap.includes('/homes/'+h.id));assert.doesNotMatch(html,/<iframe\b/);
     for(const match of html.matchAll(/<(?:a|form)\b[^>]*\b(?:href|action)="([^"]*)"/g)){const href=match[1].replaceAll('&amp;','&');if(!href.startsWith('tel:'))assert.equal(new URL(href,'http://localhost').origin,'http://localhost');}
     for(const photo of h.images){assert.ok(photo.src.startsWith('/sales/'));assert.ok(photo.caption&&photo.alt);assert.ok((await stat(new URL('../public'+photo.src,import.meta.url))).size>1000);}
@@ -46,7 +47,7 @@ test('luxury opportunities keep genuine prices and area basis with no duplicated
 
 test('luxury filters combine correctly, favour Palm and preserve AED 1 million spacing',()=>{
   const before=JSON.stringify(homes);
-  const selected=selectLuxuryListings(homes,initial);assert.equal(selected[0].community,'Palm Jumeirah');
+  const selected=selectLuxuryListings(homes,initial);assert.equal(selected[0].community,'Palm Jumeirah');assert.equal(selected.length,homes.length);
   for(const community of ['',...priorityCommunities])for(const type of ['','Villa','Townhouse','Penthouse'])for(const budget of ['', '20000000','50000000']){
     const result=selectLuxuryListings(homes,{...initial,community,type,budget});
     for(const h of result){assert.ok(!community||h.community===community);assert.ok(!type||h.type===type);assert.ok(!budget||h.price<=Number(budget));}
@@ -64,7 +65,9 @@ test('homepage and Buy expose luxury community filters and exact listing links',
     assert.match(html,/AED 15 million/);assert.match(html,/Maximum price/);
   }
   const filtered=visible(await(await request('/buy?community=Sur%20La%20Mer')).text());
-  assert.ok(filtered.includes('/homes/sur-la-mer-rooftop'));assert.ok(!filtered.includes('/homes/golf-place-park-villa'));
+  assert.ok(filtered.includes('/homes/sur-la-mer-upgraded-seafront'));assert.ok(!filtered.includes('/homes/emerald-hills-pool-villa'));
+  const islands=visible(await(await request('/buy?community=Jumeirah%20Bay%20Island')).text());
+  assert.ok(islands.includes('/homes/amalfi-coastal-townhouse'));assert.ok(!islands.includes('/homes/palm-sculptural-beach-villa'));
 });
 
 test('developer galleries only use reviewed exteriors and exclude staged interior panoramas',async()=>{

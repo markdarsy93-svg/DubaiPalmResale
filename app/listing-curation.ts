@@ -5,7 +5,8 @@ export const priorityCommunities = ["Palm Jumeirah", "Palm Jebel Ali", "Dubai Hi
 export type SaleFilters={community:string;type:string;beds:string;budget:string;status:string;sort:string};
 export function selectLuxuryListings<T extends {id:string;price:number;community:string;type:string;bedrooms:number;status:string;images?:readonly unknown[]}>(rows:readonly T[],filters:SaleFilters){
   const matching=rows.filter(h=>h.price>=15_000_000&&(!filters.community||h.community===filters.community)&&(!filters.type||h.type===filters.type)&&(!filters.beds||h.bedrooms>=Number(filters.beds))&&(!filters.budget||h.price<=Number(filters.budget))&&(!filters.status||h.status===filters.status));
-  const priority=(a:T,b:T)=>priorityCommunities.indexOf(a.community)-priorityCommunities.indexOf(b.community)||Number(Boolean(b.images?.length))-Number(Boolean(a.images?.length))||b.price-a.price;
+  const communityRank=(community:string)=>{const index=priorityCommunities.indexOf(community);return index<0?priorityCommunities.length:index;};
+  const priority=(a:T,b:T)=>communityRank(a.community)-communityRank(b.community)||Number(Boolean(b.images?.length))-Number(Boolean(a.images?.length))||b.price-a.price;
   const selected=curateListings(matching,[...matching].sort(priority).map(h=>h.id));
   return selected.sort((a,b)=>filters.sort==="low"?a.price-b.price:filters.sort==="high"?b.price-a.price:priority(a,b));
 }

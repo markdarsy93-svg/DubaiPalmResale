@@ -1,0 +1,294 @@
+{
+  "checkedAt": "2026-09-24",
+  "policy": "No furnished units, apartments, advertised exclusive mandates, outbound public source links or broker identities. Original asking prices preserved. Source labels do not independently prove availability or mandate status.",
+  "records": [
+    {
+      "id": "palm-sculptural-beach-villa",
+      "sourceId": "110520889",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-g-110520889.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-travertine-signature-villa",
+      "sourceId": "145056670",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-a-145056670.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-mature-garden-signature",
+      "sourceId": "146459063",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-p-146459063.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-grand-courtyard-residence",
+      "sourceId": "130664932",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-130664932.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-serenity-beachfront",
+      "sourceId": "142846639",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-l-142846639.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-courtyard-cinema-villa",
+      "sourceId": "131537703",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-k-131537703.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-marina-beach-villa",
+      "sourceId": "109488884",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-a-109488884.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-rotunda-garden-home",
+      "sourceId": "126101843",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-o-126101843.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-atrium-renovation-home",
+      "sourceId": "147776332",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-p-147776332.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "atlantis-sky-court-penthouse",
+      "sourceId": "145049064",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-the-crescent-atlantis-the-royal-residences-145049064.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-quadruplex-penthouse",
+      "sourceId": "107291695",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-marina-residences-marina-residences-1-107291695.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "balqis-pool-duplex-penthouse",
+      "sourceId": "145522951",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-the-crescent-kingdom-of-sheba-balqis-residences-balqis-residence-block-c-145522951.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-jebel-ali-sunset-beachfront",
+      "sourceId": "101277832",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-o-101277832.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-jebel-ali-sapphire-resale",
+      "sourceId": "133443805",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-n-133443805.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "palm-jebel-ali-indigo-ocean-resale",
+      "sourceId": "145047307",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-m-145047307.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "majestic-vistas-park-golf-villa",
+      "sourceId": "132486762",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-majestic-vistas-lamborghini-mansions-132486762.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "emerald-hills-corner-estate",
+      "sourceId": "122472935",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-122472935.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "majestic-vistas-fairway-villa",
+      "sourceId": "140141514",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-majestic-vistas-lamborghini-mansions-140141514.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "fairway-vistas-corner-villa",
+      "sourceId": "145049904",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-fairway-vistas-145049904.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "emerald-hills-custom-family-villa",
+      "sourceId": "118572021",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-118572021.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "emerald-hills-pool-villa",
+      "sourceId": "132489330",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-132489330.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "hillcrest-lagoon-basement-villa",
+      "sourceId": "144621907",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-address-hillcrest-144621907.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "emirates-hills-lake-golf-villa",
+      "sourceId": "149536863",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-emirates-hills-sector-p-149536863.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "cavalli-golf-spa-villa",
+      "sourceId": "138299448",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-cavalli-estates-138299448.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "bel-air-park-resale-villa",
+      "sourceId": "138325828",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-trump-estates-bel-air-138325828.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "veneto-golf-residence",
+      "sourceId": "115913530",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-veneto-at-damac-hills-115913530.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "sur-la-mer-upgraded-seafront",
+      "sourceId": "137432365",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-jumeirah-jumeirah-1-sur-la-mer-137432365.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "amalfi-coastal-townhouse",
+      "sourceId": "140155472",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-jumeirah-jumeirah-bay-island-villa-amalfi-140155472.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "pearl-wraparound-pool-penthouse",
+      "sourceId": "142860867",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-jumeirah-pearl-jumeirah-nb-residences-nb-residences-1-142860867.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "islands-master-view-estate",
+      "sourceId": "145060438",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-jumeirah-islands-mediterranean-clusters-master-view-145060438.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "altissima-garden-mansion",
+      "sourceId": "135181074",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-al-barari-altissima-135181074.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    },
+    {
+      "id": "wildflower-golf-wellness-estate",
+      "sourceId": "139672713",
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-jumeirah-golf-estates-wildflower-139672713.html",
+      "checkedAt": "2026-09-24",
+      "furnishing": "Unfurnished field checked against full description",
+      "exclusivity": "No exclusive listing mandate advertised in selected advert; mandate independently unverified",
+      "photoReview": "Only visually approved exact-property images may be attached"
+    }
+  ]
+}

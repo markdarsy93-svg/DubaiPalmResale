@@ -9,7 +9,7 @@ export const appProperties: AppProperty[] = [
   ...luxurySales.map(home => ({
     id: `buy:${home.id}`, collection: "buy" as const, title: home.title, community: home.community,
     emirate: "Dubai", type: home.type, bedrooms: home.bedrooms, price: home.price, size: home.areaSqft,
-    areaLabel: home.areaLabel, status: home.status, image: home.images[0]?.src || "", imageLabel: home.images[0]?.caption || "",
+    areaLabel: home.areaLabel, status: `${home.status} · Unfurnished`, image: home.images[0]?.src || "", imageLabel: home.images[0]?.caption || "",
     href: `/homes/${home.id}`, checkedAt: home.checkedAt,
   })),
   ...collectionUnits.map(unit => {
