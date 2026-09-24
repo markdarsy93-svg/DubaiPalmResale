@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = "971585414999";
 
 export function enquiryUrl(lines: string[]) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `/contact?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export function briefLines(intent: "buy" | "sell", data: FormData, source: string) {

@@ -55,8 +55,8 @@ test('Modon has an official project showcase without invented individual stock',
   const html=await response.text();
   assert.match(html,/Individual availability on enquiry/);assert.match(html,/not photographs of completed or individually available units/);
   assert.match(html,/Confirm on enquiry/);assert.match(html,/preload="none"/);
-  for(const src of [modonEast.video,modonEast.source])assert.ok(html.includes(src));
-  assert.ok(html.includes('world.modon.com/abu-dhabi/hudayriyat/'));
+  assert.ok(html.includes(modonEast.video));
+  assert.match(html,/id="modon-gallery"/);assert.doesNotMatch(html,/href="https:\/\/world\.modon/);
   for(const photo of modonEast.images){assert.ok(html.includes(photo.url));assert.ok((await stat(new URL('../public'+photo.url,import.meta.url))).size>10000);}
   assert.equal(modonEast.images.length,6);
   assert.equal(stock.units.filter(u=>/modon/i.test(stock.projects[u.projectId].developer)).length,0);
@@ -128,7 +128,7 @@ test('Aldar media and layouts stay attached to their exact stock records',async(
     assert.match(entry.sourceUrl,/^https:\/\/world\.aldar\.com\/uae\/dubai\/athlon\/property\/Zeston-/);
     assert.match(entry.video,new RegExp('v_p_'+unit.bedrooms+'b_b\\.mp4'));
     const html=await(await request('/properties/'+id)).text();
-    assert.match(html,/Explore in 3D/);assert.match(html,/panoramic interior visualisations/);assert.match(html,/not photographs of a completed home/);
+    assert.match(html,/View interiors/);assert.match(html,/panoramic interior visualisations/);assert.match(html,/not photographs of a completed home/);
     assert.ok(html.includes(entry.video));assert.ok(html.includes(unit.price.toLocaleString('en-US',{maximumFractionDigits:2})));
     for(const asset of [...entry.images,...entry.floorPlans]){assert.ok(html.includes(asset.url));assert.ok((await stat(new URL('../public'+asset.url,import.meta.url))).size>1000);}
     const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,'');

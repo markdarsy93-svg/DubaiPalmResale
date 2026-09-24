@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 function VillaCard({ villa, collection }: { villa: FrondVilla; collection: "Beach" | "Coral" }) {
   return <article className="frondVillaCard">
-    <a className="frondFloorplan" href={villa.image} target="_blank" rel="noreferrer" aria-label={`Open ${villa.name} floor plan`}>
+    <a className="frondFloorplan" href={villa.image} aria-label={`Open ${villa.name} floor plan`}>
       <img src={villa.image} alt={`${villa.name} ${villa.bedrooms}-bedroom floor plan`} loading="lazy" />
       <span>Open floor plan <Arrow /></span>
     </a>
@@ -46,7 +46,7 @@ function VillaCard({ villa, collection }: { villa: FrondVilla; collection: "Beac
         <div><dt>Built-up area</dt><dd>{villa.builtUp}</dd></div>
         <div><dt>Plot range</dt><dd>{villa.plot}</dd></div>
       </dl>
-      <a href={`${enquiry}%0A%0AVilla%20design:%20${encodeURIComponent(villa.name)}`} target="_blank" rel="noreferrer">Request this design <Arrow /></a>
+      <a href={`${enquiry}%0A%0AVilla%20design:%20${encodeURIComponent(villa.name)}`}>Request this design <Arrow /></a>
     </div>
   </article>;
 }
@@ -90,7 +90,7 @@ export default function FrondFLaunchPage() {
         <h1>One final release.<br /><em>Beyond comparison.</em></h1>
         <p>44 beachfront villas positioned towards the tip of Frond F, bringing together the Beach and Coral collections in Palm Jebel Ali&apos;s final frond launch.</p>
         <div className="heroActions">
-          <a className="button frondButton" href={enquiry} target="_blank" rel="noreferrer">Request live availability <Arrow /></a>
+          <a className="button frondButton" href={enquiry}>Request live availability <Arrow /></a>
           <a className="button ghost" href="#collections">Explore the collections <Arrow /></a>
         </div>
         <small className="reviewed">Reviewed {PALM_REVIEWED} · Official release facts cross-checked</small>
@@ -108,7 +108,7 @@ export default function FrondFLaunchPage() {
       <div className="frondStatementCopy">
         <p>Frond F occupies a more exclusive position towards the tip of the frond, where the opening to the water becomes wider and each villa is designed around beachfront living.</p>
         <p>This is the final launch across Palm Jebel Ali&apos;s villa fronds: 44 residences, upgraded finishing and established layouts across two distinct collections.</p>
-        <a className="textLink" href={enquiry} target="_blank" rel="noreferrer">Discuss the strongest available position <Arrow /></a>
+        <a className="textLink" href={enquiry}>Discuss the strongest available position <Arrow /></a>
       </div>
     </section>
 
@@ -180,7 +180,7 @@ export default function FrondFLaunchPage() {
         <p className="eyebrow light">Private oceanfront living</p>
         <h2>Designed around<br />the water.</h2>
         <p>Expansive glazing, beach-facing living spaces, generous terraces and roof lounges are composed to keep the sea present throughout the home.</p>
-        <a className="button ghost" href={enquiry} target="_blank" rel="noreferrer">Receive the complete selection <Arrow /></a>
+        <a className="button ghost" href={enquiry}>Receive the complete selection <Arrow /></a>
       </div>
     </section>
 
@@ -197,7 +197,7 @@ export default function FrondFLaunchPage() {
     <section className="palmSourceBand">
       <div className="shell">
         <div><p className="eyebrow light">Verified project context</p><h2>Official facts.<br /><em>Private comparison.</em></h2></div>
-        <div><p>Frond F project facts are cross-checked against Nakheel&apos;s 20 August 2026 announcement and the supplied developer brochure, floor plans and payment schedule. Exact price, plot, area, availability and terms must be confirmed for the selected villa.</p><a className="textLink" href={officialSource} target="_blank" rel="noreferrer">Read the official Nakheel release <Arrow /></a><small>Starting prices and schedules shown are release references and may change.</small></div>
+        <div><p>Frond F project facts are cross-checked against Nakheel&apos;s 20 August 2026 announcement and the supplied developer brochure, floor plans and payment schedule. Exact price, plot, area, availability and terms must be confirmed for the selected villa.</p><small>Source: Nakheel official release · 20 August 2026</small><small>Starting prices and schedules shown are release references and may change.</small></div>
       </div>
     </section>
 
@@ -207,7 +207,7 @@ export default function FrondFLaunchPage() {
         <h2>Choose the right villa.<br /><em>Before choosing a number.</em></h2>
         <p>Request the live availability, exact plots and a direct comparison of the strongest Beach and Coral positions.</p>
         <div>
-          <a className="button frondButton" href={enquiry} target="_blank" rel="noreferrer">Request current availability <Arrow /></a>
+          <a className="button frondButton" href={enquiry}>Request current availability <Arrow /></a>
           <Link className="button ghost" href="/">Return to Mark &amp; Alice <Arrow /></Link>
         </div>
         <small>Plans, prices, availability, views, areas and specifications are indicative and may change. Images are illustrative. Pools, landscaping and certain features may not be included. The signed sale and purchase agreement and official developer documentation govern the transaction.</small>

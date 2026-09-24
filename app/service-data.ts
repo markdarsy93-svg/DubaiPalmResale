@@ -1,4 +1,4 @@
-export const WHATSAPP = "https://wa.me/971585414999";
+export const WHATSAPP = "/contact";
 
 export type ServiceSlug =
   | "buy"

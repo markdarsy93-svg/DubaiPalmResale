@@ -4,6 +4,7 @@ import { palmGuideSlugs } from "./palm-jebel-ali-guide-data";
 import { serviceConfigs, type ServiceSlug } from "./service-data";
 import { SITE_URL } from "./seo";
 import { collectionUnits } from "./inventory-data";
+import { rentals } from "./rental-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-09-23T00:00:00+04:00");
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   const serviceSlugs = Object.keys(serviceConfigs) as ServiceSlug[];
   const routes = [
+    ...rentals.map(rental => ({ path: `/rent/${rental.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/modon-nawayef-east", changeFrequency: "monthly" as const, priority: 0.8 },
     ...collectionUnits.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },

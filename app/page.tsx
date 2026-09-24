@@ -1,5 +1,6 @@
 "use client";
 
+import { prepareEnquiry } from "./prepare-enquiry";
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import DeveloperStock from "./components/DeveloperStock";
@@ -97,7 +98,7 @@ export default function Home() {
       "Source: dubaipalmresale.com/",
     ].join("\n");
     trackWhatsappForm(interest);
-    window.location.assign(`${WHATSAPP}?text=${encodeURIComponent(message)}`);
+    prepareEnquiry(message);
   }
 
   return <main className="luxuryHome">
@@ -142,7 +143,7 @@ export default function Home() {
           <div className="communityMeta"><span>{community.category}</span><small>{community.developer}</small></div>
           <h3>{community.name}</h3>
           <p>{community.description}</p>
-          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me the best current opportunities in ${community.name}.`)}`} target="_blank" rel="noreferrer">Request opportunities <Arrow /></a>
+          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me the best current opportunities in ${community.name}.`)}`}>Request opportunities <Arrow /></a>
         </article>)}
       </div>
       <p className="availability shell">Project descriptions are for orientation only. Availability, pricing, specifications and incentives require confirmation at the time of enquiry.</p>
@@ -162,7 +163,7 @@ export default function Home() {
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>
-        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`} target="_blank" rel="noreferrer">Request today&apos;s private list <Arrow /></a></div>
+        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`}>Request today&apos;s private list <Arrow /></a></div>
       </div>
       <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}><Arrow /></a></article>)}</div>
     </section>
@@ -210,14 +211,14 @@ export default function Home() {
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
-      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Share your brief and continue directly with Mark on WhatsApp. We will review your request personally and respond with a considered next step.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like a private property consultation.")}`} target="_blank" rel="noreferrer"><span>Direct WhatsApp</span><b>+971 58 541 4999</b></a></div>
+      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Prepare your property brief, then speak directly with Mark & Alice about your next step.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like a private property consultation.")}`}><span>Private consultation</span><b>+971 58 541 4999</b></a></div>
       <form onSubmit={submitEnquiry}>
         <label>Full name<input name="name" placeholder="Your name" required /></label>
-        <label>WhatsApp / phone<input name="phone" type="tel" placeholder="+971" /></label>
+        <label>Phone<input name="phone" type="tel" placeholder="+971" /></label>
         <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select a service or address</option>{serviceNav.map((service)=><option key={service.slug}>{service.label}</option>)}{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option></select></label>
         <label>Budget / asking price<input name="budget" placeholder="AED" /></label>
-        <button className="button gold" type="submit">Continue on WhatsApp <Arrow /></button>
-        <small>WhatsApp opens with your brief. Press Send there to share it with us. Your details are used only to respond to this enquiry.</small>
+        <button className="button gold" type="submit">Prepare my brief <Arrow /></button>
+        <small>Your brief is saved in this browser tab for you to review. It is not sent automatically. Call us from the contact page to discuss it.</small>
       </form>
     </div></section>
 

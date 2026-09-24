@@ -6,12 +6,12 @@ import { ServiceSlug, WHATSAPP, whatsappHref } from "../service-data";
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
 const chromeUi: Record<Locale, { menu: string; launch: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
-  en: { menu: "Menu", launch: "Developer stock", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice on WhatsApp" },
-  ar: { menu: "القائمة", launch: "مشاريع جديدة", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس عبر واتساب" },
-  fr: { menu: "Menu", launch: "Nouveaux projets", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice sur WhatsApp" },
-  ru: { menu: "Меню", launch: "Новые проекты", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис в WhatsApp" },
-  zh: { menu: "菜单", launch: "新项目", communities: "社区", about: "关于我们", consultation: "私人咨询", location: "阿联酋迪拜", home: "Mark 与 Alice 首页", contact: "通过 WhatsApp 联系 Mark 与 Alice" },
-  tr: { menu: "Menü", launch: "Yeni projeler", communities: "Bölgeler", about: "Hakkımızda", consultation: "Özel danışmanlık", location: "Dubai, Birleşik Arap Emirlikleri", home: "Mark ve Alice ana sayfa", contact: "Mark ve Alice ile WhatsApp üzerinden iletişim" },
+  en: { menu: "Menu", launch: "Developer stock", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice" },
+  ar: { menu: "القائمة", launch: "مشاريع جديدة", communities: "المجمعات", about: "من نحن", consultation: "استشارة خاصة", location: "دبي، الإمارات العربية المتحدة", home: "الصفحة الرئيسية لمارك وأليس", contact: "تواصل مع مارك وأليس" },
+  fr: { menu: "Menu", launch: "Nouveaux projets", communities: "Communautés", about: "À propos", consultation: "Consultation privée", location: "Dubaï, Émirats arabes unis", home: "Accueil Mark et Alice", contact: "Contacter Mark et Alice" },
+  ru: { menu: "Меню", launch: "Новые проекты", communities: "Районы", about: "О нас", consultation: "Частная консультация", location: "Дубай, ОАЭ", home: "Главная Mark & Alice", contact: "Связаться с Марком и Элис" },
+  zh: { menu: "菜单", launch: "新项目", communities: "社区", about: "关于我们", consultation: "私人咨询", location: "阿联酋迪拜", home: "Mark 与 Alice 首页", contact: "联系 Mark 与 Alice" },
+  tr: { menu: "Menü", launch: "Yeni projeler", communities: "Bölgeler", about: "Hakkımızda", consultation: "Özel danışmanlık", location: "Dubai, Birleşik Arap Emirlikleri", home: "Mark ve Alice ana sayfa", contact: "Mark ve Alice ile iletişim" },
 };
 
 function LanguageSwitcher({ locale, current }: { locale: Locale; current?: ServiceSlug }) {
@@ -39,7 +39,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
     </Link>
     <div className="links serviceLinks">
-      {visibleServices.slice(0, 2).map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      {visibleServices.slice(0, 3).map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <Link className="launchNavLink" href="/new-launches">{ui.launch}</Link>
       <Link href={`${home}#addresses`}>{ui.communities}</Link>
       {locale === "en" && <Link href="/#why-dubai">Why Dubai</Link>}
@@ -73,15 +73,13 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link>
       <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
       <Link href="/new-launches">Developer villas &amp; townhouses</Link>
-      <a href="https://palmjebelali-resale.com/" target="_blank" rel="noreferrer">Palm Jebel Ali resale</a>
-      <a href="https://www.instagram.com/markdarsy_therealtor/" target="_blank" rel="noreferrer">Instagram</a>
-      <a href="https://www.facebook.com/61584814370427/" target="_blank" rel="noreferrer">Facebook</a>
-      <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
+      <Link href="/palm-jebel-ali-resale">Palm Jebel Ali resale</Link>
+      <a href={WHATSAPP}>Contact</a>
     </div>
     <span>© 2026 Mark &amp; Alice</span>
   </footer>;
 }
 
 export function FloatingWhatsapp({ message = "Hello Mark & Alice, I would like to discuss Dubai property opportunities.", locale = "en" }: { message?: string; locale?: Locale }) {
-  return <a className="floatingCta" href={whatsappHref(message)} target="_blank" rel="noreferrer" aria-label={chromeUi[locale].contact}><span>WhatsApp</span><Arrow /></a>;
+  return <a className="floatingCta" href={whatsappHref(message)} aria-label={chromeUi[locale].contact}><span>{chromeUi[locale].consultation}</span><Arrow /></a>;
 }

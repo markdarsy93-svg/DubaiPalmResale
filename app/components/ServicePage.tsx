@@ -22,7 +22,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
           <h1>{config.title}<br /><em>{config.emphasis}</em></h1>
           <p className="lede">{config.lede}</p>
           <div className="heroActions">
-            <a className="button gold" href={enquiryHref} target={briefIntent ? undefined : "_blank"} rel="noreferrer">{config.cta} <Arrow /></a>
+            <a className="button gold" href={enquiryHref}>{config.cta} <Arrow /></a>
             <a className="button ghost" href="#process">{ui.how} <Arrow /></a>
           </div>
         </div>
@@ -32,7 +32,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
 
     <section className="serviceIntro section shell">
       <div><p className="eyebrow">{ui.approach}</p><h2>{config.introTitle}</h2></div>
-      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)} target="_blank" rel="noreferrer">{ui.discuss} <Arrow /></a></div>
+      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)}>{ui.discuss} <Arrow /></a></div>
     </section>
 
     {locale === "en" && config.slug === "buy" && <aside className="palmSeoRoute shell" aria-label="Palm Jebel Ali buyer guide">
@@ -81,7 +81,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
         <p className="eyebrow light">{ui.consultation}</p>
         <h2>{ui.tellUs}</h2>
         <p>{ui.ctaCopy}</p>
-        <a className="button gold" href={enquiryHref} target={briefIntent ? undefined : "_blank"} rel="noreferrer">{config.cta} <Arrow /></a>
+        <a className="button gold" href={enquiryHref}>{config.cta} <Arrow /></a>
       </div>
     </section>
 

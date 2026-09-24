@@ -70,7 +70,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <h1>{guide.title}<br /><em>{guide.emphasis}</em></h1>
         <p>{guide.lede}</p>
         <div className="heroActions">
-          <a className="button gold" href={whatsappHref(guide.whatsapp)} target="_blank" rel="noreferrer">Request a private comparison <Arrow /></a>
+          <a className="button gold" href={whatsappHref(guide.whatsapp)}>Request a private comparison <Arrow /></a>
           <a className="button ghost" href="#guide">Read the guide <Arrow /></a>
         </div>
         <small className="reviewed">Reviewed {PALM_REVIEWED} · Dubai, UAE</small>
@@ -104,7 +104,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
           <p className="eyebrow light">Private advisor note</p>
           <h2>{guide.advisorTitle}</h2>
           <ol>{guide.advisorPoints.map((point, index) => <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>)}</ol>
-          <a className="button ghost" href={whatsappHref(guide.whatsapp)} target="_blank" rel="noreferrer">Ask Mark directly <Arrow /></a>
+          <a className="button ghost" href={whatsappHref(guide.whatsapp)}>Ask Mark directly <Arrow /></a>
           <small>Mark Darsy · Senior Property Consultant<br />AED 200M+ Palm Jebel Ali sales</small>
         </aside>
       </div>
@@ -128,7 +128,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <div><p className="eyebrow light">Facts, interpretation, verification</p><h2>Source-led.<br /><em>Unit-specific.</em></h2></div>
         <div>
           <p>Official destination and Frond F facts are referenced from Nakheel’s 20 August 2026 release and supplied developer material. Market commentary is Mark &amp; Alice’s advisory interpretation. Exact availability, price, area, schedule and transfer terms must be reconfirmed for the selected villa.</p>
-          <a className="textLink" href={officialSource} target="_blank" rel="noreferrer">Read the official Nakheel release <Arrow /></a>
+          <small>Source: Nakheel official release · 20 August 2026</small>
           <small>*Launch figures are historical release references, not an offer or guarantee of present availability.</small>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <p className="eyebrow light">Private Palm Jebel Ali advisory</p>
         <h2>{guide.ctaTitle}</h2>
         <p>{guide.ctaCopy}</p>
-        <a className="button gold" href={whatsappHref(guide.whatsapp)} target="_blank" rel="noreferrer">Continue on WhatsApp <Arrow /></a>
+        <a className="button gold" href={whatsappHref(guide.whatsapp)}>Speak to Mark &amp; Alice <Arrow /></a>
         <small>Private enquiry · No obligation · Live availability confirmed individually</small>
       </div>
     </section>

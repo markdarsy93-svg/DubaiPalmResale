@@ -1,5 +1,7 @@
 "use client";
 
+import { prepareEnquiry } from "../prepare-enquiry";
+import { onsiteContactCopy } from "../onsite-contact-copy";
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { localeDetails, localizedPath, type Locale } from "../i18n";
@@ -19,7 +21,7 @@ function whatsappLink(message: string) {
 }
 
 export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
-  const copy = homeCopy[locale];
+  const copy = { ...homeCopy[locale], contact: { ...homeCopy[locale].contact, ...onsiteContactCopy[locale] } };
   const services = serviceNavFor(locale);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const visibleCommunities = useMemo(
@@ -44,7 +46,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     ].join("\n");
 
     trackWhatsappForm(interest || copy.contact.other);
-    window.location.assign(whatsappLink(message));
+    prepareEnquiry(message);
   }
 
   return <main className="localizedPage luxuryHome" lang={locale} dir={localeDetails[locale].dir}>
@@ -58,7 +60,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
         <p className="lede">{copy.hero.lede}</p>
         <div className="heroActions">
           <a className="button gold" href="#addresses">{copy.hero.explore} <Arrow /></a>
-          <a className="button ghost" href={whatsappLink(copy.hero.whatsapp)} target="_blank" rel="noreferrer">{copy.hero.privateList} <Arrow /></a>
+          <a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.hero.privateList} <Arrow /></a>
         </div>
       </div>
 
@@ -109,7 +111,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
           <div className="communityMeta"><span>{copy.addresses.categories[community.category]}</span><small>{community.developer}</small></div>
           <h3>{community.name}</h3>
           <p>{copy.addresses.descriptions[community.category]}</p>
-          <a href={whatsappLink(`${copy.contact.whatsapp}\n${copy.addresses.request}: ${community.name}`)} target="_blank" rel="noreferrer">{copy.addresses.request} <Arrow /></a>
+          <a href={whatsappLink(`${copy.contact.whatsapp}\n${copy.addresses.request}: ${community.name}`)}>{copy.addresses.request} <Arrow /></a>
         </article>)}
       </div>
       <p className="availability shell">{copy.addresses.availability}</p>
@@ -118,7 +120,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">{copy.private.eyebrow}</p><h2>{copy.private.title}<br /><em>{copy.private.emphasis}</em></h2></div>
-        <div><p>{copy.private.copy}</p><a className="button ghost" href={whatsappLink(copy.hero.whatsapp)} target="_blank" rel="noreferrer">{copy.private.cta} <Arrow /></a></div>
+        <div><p>{copy.private.copy}</p><a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.private.cta} <Arrow /></a></div>
       </div>
       <div className="shell opportunityGrid">{copy.private.items.map(([title, itemCopy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><p>{copy.private.shared}</p><h3>{title}</h3><small>{itemCopy}</small></div><a href="#contact" aria-label={`${copy.private.cta}: ${title}`}><Arrow /></a></article>)}</div>
     </section>
@@ -161,7 +163,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
-      <div><p className="eyebrow light">{copy.contact.eyebrow}</p><h2>{copy.contact.title}</h2><p>{copy.contact.copy}</p><a className="directContact" href={whatsappLink(copy.contact.whatsapp)} target="_blank" rel="noreferrer"><span>{copy.contact.direct}</span><b>+971 58 541 4999</b></a></div>
+      <div><p className="eyebrow light">{copy.contact.eyebrow}</p><h2>{copy.contact.title}</h2><p>{copy.contact.copy}</p><a className="directContact" href={whatsappLink(copy.contact.whatsapp)}><span>{copy.contact.direct}</span><b>+971 58 541 4999</b></a></div>
       <form onSubmit={submitEnquiry}>
         <label>{copy.contact.name}<input name="name" placeholder={copy.contact.namePlaceholder} required /></label>
         <label>{copy.contact.phone}<input name="phone" type="tel" placeholder="+971" /></label>
