@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile,stat} from 'node:fs/promises';
-import {curateListings,isCollectionType,isListedDeveloper,isListedProject,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
+import {curateListings,isCollectionType,isListedDeveloper,isListedProject,isListedSalePrice,MINIMUM_PRICE_GAP} from '../app/listing-curation.ts';
 const stock=JSON.parse(await readFile(new URL('../app/data/developer-inventory.json',import.meta.url),'utf8'));
 const details=JSON.parse(await readFile(new URL('../app/data/property-details.json',import.meta.url),'utf8'));
 const {default:worker}=await import('../dist/server/index.js');
@@ -16,14 +16,15 @@ test('World Islands keeps only Amali, with other islands removed and DAMAC stock
     assert.equal((await request('/properties/'+unit.id)).status,404);
     assert.ok(!sitemap.includes('/properties/'+unit.id));
   }
-  const retained=stock.units.filter(u=>isCollectionType(u.type)&&isListedProject(stock.projects[u.projectId]));
+  const retained=stock.units.filter(u=>isListedSalePrice(u.price)&&isCollectionType(u.type)&&isListedProject(stock.projects[u.projectId]));
   assert.deepEqual([...new Set(retained.filter(u=>stock.projects[u.projectId].district==='The World Islands').map(u=>u.projectId))],['777']);
   assert.equal((await request('/properties/777-7')).status,200);
   assert.ok(sitemap.includes('/properties/777-7'));
   const damac=stock.units.filter(u=>stock.projects[u.projectId].developer==='DAMAC Properties'&&isCollectionType(u.type));
   assert.ok(damac.length>0);
-  for(const unit of damac){assert.ok(retained.includes(unit));assert.ok(sitemap.includes('/properties/'+unit.id));}
-  assert.equal((await request('/properties/'+damac[0].id)).status,200);
+  assert.equal(isListedDeveloper('DAMAC Properties'),true);
+  for(const unit of damac){assert.equal(retained.includes(unit),isListedSalePrice(unit.price));assert.equal(sitemap.includes('/properties/'+unit.id+'</loc>'),isListedSalePrice(unit.price));}
+  assert.equal((await request('/properties/'+damac[0].id)).status,isListedSalePrice(damac[0].price)?200:404);
   for(const path of ['/','/new-launches','/new-launches?emirate=Dubai&type=Villa']){
     const html=await(await request(path)).text();
     const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
@@ -58,7 +59,7 @@ test('Modon has an official project showcase without invented individual stock',
   assert.ok(html.includes(modonEast.video));
   assert.match(html,/id="modon-gallery"/);assert.doesNotMatch(html,/href="https:\/\/world\.modon/);
   for(const photo of modonEast.images){assert.ok(html.includes(photo.url));assert.ok((await stat(new URL('../public'+photo.url,import.meta.url))).size>10000);}
-  assert.equal(modonEast.images.length,6);
+  assert.equal(modonEast.images.length,2);assert.doesNotMatch(html,/nawayef-east-(living|dining|bedroom|pool)\.jpg|AED 6\.6M/);
   assert.equal(stock.units.filter(u=>/modon/i.test(stock.projects[u.projectId].developer)).length,0);
   for(const path of ['/','/new-launches','/sitemap.xml'])assert.ok((await(await request(path)).text()).includes('/modon-nawayef-east'));
 });
@@ -70,7 +71,7 @@ test('the imported developer stock has unique eligible units and real images',as
 });
 test('catalogue and individual listing render their actual unit values',async()=>{
   let response=await request('/new-launches');assert.equal(response.status,200);let html=await response.text();assert.match(html,/\d+ selected properties/);assert.match(html,/Developer stock/);assert.match(html,/Sharjah/);assert.match(html,/Fujairah/);assert.match(html,/All listed developers/);assert.match(html,/not yet the complete UAE inventory/);
-  for(const id of ['8120-v-188','7180-scy-or-1322',stock.units.find(u=>u.type==='Townhouse').id]){
+  for(const id of ['8120-v-188','7180-scy-or-1322',stock.units.find(u=>u.type==='Townhouse'&&isListedSalePrice(u.price)&&isListedProject(stock.projects[u.projectId])).id]){
     const u=stock.units.find(u=>u.id===id);response=await request('/properties/'+id);assert.equal(response.status,200);html=await response.text();const rendered=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');assert.ok(!rendered.includes(u.number));assert.ok(html.includes(u.price.toLocaleString('en-US',{maximumFractionDigits:2})));assert.ok(html.includes('23 September 2026'));assert.doesNotMatch(rendered,/null-bedroom|0-bedroom|undefined|Unit reference/);
   }
   response=await request('/properties/not-a-real-unit');assert.equal(response.status,404);
@@ -89,7 +90,7 @@ test('floor drawings match imported unit references and all local media exist',a
 
 test('curation preserves source prices and enforces AED 1M gaps across filters',()=>{
   const before=JSON.stringify(stock);
-  const eligible=stock.units.filter(unit=>isCollectionType(unit.type)&&isListedProject(stock.projects[unit.projectId]));
+  const eligible=stock.units.filter(unit=>isListedSalePrice(unit.price)&&isCollectionType(unit.type)&&isListedProject(stock.projects[unit.projectId]));
   const preferred=['777-7','5955-v9','7198-bayn-views-v-01-sw'];
   const featured=eligible.filter(unit=>preferred.includes(unit.id));
   for(const emirate of ['', 'Dubai', 'Abu Dhabi', 'Sharjah'])for(const type of ['', 'Villa', 'Townhouse', 'Penthouse']){
@@ -128,9 +129,10 @@ test('Aldar media and layouts stay attached to their exact stock records',async(
     assert.match(entry.sourceUrl,/^https:\/\/world\.aldar\.com\/uae\/dubai\/athlon\/property\/Zeston-/);
     assert.match(entry.video,new RegExp('v_p_'+unit.bedrooms+'b_b\\.mp4'));
     const html=await(await request('/properties/'+id)).text();
-    assert.match(html,/View interiors/);assert.match(html,/panoramic interior visualisations/);assert.match(html,/not photographs of a completed home/);
+    assert.match(html,/exterior animation/);assert.doesNotMatch(html,/Interior panoramas|id="interior-gallery"/);assert.match(html,/not photographs of a completed home/);
     assert.ok(html.includes(entry.video));assert.ok(html.includes(unit.price.toLocaleString('en-US',{maximumFractionDigits:2})));
-    for(const asset of [...entry.images,...entry.floorPlans]){assert.ok(html.includes(asset.url));assert.ok((await stat(new URL('../public'+asset.url,import.meta.url))).size>1000);}
+    for(const photo of entry.images)assert.ok(!html.includes(photo.url));
+    for(const asset of entry.floorPlans){assert.ok(html.includes(asset.url));assert.ok((await stat(new URL('../public'+asset.url,import.meta.url))).size>1000);}
     const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,'');
     assert.ok(!visible.includes(unit.number));assert.doesNotMatch(visible,/Zeston-11-01|Zeston-51-01|Delphi-103-04/);
   }

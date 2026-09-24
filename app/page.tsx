@@ -5,6 +5,7 @@ import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import DeveloperStock from "./components/DeveloperStock";
 import LuxuryHighlights from "./components/LuxuryHighlights";
+import LuxurySales from "./components/LuxurySales";
 import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
 import PropertyCinema from "./components/PropertyCinema";
@@ -22,7 +23,7 @@ const collections = [
   {
     label: "Private estates",
     title: "Space, privacy, permanence",
-    places: "Emirates Hills · Dubai Hills Estate · The Acres",
+    places: "Emirates Hills · Dubai Hills Estate · DAMAC Hills",
     image: "estates",
   },
   {
@@ -46,6 +47,7 @@ const communities: Community[] = [
   { name: "Sur La Mer", developer: "Meraas", category: "Waterfront", description: "Mediterranean-inspired 3–5 bedroom townhouses on the Jumeirah 1 shoreline." },
   { name: "Emirates Hills", developer: "Emaar", category: "Private estates", description: "Legacy golf-front mansions and individual plots in an established private enclave." },
   { name: "Dubai Hills Estate", developer: "Emaar", category: "Private estates", description: "Family villas, parkland and championship golf in the green heart of Dubai." },
+  { name: "DAMAC Hills", developer: "DAMAC", category: "Private estates", description: "Golf-front villas and substantial private estates within an established green community." },
   { name: "The Acres", developer: "Meraas", category: "New communities", description: "Nature-led standalone villas shaped around gardens, lakes and outdoor living." },
   { name: "The Oasis", developer: "Emaar", category: "New communities", description: "Waterfront villas, branded residences and grand mansions surrounded by greenery." },
   { name: "The Heights", developer: "Emaar", category: "New communities", description: "A country-club and wellness destination of villas and townhouses near Dubai South." },
@@ -105,6 +107,7 @@ export default function Home() {
     <CinematicHero />
     <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors <Arrow /></a><span>Dubai · Abu Dhabi · The Emirates</span></div>
 
+    <LuxurySales compact />
     <LuxuryHighlights />
     <DeveloperStock compact />
     <PropertyCinema />

@@ -7,10 +7,6 @@ export const modonEast = {
   tour: "https://world.modon.com/abu-dhabi/hudayriyat/?state=hudayriyat&zone=east_hill&utm_source=Website&utm_medium=Nawayef_East&utm_campaign=VR_Button",
   images: [
     { url: "/stock/modon/nawayef-east-mediterranean.jpg", label: "Mediterranean villa architecture" },
-    { url: "/stock/modon/nawayef-east-living.jpg", label: "Living, open to the garden" },
-    { url: "/stock/modon/nawayef-east-pool.jpg", label: "A private pool terrace" },
-    { url: "/stock/modon/nawayef-east-dining.jpg", label: "Kitchen and dining" },
     { url: "/stock/modon/nawayef-east-contemporary.jpg", label: "Contemporary villa architecture" },
-    { url: "/stock/modon/nawayef-east-bedroom.jpg", label: "A quieter retreat" },
   ],
 };

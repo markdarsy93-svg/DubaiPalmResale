@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-09-24",
+  "criteria": "Only naturally unbranded originals with exterior/property-setting architecture or empty interiors. No watermark removal, crops, image edits or site edits.",
+  "method": "Viewed all 12 local originals individually using view_image; no contact sheet or image transformation performed.",
+  "counts": {
+    "inspected": 12,
+    "recommended": 0,
+    "rejected": 12,
+    "uncertain": 0
+  },
+  "recommendedExactFiles": [],
+  "homes": [
+    {
+      "home": "autograph-golf-villa",
+      "allCandidatesRejected": true,
+      "candidateCount": 3,
+      "recommendedExactFiles": [],
+      "reason": "All three originals contain visible agency watermarks."
+    },
+    {
+      "home": "cavalli-golf-mansion",
+      "allCandidatesRejected": true,
+      "candidateCount": 3,
+      "recommendedExactFiles": [],
+      "reason": "All three originals contain visible agency watermarks."
+    },
+    {
+      "home": "emirates-lake-residence",
+      "allCandidatesRejected": true,
+      "candidateCount": 3,
+      "recommendedExactFiles": [],
+      "reason": "All three originals contain visible agency watermarks."
+    },
+    {
+      "home": "golf-place-park-villa",
+      "allCandidatesRejected": true,
+      "candidateCount": 3,
+      "recommendedExactFiles": [],
+      "reason": "All three originals contain visible agency watermarks."
+    }
+  ],
+  "images": [
+    {
+      "filename": "autograph-golf-villa-1.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/autograph-golf-villa-1.webp",
+      "home": "autograph-golf-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ELITE PROPERTY",
+      "watermarkLocation": "Large central translucent logo and agency text",
+      "sceneCategory": "furnished_terrace",
+      "furnitureVisibility": "prominent",
+      "architectureSuitableIfNaturallyUnbranded": false,
+      "reason": "Visible agency watermark. Balcony and golf view with foreground chairs/table; furniture is a prominent secondary subject."
+    },
+    {
+      "filename": "autograph-golf-villa-2.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/autograph-golf-villa-2.webp",
+      "home": "autograph-golf-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ELITE PROPERTY",
+      "watermarkLocation": "Large central translucent logo and agency text",
+      "sceneCategory": "villa_exterior",
+      "furnitureVisibility": "incidental",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Full rear villa elevation and garden; outdoor seating is incidental to architecture."
+    },
+    {
+      "filename": "autograph-golf-villa-3.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/autograph-golf-villa-3.webp",
+      "home": "autograph-golf-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ELITE PROPERTY",
+      "watermarkLocation": "Large central translucent logo and agency text",
+      "sceneCategory": "furnished_interior",
+      "furnitureVisibility": "prominent",
+      "architectureSuitableIfNaturallyUnbranded": false,
+      "reason": "Visible agency watermark. Staged dining/living room with dining table/chairs and sofa."
+    },
+    {
+      "filename": "cavalli-golf-mansion-1.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/cavalli-golf-mansion-1.webp",
+      "home": "cavalli-golf-mansion",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "Stylized central agency monogram (PSI-like lettering)",
+      "watermarkLocation": "Large central translucent monogram",
+      "sceneCategory": "villa_exterior_under_construction",
+      "furnitureVisibility": "none",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Exterior villa architecture and unlandscaped site; no visible furniture."
+    },
+    {
+      "filename": "cavalli-golf-mansion-2.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/cavalli-golf-mansion-2.webp",
+      "home": "cavalli-golf-mansion",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "Stylized central agency monogram (PSI-like lettering)",
+      "watermarkLocation": "Large central translucent monogram",
+      "sceneCategory": "empty_interior",
+      "furnitureVisibility": "none",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Empty double-height room with fixed millwork and architectural finishes; no movable furniture."
+    },
+    {
+      "filename": "cavalli-golf-mansion-3.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/cavalli-golf-mansion-3.webp",
+      "home": "cavalli-golf-mansion",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "Stylized central agency monogram (PSI-like lettering)",
+      "watermarkLocation": "Large central translucent monogram",
+      "sceneCategory": "empty_interior",
+      "furnitureVisibility": "none",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Empty open-plan room and fitted kitchen; no movable furniture."
+    },
+    {
+      "filename": "emirates-lake-residence-1.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/emirates-lake-residence-1.webp",
+      "home": "emirates-lake-residence",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "BESTRONG REAL ESTATE BROKERAGE",
+      "watermarkLocation": "White agency name and brokerage text near lower center",
+      "sceneCategory": "villa_exterior",
+      "furnitureVisibility": "incidental",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Villa, pool and landscaped garden; outdoor loungers and gazebo furniture are incidental."
+    },
+    {
+      "filename": "emirates-lake-residence-2.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/emirates-lake-residence-2.webp",
+      "home": "emirates-lake-residence",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "BESTRONG REAL ESTATE BROKERAGE",
+      "watermarkLocation": "White agency name and brokerage text near lower center",
+      "sceneCategory": "property_setting",
+      "furnitureVisibility": "incidental",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Lake, pool and garden setting; small outdoor seating visible."
+    },
+    {
+      "filename": "emirates-lake-residence-3.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/emirates-lake-residence-3.webp",
+      "home": "emirates-lake-residence",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "BESTRONG REAL ESTATE BROKERAGE",
+      "watermarkLocation": "White agency name and brokerage text near lower center",
+      "sceneCategory": "furnished_interior",
+      "furnitureVisibility": "prominent",
+      "architectureSuitableIfNaturallyUnbranded": false,
+      "reason": "Visible agency watermark. Furnished ornate entrance hall with table, chair, consoles and decorative pedestals."
+    },
+    {
+      "filename": "golf-place-park-villa-1.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/golf-place-park-villa-1.webp",
+      "home": "golf-place-park-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ESPACE REAL ESTATE",
+      "watermarkLocation": "White agency name and real-estate text at lower right",
+      "sceneCategory": "villa_exterior",
+      "furnitureVisibility": "incidental",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Villa and pool architecture; two outdoor pod loungers incidental."
+    },
+    {
+      "filename": "golf-place-park-villa-2.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/golf-place-park-villa-2.webp",
+      "home": "golf-place-park-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ESPACE REAL ESTATE",
+      "watermarkLocation": "White agency name and real-estate text at lower right",
+      "sceneCategory": "villa_exterior_streetscape",
+      "furnitureVisibility": "none",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Street-facing villa elevation and surrounding street; no visible furniture."
+    },
+    {
+      "filename": "golf-place-park-villa-3.webp",
+      "file": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images/golf-place-park-villa-3.webp",
+      "home": "golf-place-park-villa",
+      "decision": "reject",
+      "watermarkPresent": true,
+      "watermarkTextOrLogo": "ESPACE REAL ESTATE",
+      "watermarkLocation": "White agency name and real-estate text at lower right",
+      "sceneCategory": "property_setting",
+      "furnitureVisibility": "incidental",
+      "architectureSuitableIfNaturallyUnbranded": true,
+      "reason": "Visible agency watermark. Pool, landscaped surroundings and distant golf course; one outdoor pod lounger incidental."
+    }
+  ]
+}

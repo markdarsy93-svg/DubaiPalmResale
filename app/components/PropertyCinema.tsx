@@ -6,10 +6,11 @@ import { palmFilm } from "./CinematicHero";
 import { Arrow } from "./SiteChrome";
 import { developerMedia } from "../developer-media";
 import { modonEast } from "../modon-media";
+import { inventory } from "../inventory-data";
 
 const films: {title:string;place:string;image:string;source:string;caption:string;video?:string;listing?:string;listingLabel?:string}[] = [
   { title: "An island, imagined.", place: "Palm Jebel Ali", image: "/frond-f-hero.jpg", source: "https://www.nakheel.com/en/developments/nakheel-collections/palmjebelali", caption: "The island vision / Nakheel", video:palmFilm },
-  ...["1777-athlon-zeston-v-11-01","1777-athlon-zeston-v-51-01"].map((id,index)=>({title:index===0?"Room to live.":"Space, reimagined.",place:`Athlon / ${index===0?"Five":"Six"}-bedroom villa`,image:developerMedia[id].images[index===0?0:1].url,source:developerMedia[id].sourceUrl,caption:"Villa exterior animation / Aldar",video:developerMedia[id].video,listing:`/properties/${id}`})),
+  ...["1777-athlon-zeston-v-11-01","1777-athlon-zeston-v-51-01"].map((id,index)=>({title:index===0?"Room to live.":"Space, reimagined.",place:`Athlon / ${index===0?"Five":"Six"}-bedroom villa`,image:inventory.projects["1777"].image,source:developerMedia[id].sourceUrl,caption:"Villa exterior animation / Aldar",video:developerMedia[id].video,listing:`/properties/${id}`,listingLabel:"View villa & floor plans"})),
   {title:"Above the ordinary.",place:"Nawayef East / Modon",image:modonEast.images[0].url,source:modonEast.source,caption:"Nawayef East project film / Modon",video:modonEast.video,listing:"/modon-nawayef-east",listingLabel:"View project & gallery"},
 ];
 

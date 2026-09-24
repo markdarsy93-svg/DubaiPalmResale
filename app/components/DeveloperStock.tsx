@@ -7,6 +7,7 @@ import PropertyCard from "./PropertyCard";
 import { whatsappHref } from "../service-data";
 import { inventory, collectionUnits, luxuryFeatured, luxuryFeaturedIds, money, emirates, checkedDate } from "../inventory-data";
 import { curateListings, propertyTypes } from "../listing-curation";
+import { selectLuxurySales } from "../luxury-sales";
 
 export default function DeveloperStock({ compact = false, initialEmirate = "", initialType = "" }: { compact?: boolean; initialEmirate?: string; initialType?: string }) {
   const [emirate, setEmirate] = useState(compact ? "Dubai" : initialEmirate);
@@ -25,7 +26,10 @@ export default function DeveloperStock({ compact = false, initialEmirate = "", i
       && (!budget || unit.price <= Number(budget))
       && (!search.trim() || `${project.name} ${project.developer} ${project.district}`.toLowerCase().includes(search.trim().toLowerCase()));
   }), [emirate, developer, type, beds, budget, search]);
-  const filtered = useMemo(() => curateListings(matching, luxuryFeaturedIds, compact ? luxuryFeatured : []).sort((a, b) => sort === "price-desc" ? b.price - a.price : sort === "size-desc" ? b.size - a.size : a.price - b.price), [matching, sort, compact]);
+  const filtered = useMemo(() => {
+    const reserved = compact ? [...luxuryFeatured,...selectLuxurySales({community:"",type:"",beds:"",budget:"",status:"",sort:"priority"}).slice(0,6)] : [];
+    return curateListings(matching, luxuryFeaturedIds, reserved).sort((a, b) => sort === "price-desc" ? b.price - a.price : sort === "size-desc" ? b.size - a.size : a.price - b.price);
+  }, [matching, sort, compact]);
   const visible = compact ? filtered.slice(0, 4) : filtered.slice((page - 1) * 24, page * 24);
   const resetPage = (setter: (value: string) => void) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { setter(event.target.value); setPage(1); };
   const chooseEmirate = (value: string) => { setEmirate(value); setDeveloper(""); setPage(1); };
@@ -43,7 +47,7 @@ export default function DeveloperStock({ compact = false, initialEmirate = "", i
       <label>Developer<select value={developer} onChange={resetPage(setDeveloper)}><option value="">All listed developers</option>{developers.map(value => <option key={value}>{value}</option>)}</select></label>
       <label>Property type<select value={type} onChange={resetPage(setType)}><option value="">All collection types</option>{propertyTypes.map(value => <option key={value}>{value}</option>)}</select></label>
       <label>Bedrooms<select value={beds} onChange={resetPage(setBeds)}><option value="">Any bedrooms</option>{["1", "2", "3", "4", "5", "6+"].map(value => <option key={value} value={value}>{value} bedrooms</option>)}</select></label>
-      <label>Maximum price<select value={budget} onChange={resetPage(setBudget)}><option value="">Any price</option>{[3000000, 5000000, 10000000, 20000000, 50000000, 100000000, 200000000].map(value => <option value={value} key={value}>{money(value)}</option>)}</select></label>
+      <label>Maximum price<select value={budget} onChange={resetPage(setBudget)}><option value="">From AED 9 million</option>{[10000000, 15000000, 20000000, 30000000, 50000000, 100000000, 200000000].map(value => <option value={value} key={value}>{money(value)}</option>)}</select></label>
       <label>Sort by<select value={sort} onChange={resetPage(setSort)}><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="size-desc">Size: largest first</option></select></label>
     </div>}
     <div className="stockToolbar shell"><p role="status">{compact ? `${visible.length} selected ${type.toLowerCase()}${visible.length === 1 ? "" : "s"} in ${emirate}` : `${filtered.length.toLocaleString("en-US")} selected properties`}</p>{!compact && <button className="textLink" onClick={() => { setEmirate(""); setDeveloper(""); setType(""); setBeds(""); setBudget(""); setSearch(""); setPage(1); }}>Clear filters</button>}<span>Developer stock · Checked {checkedDate}</span></div>

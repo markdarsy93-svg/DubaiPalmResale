@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-09-24",
+  "criteria": "Only naturally unbranded exterior/property-setting architecture or empty interior photographs. Incidental outdoor seating can be allowed; furnished indoor photographs are excluded. No watermark removal or crops.",
+  "method": "All six originals viewed individually with view_image. No images or site files modified.",
+  "imageDirectory": "C:/Users/User1/Documents/Codex/2026-09-23/open/work/luxury-sale-assets/images",
+  "counts": { "inspected": 6, "recommended": 0, "rejected": 6, "uncertain": 0 },
+  "recommendedExactFiles": [],
+  "homes": [
+    {
+      "home": "sur-la-mer-rooftop",
+      "allCandidatesRejected": true,
+      "recommendedExactFiles": [],
+      "reason": "Exterior candidate contains agency sign and watermark; both indoor candidates have visible furniture."
+    },
+    {
+      "home": "fairway-resort-villa",
+      "allCandidatesRejected": true,
+      "recommendedExactFiles": [],
+      "reason": "All three candidates contain famLuxe branding and repeated translucent fam watermarks."
+    }
+  ],
+  "images": [
+    {
+      "filename": "sur-la-mer-rooftop-1.webp",
+      "decision": "reject",
+      "sceneCategory": "villa_exterior",
+      "furnitureVisibility": "none",
+      "watermarkPresent": true,
+      "agencyTextPresent": true,
+      "branding": "Agency for-sale sign in left foreground with Al Nukhba Al Malakyah Real Estate text and phone numbers; translucent house/agency logo at bottom center.",
+      "reason": "Architecture-focused exterior is disqualified by visible agency sign and watermark."
+    },
+    {
+      "filename": "sur-la-mer-rooftop-2.webp",
+      "decision": "reject",
+      "sceneCategory": "partly_furnished_interior",
+      "furnitureVisibility": "visible_background",
+      "watermarkPresent": false,
+      "agencyTextPresent": false,
+      "branding": "No branding discernible in the supplied original.",
+      "reason": "Mostly empty hallway, but armchair/sofa furniture is clearly visible through the opening at the back. Does not qualify as an empty interior."
+    },
+    {
+      "filename": "sur-la-mer-rooftop-3.webp",
+      "decision": "reject",
+      "sceneCategory": "furnished_interior",
+      "furnitureVisibility": "prominent",
+      "watermarkPresent": false,
+      "agencyTextPresent": false,
+      "branding": "No branding discernible in the supplied original.",
+      "reason": "Dining table/chairs, console table and sofa clearly visible in furnished kitchen/dining/living area."
+    },
+    {
+      "filename": "fairway-resort-villa-1.webp",
+      "decision": "reject",
+      "sceneCategory": "villa_exterior",
+      "furnitureVisibility": "incidental",
+      "watermarkPresent": true,
+      "agencyTextPresent": true,
+      "branding": "famLuxe logo at top right and repeated faint fam watermarks across image.",
+      "reason": "Architecture-focused villa/pool exterior with incidental patio furniture, but branding disqualifies the original."
+    },
+    {
+      "filename": "fairway-resort-villa-2.webp",
+      "decision": "reject",
+      "sceneCategory": "furnished_pool_terrace",
+      "furnitureVisibility": "prominent",
+      "watermarkPresent": true,
+      "agencyTextPresent": true,
+      "branding": "famLuxe logo at top right and repeated faint fam watermarks across image.",
+      "reason": "Branded photo with prominent foreground pool loungers and daybed; furniture is a major visual subject."
+    },
+    {
+      "filename": "fairway-resort-villa-3.webp",
+      "decision": "reject",
+      "sceneCategory": "furnished_interior",
+      "furnitureVisibility": "prominent",
+      "watermarkPresent": true,
+      "agencyTextPresent": true,
+      "branding": "famLuxe logo at top right and repeated faint fam watermarks across image.",
+      "reason": "Branded furnished indoor living room with chairs, tables and sofas."
+    }
+  ]
+}
