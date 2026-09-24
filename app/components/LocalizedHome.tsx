@@ -9,7 +9,7 @@ import { communitiesBase, developers, homeCopy, type CategoryKey } from "../loca
 import { serviceNavFor } from "../localized-service-data";
 import { WHATSAPP } from "../service-data";
 import { trackWhatsappForm } from "./GoogleAnalytics";
-import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
 
 type LocalizedLocale = Exclude<Locale, "en">;
 type CategoryFilter = "all" | CategoryKey;
@@ -59,8 +59,8 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
         <h1>{copy.hero.title}<br /><em>{copy.hero.emphasis}</em></h1>
         <p className="lede">{copy.hero.lede}</p>
         <div className="heroActions">
-          <a className="button gold" href="#addresses">{copy.hero.explore} <Arrow /></a>
-          <a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.hero.privateList} <Arrow /></a>
+          <a className="button gold" href="#addresses">{copy.hero.explore} </a>
+          <a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.hero.privateList} </a>
         </div>
       </div>
 
@@ -77,13 +77,13 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
 
     <section className="intro section shell" id="expertise">
       <div><p className="eyebrow">{copy.intro.eyebrow}</p><h2>{copy.intro.title}<br /><em>{copy.intro.emphasis}</em></h2></div>
-      <div className="copy">{copy.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="textLink" href="#about">{copy.intro.link} <Arrow /></a></div>
+      <div className="copy">{copy.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="textLink" href="#about">{copy.intro.link} </a></div>
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
       <header className="sectionHead shell"><div><p className="eyebrow">{copy.services.eyebrow}</p><h2 id="services-title">{copy.services.title}</h2></div><p>{copy.services.copy}</p></header>
       <div className="serviceHubGrid shell">
-        {services.map((service, index) => <Link href={localizedPath(locale, service.slug)} key={service.slug}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
+        {services.map((service, index) => <Link href={localizedPath(locale, service.slug)} key={service.slug}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div></Link>)}
       </div>
     </section>
 
@@ -91,7 +91,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
       <header className="sectionHead shell"><div><p className="eyebrow">{copy.collections.eyebrow}</p><h2>{copy.collections.title}</h2></div><p>{copy.collections.copy}</p></header>
       <div className="collectionGrid shell">{copy.collections.items.map((item, index) => <article className={`collectionCard ${item.image} collection${index}`} key={item.label}>
         <div className="collectionTop"><span>{String(index + 1).padStart(2, "0")}</span><p>{item.label}</p></div>
-        <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`${copy.hero.explore}: ${item.label}`}><Arrow /></a></div>
+        <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`${copy.hero.explore}: ${item.label}`}>{copy.hero.explore}</a></div>
       </article>)}</div>
     </section>
 
@@ -111,7 +111,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
           <div className="communityMeta"><span>{copy.addresses.categories[community.category]}</span><small>{community.developer}</small></div>
           <h3>{community.name}</h3>
           <p>{copy.addresses.descriptions[community.category]}</p>
-          <a href={whatsappLink(`${copy.contact.whatsapp}\n${copy.addresses.request}: ${community.name}`)}>{copy.addresses.request} <Arrow /></a>
+          <a href={whatsappLink(`${copy.contact.whatsapp}\n${copy.addresses.request}: ${community.name}`)}>{copy.addresses.request} </a>
         </article>)}
       </div>
       <p className="availability shell">{copy.addresses.availability}</p>
@@ -120,9 +120,9 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">{copy.private.eyebrow}</p><h2>{copy.private.title}<br /><em>{copy.private.emphasis}</em></h2></div>
-        <div><p>{copy.private.copy}</p><a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.private.cta} <Arrow /></a></div>
+        <div><p>{copy.private.copy}</p><a className="button ghost" href={whatsappLink(copy.hero.whatsapp)}>{copy.private.cta} </a></div>
       </div>
-      <div className="shell opportunityGrid">{copy.private.items.map(([title, itemCopy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><p>{copy.private.shared}</p><h3>{title}</h3><small>{itemCopy}</small></div><a href="#contact" aria-label={`${copy.private.cta}: ${title}`}><Arrow /></a></article>)}</div>
+      <div className="shell opportunityGrid">{copy.private.items.map(([title, itemCopy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><p>{copy.private.shared}</p><h3>{title}</h3><small>{itemCopy}</small></div><a href="#contact" aria-label={`${copy.private.cta}: ${title}`}>{copy.private.cta}</a></article>)}</div>
     </section>
 
     <section className="advisorBios section" id="about" aria-labelledby="advisors-title">
@@ -159,7 +159,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
 
     <section className="about section" id="our-approach">
       <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>{copy.about.global}</small></div></div>
-      <div className="aboutCopy"><p className="eyebrow">{copy.about.eyebrow}</p><h2>{copy.about.title}</h2>{copy.about.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="textLink" href="#contact">{copy.about.link} <Arrow /></a></div>
+      <div className="aboutCopy"><p className="eyebrow">{copy.about.eyebrow}</p><h2>{copy.about.title}</h2>{copy.about.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="textLink" href="#contact">{copy.about.link} </a></div>
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
@@ -169,7 +169,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
         <label>{copy.contact.phone}<input name="phone" type="tel" placeholder="+971" /></label>
         <label>{copy.contact.interest}<select name="interest" defaultValue=""><option value="" disabled>{copy.contact.select}</option>{services.map((service) => <option key={service.slug}>{service.label}</option>)}{communitiesBase.map((item) => <option key={item.name}>{item.name}</option>)}<option>{copy.contact.other}</option></select></label>
         <label>{copy.contact.budget}<input name="budget" placeholder="AED" /></label>
-        <button className="button gold" type="submit">{copy.contact.button} <Arrow /></button>
+        <button className="button gold" type="submit">{copy.contact.button} </button>
         <small>{copy.contact.privacy}</small>
       </form>
     </div></section>

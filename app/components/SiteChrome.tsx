@@ -2,8 +2,7 @@ import Link from "next/link";
 import { localeDetails, locales, localizedPath, type Locale } from "../i18n";
 import { serviceNavFor } from "../localized-service-data";
 import { ServiceSlug, WHATSAPP, whatsappHref } from "../service-data";
-
-export const Arrow = () => <span aria-hidden="true">↗</span>;
+import MobileNavigation from "./MobileNavigation";
 
 const chromeUi: Record<Locale, { menu: string; launch: string; communities: string; about: string; consultation: string; location: string; home: string; contact: string }> = {
   en: { menu: "Menu", launch: "Developer stock", communities: "Communities", about: "About", consultation: "Private consultation", location: "Dubai, United Arab Emirates", home: "Mark and Alice home", contact: "Contact Mark and Alice" },
@@ -45,17 +44,15 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       {locale === "en" && <Link href="/#why-dubai">Why Dubai</Link>}
     </div>
     <LanguageSwitcher locale={locale} current={current} />
-    <details className="mobileMenu">
-      <summary>{ui.menu}</summary>
-      <div>
-        {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}<Arrow /></Link>)}
-        <Link href="/new-launches">{ui.launch}<Arrow /></Link>
-        {locale === "en" && <Link href="/#why-dubai">Why Dubai<Arrow /></Link>}
-        <Link href={`${home}#addresses`}>{ui.communities}<Arrow /></Link>
-        <Link href={`${home}#about`}>{ui.about}<Arrow /></Link>
-      </div>
-    </details>
-    <Link className="navCta" href={`${home}#contact`}>{ui.consultation} <Arrow /></Link>
+    <MobileNavigation menuLabel={ui.menu} closeLabel={{ en: "Close", ar: "إغلاق", fr: "Fermer", ru: "Закрыть", zh: "关闭", tr: "Kapat" }[locale]} links={[
+      ...visibleServices.map(service => ({ href: localizedPath(locale, service.slug), label: service.label })),
+      { href: "/new-launches", label: ui.launch },
+      ...(locale === "en" ? [{ href: "/#why-dubai", label: "Why Dubai" }] : []),
+      { href: `${home}#addresses`, label: ui.communities },
+      { href: `${home}#about`, label: ui.about },
+      { href: "/contact", label: ui.consultation },
+    ]} />
+    <Link className="navCta" href={`${home}#contact`}>{ui.consultation} </Link>
   </nav>;
 }
 
@@ -81,5 +78,5 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
 }
 
 export function FloatingWhatsapp({ message = "Hello Mark & Alice, I would like to discuss Dubai property opportunities.", locale = "en" }: { message?: string; locale?: Locale }) {
-  return <a className="floatingCta" href={whatsappHref(message)} aria-label={chromeUi[locale].contact}><span>{chromeUi[locale].consultation}</span><Arrow /></a>;
+  return <a className="floatingCta" href={whatsappHref(message)} aria-label={chromeUi[locale].contact}><span>{chromeUi[locale].consultation}</span></a>;
 }

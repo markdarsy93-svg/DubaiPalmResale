@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Arrow } from "./SiteChrome";
+
 import PropertyCard from "./PropertyCard";
 import { whatsappHref } from "../service-data";
 import { inventory, collectionUnits, luxuryFeatured, luxuryFeaturedIds, money, emirates, checkedDate } from "../inventory-data";
@@ -52,8 +52,8 @@ export default function DeveloperStock({ compact = false, initialEmirate = "", i
     </div>}
     <div className="stockToolbar shell"><p role="status">{compact ? `${visible.length} selected ${type.toLowerCase()}${visible.length === 1 ? "" : "s"} in ${emirate}` : `${filtered.length.toLocaleString("en-US")} selected properties`}</p>{!compact && <button className="textLink" onClick={() => { setEmirate(""); setDeveloper(""); setType(""); setBeds(""); setBudget(""); setSearch(""); setPage(1); }}>Clear filters</button>}<span>Developer stock · Checked {checkedDate}</span></div>
     <div className="stockGrid shell">{visible.map(unit => <PropertyCard key={unit.id} unit={unit} />)}</div>
-    {!visible.length && <div className="stockEmpty shell"><p className="eyebrow">Your brief. Our next search.</p><h3>{type === "Penthouse" ? "Penthouses, by private enquiry." : `Let us find your ${emirate || "next"} address.`}</h3><p>{type === "Penthouse" ? "No confirmed penthouse listings are currently in our imported collection." : "No listings in our current selection match these filters."} Share your preferred location and budget for the latest developer availability.</p><a className="textLink" href={whatsappHref(`Hello Mark & Alice, please send me current developer-stock ${type ? `${type.toLowerCase()} options` : "villas, townhouses and penthouses"}${emirate ? ` in ${emirate}` : " across the UAE"}.`)}>Request a private selection <Arrow /></a></div>}
-    {!compact && filtered.length > 24 && <nav className="stockPagination shell" aria-label="Property pages"><button disabled={page === 1} onClick={() => changePage(page - 1)}>← Previous</button><span>Page {page} of {Math.ceil(filtered.length / 24)}</span><button disabled={page * 24 >= filtered.length} onClick={() => changePage(page + 1)}>Next →</button></nav>}
-    <div className="shell stockNote"><p>Our displayed selection separates price points by at least AED 1 million. More options are available by enquiry. This is not yet the complete UAE inventory. Availability and prices require confirmation; images show the project and may be architectural illustrations.</p>{compact && visible.length > 0 && <Link className="textLink" href={collectionHref}>Explore {emirate} <Arrow /></Link>}</div>
+    {!visible.length && <div className="stockEmpty shell"><p className="eyebrow">Your brief. Our next search.</p><h3>{type === "Penthouse" ? "Penthouses, by private enquiry." : `Let us find your ${emirate || "next"} address.`}</h3><p>{type === "Penthouse" ? "No confirmed penthouse listings are currently in our imported collection." : "No listings in our current selection match these filters."} Share your preferred location and budget for the latest developer availability.</p><a className="textLink" href={whatsappHref(`Hello Mark & Alice, please send me current developer-stock ${type ? `${type.toLowerCase()} options` : "villas, townhouses and penthouses"}${emirate ? ` in ${emirate}` : " across the UAE"}.`)}>Request a private selection </a></div>}
+    {!compact && filtered.length > 24 && <nav className="stockPagination shell" aria-label="Property pages"><button disabled={page === 1} onClick={() => changePage(page - 1)}>Previous</button><span>Page {page} of {Math.ceil(filtered.length / 24)}</span><button disabled={page * 24 >= filtered.length} onClick={() => changePage(page + 1)}>Next</button></nav>}
+    <div className="shell stockNote"><p>Our displayed selection separates price points by at least AED 1 million. More options are available by enquiry. This is not yet the complete UAE inventory. Availability and prices require confirmation; images show the project and may be architectural illustrations.</p>{compact && visible.length > 0 && <Link className="textLink" href={collectionHref}>Explore {emirate} </Link>}</div>
   </section>;
 }

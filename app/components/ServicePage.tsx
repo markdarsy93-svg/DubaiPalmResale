@@ -2,7 +2,7 @@ import Link from "next/link";
 import { localizedPath, localeDetails, type Locale } from "../i18n";
 import { serviceNavFor, serviceUi } from "../localized-service-data";
 import { ServiceConfig, whatsappHref } from "../service-data";
-import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
 import { PropertyBrief } from "./PropertyBrief";
 
 export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; locale?: Locale }) {
@@ -22,8 +22,8 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
           <h1>{config.title}<br /><em>{config.emphasis}</em></h1>
           <p className="lede">{config.lede}</p>
           <div className="heroActions">
-            <a className="button gold" href={enquiryHref}>{config.cta} <Arrow /></a>
-            <a className="button ghost" href="#process">{ui.how} <Arrow /></a>
+            <a className="button gold" href={enquiryHref}>{config.cta} </a>
+            <a className="button ghost" href="#process">{ui.how} </a>
           </div>
         </div>
         <div className="serviceStamp"><span>{config.index}</span><small>{ui.service}</small><b>/ 06</b></div>
@@ -32,19 +32,19 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
 
     <section className="serviceIntro section shell">
       <div><p className="eyebrow">{ui.approach}</p><h2>{config.introTitle}</h2></div>
-      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)}>{ui.discuss} <Arrow /></a></div>
+      <div><p>{config.introCopy}</p><a className="textLink" href={whatsappHref(config.whatsapp)}>{ui.discuss} </a></div>
     </section>
 
     {locale === "en" && config.slug === "buy" && <aside className="palmSeoRoute shell" aria-label="Palm Jebel Ali buyer guide">
       <span>Palm Jebel Ali intelligence</span>
       <p>Buying on Dubai&apos;s new palm?</p>
-      <Link href="/palm-jebel-ali-villas-for-sale">Compare Palm Jebel Ali villas for sale <Arrow /></Link>
+      <Link href="/palm-jebel-ali-villas-for-sale">Compare Palm Jebel Ali villas for sale </Link>
     </aside>}
 
     {locale === "en" && config.slug === "sell" && <aside className="palmSeoRoute shell" aria-label="Palm Jebel Ali market guidance">
       <span>Palm Jebel Ali intelligence</span>
       <p>Position your villa against the buyer&apos;s full choice.</p>
-      <Link href="/palm-jebel-ali-villas-for-sale">Review Palm Jebel Ali villas for sale <Arrow /></Link>
+      <Link href="/palm-jebel-ali-villas-for-sale">Review Palm Jebel Ali villas for sale </Link>
     </aside>}
 
     <section className="serviceBenefits shell" aria-label={`${config.eyebrow} benefits`}>
@@ -70,7 +70,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
     {related.length > 0 && <section className="relatedServices section">
       <header className="sectionHead shell"><div><p className="eyebrow">{ui.relatedEyebrow}</p><h2>{ui.relatedTitle}</h2></div><p>{ui.relatedCopy}</p></header>
       <div className="relatedGrid shell">
-        {related.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}><span>{service.label}</span><small>{service.summary}</small><Arrow /></Link>)}
+        {related.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}><span>{service.label}</span><small>{service.summary}</small></Link>)}
       </div>
     </section>}
 
@@ -81,7 +81,7 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
         <p className="eyebrow light">{ui.consultation}</p>
         <h2>{ui.tellUs}</h2>
         <p>{ui.ctaCopy}</p>
-        <a className="button gold" href={enquiryHref}>{config.cta} <Arrow /></a>
+        <a className="button gold" href={enquiryHref}>{config.cta} </a>
       </div>
     </section>
 

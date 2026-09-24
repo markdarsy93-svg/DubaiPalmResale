@@ -3,7 +3,7 @@ import type { PalmGuide, PalmGuideSlug } from "../palm-jebel-ali-guide-data";
 import { PALM_MODIFIED, PALM_REVIEWED, palmGuides } from "../palm-jebel-ali-guide-data";
 import { WHATSAPP } from "../service-data";
 import { SITE_NAME, SITE_URL } from "../seo";
-import { Arrow, FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
 
 const officialSource = "https://www.nakheel.com/en/media-centre/press-releases/news-detail/2026/08/20/nakheel-unveils-limited-collection-of-44-beachfront-villas-on-palm-jebel-ali-s-frond-f";
 
@@ -70,8 +70,8 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <h1>{guide.title}<br /><em>{guide.emphasis}</em></h1>
         <p>{guide.lede}</p>
         <div className="heroActions">
-          <a className="button gold" href={whatsappHref(guide.whatsapp)}>Request a private comparison <Arrow /></a>
-          <a className="button ghost" href="#guide">Read the guide <Arrow /></a>
+          <a className="button gold" href={whatsappHref(guide.whatsapp)}>Request a private comparison </a>
+          <a className="button ghost" href="#guide">Read the guide </a>
         </div>
         <small className="reviewed">Reviewed {PALM_REVIEWED} · Dubai, UAE</small>
       </div>
@@ -104,7 +104,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
           <p className="eyebrow light">Private advisor note</p>
           <h2>{guide.advisorTitle}</h2>
           <ol>{guide.advisorPoints.map((point, index) => <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>)}</ol>
-          <a className="button ghost" href={whatsappHref(guide.whatsapp)}>Ask Mark directly <Arrow /></a>
+          <a className="button ghost" href={whatsappHref(guide.whatsapp)}>Ask Mark directly </a>
           <small>Mark Darsy · Senior Property Consultant<br />AED 200M+ Palm Jebel Ali sales</small>
         </aside>
       </div>
@@ -114,7 +114,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
       <header><p className="eyebrow">Side-by-side</p><h2>Compare on the<br /><em>same basis.</em></h2></header>
       <div className="palmComparisonTable" role="table" aria-label={`${guide.title} comparison`}>
         <div className="head" role="row">{guide.comparison.headings.map((heading) => <b role="columnheader" key={heading}>{heading}</b>)}</div>
-        {guide.comparison.rows.map((row) => <div role="row" key={row[0]}>{row.map((cell, index) => <span role="cell" key={cell} className={index === 0 ? "label" : ""}>{cell}</span>)}</div>)}
+        {guide.comparison.rows.map((row) => <div role="row" key={row[0]}>{row.map((cell, index) => <span role="cell" data-label={guide.comparison?.headings[index]} key={cell} className={index === 0 ? "label" : ""}>{cell}</span>)}</div>)}
       </div>
     </section>}
 
@@ -136,8 +136,8 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
 
     <section className="section shell palmRelated">
       <header className="sectionHead"><div><p className="eyebrow">Palm Jebel Ali intelligence</p><h2>Continue the<br /><em>research.</em></h2></div><p>Focused guides for the next question in your decision.</p></header>
-      <div>{related.map((item) => <Link href={`/${item.slug}`} key={item.slug}><span>{item.eyebrow}</span><h3>{item.title} {item.emphasis}</h3><Arrow /></Link>)}</div>
-      <Link className="textLink" href="/palm-jebel-ali-frond-f">Explore the complete Frond F release <Arrow /></Link>
+      <div>{related.map((item) => <Link href={`/${item.slug}`} key={item.slug}><span>{item.eyebrow}</span><h3>{item.title} {item.emphasis}</h3></Link>)}</div>
+      <Link className="textLink" href="/palm-jebel-ali-frond-f">Explore the complete Frond F release </Link>
     </section>
 
     <section className="palmGuideCta section">
@@ -145,7 +145,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <p className="eyebrow light">Private Palm Jebel Ali advisory</p>
         <h2>{guide.ctaTitle}</h2>
         <p>{guide.ctaCopy}</p>
-        <a className="button gold" href={whatsappHref(guide.whatsapp)}>Speak to Mark &amp; Alice <Arrow /></a>
+        <a className="button gold" href={whatsappHref(guide.whatsapp)}>Speak to Mark &amp; Alice </a>
         <small>Private enquiry · No obligation · Live availability confirmed individually</small>
       </div>
     </section>

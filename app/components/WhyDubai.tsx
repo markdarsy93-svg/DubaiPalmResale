@@ -1,4 +1,4 @@
-import { Arrow } from "./SiteChrome";
+
 
 const reasons = [
   { number: "01", title: "Connected to the world", text: "A base for an international life. Dubai International connected 291 destinations across 110 countries at the end of 2025.", link: "https://media.dubaiairports.ae/dxb-sets-global-benchmark-as-record-traffic-become-the-norm/", source: "Dubai Airports" },
@@ -9,7 +9,7 @@ const reasons = [
 
 export default function WhyDubai() {
   return <section className="whyDubai section" id="why-dubai" aria-labelledby="why-dubai-title">
-    <div className="whyDubaiIntro shell"><p className="eyebrow light">A place for your next chapter</p><h2 id="why-dubai-title">Why <em>Dubai.</em></h2><p>A global outlook.<br />An exceptional everyday life.</p><a className="button ghost" href="#contact">Find your Dubai address <Arrow /></a></div>
+    <div className="whyDubaiIntro shell"><p className="eyebrow light">A place for your next chapter</p><h2 id="why-dubai-title">Why <em>Dubai.</em></h2><p>A global outlook.<br />An exceptional everyday life.</p><a className="button ghost" href="#contact">Find your Dubai address </a></div>
     <div className="whyDubaiReasons shell">{reasons.map(reason => <article key={reason.number}><span>{reason.number}</span><h3>{reason.title}</h3><p>{reason.text}</p><small>{reason.source}</small></article>)}</div>
   </section>;
 }

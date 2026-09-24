@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { palmFilm } from "./CinematicHero";
-import { Arrow } from "./SiteChrome";
+
 import { developerMedia } from "../developer-media";
 import { modonEast } from "../modon-media";
 import { inventory } from "../inventory-data";
@@ -22,8 +22,8 @@ export default function PropertyCinema() {
   function close() { dialog.current?.close(); setActive(null); }
   return <section className="propertyCinema section" id="property-films" aria-labelledby="cinema-heading">
     <header className="sectionHead shell"><div><p className="eyebrow">Architecture in motion</p><h2 id="cinema-heading">A different<br /><em>perspective.</em></h2></div><p>From Palm Jebel Ali and Athlon to Hudayriyat Island. Discover official films from Nakheel, Aldar and Modon, then explore the architecture in more detail.</p></header>
-    <div className="cinemaGrid shell">{films.map((film, index) => <article key={film.title}><button className="cinemaPoster" onClick={() => open(index)} aria-label={`Watch ${film.place} film`}><img src={film.image} alt={`${film.place} — developer visualisation`} width="1000" height="700" loading="lazy" /><span className="filmPlay" aria-hidden="true">▷</span><span className="filmCaption">{film.caption}</span></button><div className="cinemaInfo"><div><p className="eyebrow">{film.place}</p><h3>{film.title}</h3></div><button className="textLink" onClick={() => open(index)}>Play film <Arrow /></button></div>{film.listing&&<Link className="cinemaListing textLink" href={film.listing}>{film.listingLabel || "View villa & interior gallery"} <Arrow/></Link>}</article>)}</div>
-    <div className="cinemaNote shell"><p>Developer visualisations show the project vision. Designs and specifications are subject to the developer’s final confirmation.</p><Link className="textLink" href="/palm-jebel-ali-villas-for-sale">Explore Palm Jebel Ali <Arrow /></Link></div>
+    <div className="cinemaGrid shell">{films.map((film, index) => <article key={film.title}><button className="cinemaPoster" onClick={() => open(index)} aria-label={`Watch ${film.place} film`}><img src={film.image} alt={`${film.place} — developer visualisation`} width="1000" height="700" loading="lazy" /><span className="filmPlay" aria-hidden="true">▷</span><span className="filmCaption">{film.caption}</span></button><div className="cinemaInfo"><div><p className="eyebrow">{film.place}</p><h3>{film.title}</h3></div><button className="textLink" onClick={() => open(index)}>Play film </button></div>{film.listing&&<Link className="cinemaListing textLink" href={film.listing}>{film.listingLabel || "View villa & interior gallery"} </Link>}</article>)}</div>
+    <div className="cinemaNote shell"><p>Developer visualisations show the project vision. Designs and specifications are subject to the developer’s final confirmation.</p><Link className="textLink" href="/palm-jebel-ali-villas-for-sale">Explore Palm Jebel Ali </Link></div>
     <dialog className="filmDialog" ref={dialog} onCancel={() => setActive(null)} onClose={() => setActive(null)} onClick={event => { if (event.target === event.currentTarget) close(); }} aria-label={active === null ? "Property film" : films[active].place + " film"}>
       <div className="filmDialogHeader"><p>{active !== null ? films[active].caption : "Property film"}</p><button onClick={close} aria-label="Close film">Close ×</button></div>
       {film?.video && <video key={film.video} src={film.video} poster={film.image} controls autoPlay playsInline preload="metadata" />}

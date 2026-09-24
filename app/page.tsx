@@ -10,7 +10,7 @@ import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
 import PropertyCinema from "./components/PropertyCinema";
 import { trackWhatsappForm } from "./components/GoogleAnalytics";
-import { Arrow, FloatingWhatsapp, SiteFooter } from "./components/SiteChrome";
+import { FloatingWhatsapp, SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
 const collections = [
@@ -105,7 +105,7 @@ export default function Home() {
 
   return <main className="luxuryHome">
     <CinematicHero />
-    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors <Arrow /></a><span>Dubai · Abu Dhabi · The Emirates</span></div>
+    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors </a><span>Dubai · Abu Dhabi · The Emirates</span></div>
 
     <LuxurySales compact />
     <LuxuryHighlights />
@@ -115,21 +115,21 @@ export default function Home() {
 
     <section className="intro section shell" id="expertise">
       <div><p className="eyebrow">A more considered standard</p><h2>Not more property.<br /><em>Better property.</em></h2></div>
-      <div className="copy"><p>We advise buyers, investors and owners across Dubai&apos;s most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice <Arrow /></a></div>
+      <div className="copy"><p>We advise buyers, investors and owners across Dubai&apos;s most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice </a></div>
     </section>
 
     <section className="collections section" id="collections">
       <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From established trophy addresses to the next generation of master communities.</p></header>
       <div className="collectionGrid shell">{collections.map((item, index)=><article className={`collectionCard ${item.image} collection${index}`} key={item.label}>
         <div className="collectionTop"><span>0{index + 1}</span><p>{item.label}</p></div>
-        <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`Explore ${item.label}`}><Arrow /></a></div>
+        <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`Explore ${item.label}`}>Explore</a></div>
       </article>)}</div>
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
       <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">A complete<br /><em>perspective.</em></h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
       <div className="serviceHubGrid shell">
-        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div><Arrow /></Link>)}
+        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div></Link>)}
       </div>
     </section>
 
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="communityMeta"><span>{community.category}</span><small>{community.developer}</small></div>
           <h3>{community.name}</h3>
           <p>{community.description}</p>
-          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me the best current opportunities in ${community.name}.`)}`}>Request opportunities <Arrow /></a>
+          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me the best current opportunities in ${community.name}.`)}`}>Request opportunities </a>
         </article>)}
       </div>
       <p className="availability shell">Project descriptions are for orientation only. Availability, pricing, specifications and incentives require confirmation at the time of enquiry.</p>
@@ -155,20 +155,20 @@ export default function Home() {
     <section className="palmRelated section shell" aria-labelledby="palm-insights-title">
       <header className="sectionHead"><div><p className="eyebrow">Palm Jebel Ali intelligence</p><h2 id="palm-insights-title">Decide with<br /><em>better evidence.</em></h2></div><p>Buyer, pricing and resale guidance for Dubai&apos;s next major waterfront villa market.</p></header>
       <div>
-        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-resale"><span>Resale guide</span><h3>Premiums, payments and transfer checks</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read Palm Jebel Ali villa prices</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-market-report-2026"><span>Market report · 2026</span><h3>The latest evidence and owner strategy</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3></Link>
+        <Link href="/palm-jebel-ali-resale"><span>Resale guide</span><h3>Premiums, payments and transfer checks</h3></Link>
+        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read Palm Jebel Ali villa prices</h3></Link>
+        <Link href="/palm-jebel-ali-market-report-2026"><span>Market report · 2026</span><h3>The latest evidence and owner strategy</h3></Link>
       </div>
-      <Link className="textLink" href="/palm-jebel-ali-frond-f">Explore the complete Frond F release <Arrow /></Link>
+      <Link className="textLink" href="/palm-jebel-ali-frond-f">Explore the complete Frond F release </Link>
     </section>
 
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>
-        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`}>Request today&apos;s private list <Arrow /></a></div>
+        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`}>Request today&apos;s private list </a></div>
       </div>
-      <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}><Arrow /></a></article>)}</div>
+      <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}>Enquire</a></article>)}</div>
     </section>
 
     <section className="advisorBios section" id="about" aria-labelledby="advisors-title">
@@ -210,7 +210,7 @@ export default function Home() {
 
     <section className="about section" id="our-approach">
       <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>Dubai · Advising globally</small></div></div>
-      <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark&apos;s specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client&apos;s interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation <Arrow /></a></div>
+      <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark&apos;s specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client&apos;s interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation </a></div>
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
@@ -220,7 +220,7 @@ export default function Home() {
         <label>Phone<input name="phone" type="tel" placeholder="+971" /></label>
         <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select a service or address</option>{serviceNav.map((service)=><option key={service.slug}>{service.label}</option>)}{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option></select></label>
         <label>Budget / asking price<input name="budget" placeholder="AED" /></label>
-        <button className="button gold" type="submit">Prepare my brief <Arrow /></button>
+        <button className="button gold" type="submit">Prepare my brief </button>
         <small>Your brief is saved in this browser tab for you to review. It is not sent automatically. Call us from the contact page to discuss it.</small>
       </form>
     </div></section>

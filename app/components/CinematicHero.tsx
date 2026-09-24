@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { SiteHeader, Arrow } from "./SiteChrome";
+import { SiteHeader } from "./SiteChrome";
 
 export const palmFilm = "https://www.nakheel.com/videos/nakheelcorporatelibraries/default-video-library/palm-jebel-ali.mp4?sfvrsn=a35b6dcb_6";
 
@@ -69,10 +69,10 @@ export default function CinematicHero() {
     <div className="cinematicTitle shell">
       <p className="eyebrow">Dubai &amp; the Emirates / Private property advisory</p>
       <h1><span>Mark <i>&amp;</i></span><span className="copperName">Alice.</span></h1>
-      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="button gold" href="#developer-stock">Explore the portfolio <Arrow /></a></div>
+      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="button gold" href="#developer-stock">Explore the portfolio </a></div>
     </div>
-    <Link className="floatingResidence" href="/properties/5955-v9"><img src="/stock/5955.webp" alt="Raffles Villas on Palm Jumeirah" width="720" height="405" /><span>In the collection / Palm Jumeirah</span><b>Raffles Villas <Arrow /></b></Link>
-    <div className="cinematicBottom shell"><a href="#super-luxury">Scroll to discover <span aria-hidden="true">↓</span></a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>
+    <Link className="floatingResidence" href="/properties/5955-v9"><img src="/stock/5955.webp" alt="Raffles Villas on Palm Jumeirah" width="720" height="405" /><span>In the collection / Palm Jumeirah</span><b>Raffles Villas </b></Link>
+    <div className="cinematicBottom shell"><a href="#super-luxury">Scroll to discover </a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>
     <p className="cinematicCredit">Palm Jebel Ali · Developer film by Nakheel</p>
   </section>;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FloatingWhatsapp, SiteFooter, SiteHeader, Arrow } from "../components/SiteChrome";
+import { FloatingWhatsapp, SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { beachVillas, coralVillas, paymentPlan, type FrondVilla } from "../frond-f-data";
 import { PALM_MODIFIED, PALM_REVIEWED } from "../palm-jebel-ali-guide-data";
 import { WHATSAPP } from "../service-data";
@@ -35,7 +35,7 @@ function VillaCard({ villa, collection }: { villa: FrondVilla; collection: "Beac
   return <article className="frondVillaCard">
     <a className="frondFloorplan" href={villa.image} aria-label={`Open ${villa.name} floor plan`}>
       <img src={villa.image} alt={`${villa.name} ${villa.bedrooms}-bedroom floor plan`} loading="lazy" />
-      <span>Open floor plan <Arrow /></span>
+      <span>Open floor plan </span>
     </a>
     <div className="frondVillaInfo">
       <div><span>{collection} collection</span><small>{villa.code}</small></div>
@@ -46,7 +46,7 @@ function VillaCard({ villa, collection }: { villa: FrondVilla; collection: "Beac
         <div><dt>Built-up area</dt><dd>{villa.builtUp}</dd></div>
         <div><dt>Plot range</dt><dd>{villa.plot}</dd></div>
       </dl>
-      <a href={`${enquiry}%0A%0AVilla%20design:%20${encodeURIComponent(villa.name)}`}>Request this design <Arrow /></a>
+      <a href={`${enquiry}%0A%0AVilla%20design:%20${encodeURIComponent(villa.name)}`}>Request this design </a>
     </div>
   </article>;
 }
@@ -90,8 +90,8 @@ export default function FrondFLaunchPage() {
         <h1>One final release.<br /><em>Beyond comparison.</em></h1>
         <p>44 beachfront villas positioned towards the tip of Frond F, bringing together the Beach and Coral collections in Palm Jebel Ali&apos;s final frond launch.</p>
         <div className="heroActions">
-          <a className="button frondButton" href={enquiry}>Request live availability <Arrow /></a>
-          <a className="button ghost" href="#collections">Explore the collections <Arrow /></a>
+          <a className="button frondButton" href={enquiry}>Request live availability </a>
+          <a className="button ghost" href="#collections">Explore the collections </a>
         </div>
         <small className="reviewed">Reviewed {PALM_REVIEWED} · Official release facts cross-checked</small>
       </div>
@@ -108,7 +108,7 @@ export default function FrondFLaunchPage() {
       <div className="frondStatementCopy">
         <p>Frond F occupies a more exclusive position towards the tip of the frond, where the opening to the water becomes wider and each villa is designed around beachfront living.</p>
         <p>This is the final launch across Palm Jebel Ali&apos;s villa fronds: 44 residences, upgraded finishing and established layouts across two distinct collections.</p>
-        <a className="textLink" href={enquiry}>Discuss the strongest available position <Arrow /></a>
+        <a className="textLink" href={enquiry}>Discuss the strongest available position </a>
       </div>
     </section>
 
@@ -180,17 +180,17 @@ export default function FrondFLaunchPage() {
         <p className="eyebrow light">Private oceanfront living</p>
         <h2>Designed around<br />the water.</h2>
         <p>Expansive glazing, beach-facing living spaces, generous terraces and roof lounges are composed to keep the sea present throughout the home.</p>
-        <a className="button ghost" href={enquiry}>Receive the complete selection <Arrow /></a>
+        <a className="button ghost" href={enquiry}>Receive the complete selection </a>
       </div>
     </section>
 
     <section className="palmRelated section shell" aria-labelledby="frond-research-title">
       <header className="sectionHead"><div><p className="eyebrow">Buyer intelligence</p><h2 id="frond-research-title">Understand the villa<br /><em>before the number.</em></h2></div><p>Use the release details with a wider pricing, resale and collection comparison.</p></header>
       <div>
-        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read the launch and resale price</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-beach-collection"><span>Beach Collection</span><h3>Compare all four Beach designs</h3><Arrow /></Link>
-        <Link href="/palm-jebel-ali-coral-collection"><span>Coral Collection</span><h3>Compare all six Coral designs</h3><Arrow /></Link>
+        <Link href="/palm-jebel-ali-villas-for-sale"><span>Buyer guide</span><h3>Palm Jebel Ali villas for sale</h3></Link>
+        <Link href="/palm-jebel-ali-villa-prices"><span>Pricing guide</span><h3>How to read the launch and resale price</h3></Link>
+        <Link href="/palm-jebel-ali-beach-collection"><span>Beach Collection</span><h3>Compare all four Beach designs</h3></Link>
+        <Link href="/palm-jebel-ali-coral-collection"><span>Coral Collection</span><h3>Compare all six Coral designs</h3></Link>
       </div>
     </section>
 
@@ -207,8 +207,8 @@ export default function FrondFLaunchPage() {
         <h2>Choose the right villa.<br /><em>Before choosing a number.</em></h2>
         <p>Request the live availability, exact plots and a direct comparison of the strongest Beach and Coral positions.</p>
         <div>
-          <a className="button frondButton" href={enquiry}>Request current availability <Arrow /></a>
-          <Link className="button ghost" href="/">Return to Mark &amp; Alice <Arrow /></Link>
+          <a className="button frondButton" href={enquiry}>Request current availability </a>
+          <Link className="button ghost" href="/">Return to Mark &amp; Alice </Link>
         </div>
         <small>Plans, prices, availability, views, areas and specifications are indicative and may change. Images are illustrative. Pools, landscaping and certain features may not be included. The signed sale and purchase agreement and official developer documentation govern the transaction.</small>
       </div>

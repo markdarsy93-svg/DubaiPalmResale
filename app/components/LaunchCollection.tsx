@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Arrow } from "./SiteChrome";
+
 import { WHATSAPP } from "../service-data";
 
 const emirates = ["All emirates", "Dubai", "Abu Dhabi", "Ras Al Khaimah", "Sharjah", "Ajman", "Fujairah", "Umm Al Quwain"];
@@ -27,12 +27,12 @@ export default function LaunchCollection({ compact = false }: { compact?: boolea
         {project.image && <img src={project.image} alt="Modon artist’s impression of Wadeem Gardens" width={1080} height={600} loading="lazy" />}
         {compact && project.href === "/palm-jebel-ali-frond-f" && <img src="/frond-f-beach.jpg" alt="Palm Jebel Ali Beach villa architectural rendering" width={1080} height={600} loading="lazy" />}
         <div className="launchCardBody"><p className="launchStatus">{project.status}</p><div className="launchLocation">{project.emirate} <span> / {project.developer}</span></div><h3>{project.name}</h3><p className="launchPlace">{project.location}</p><p className="launchType">{project.type}</p><p>{project.description}</p><ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul><p className="launchNote">{project.note}</p>
-          <div className="launchActions">{project.href && <Link className="textLink" href={project.href}>View project <Arrow /></Link>}<a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me confirmed launch details and current availability for ${project.name} in ${project.emirate}.`)}`}>{project.status.startsWith("Early") ? "Register interest" : "Request latest details"} <Arrow /></a></div>
+          <div className="launchActions">{project.href && <Link className="textLink" href={project.href}>View project </Link>}<a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me confirmed launch details and current availability for ${project.name} in ${project.emirate}.`)}`}>{project.status.startsWith("Early") ? "Register interest" : "Request latest details"} </a></div>
           {project.source && <span>{project.sourceLabel}</span>}
         </div>
       </article>)}
-      {visible.length === 0 && <div className="launchEmpty"><p className="eyebrow">{emirate}</p><h3>Your next address, thoughtfully selected.</h3><p>Our next verified launch selection for {emirate} will appear here. Tell us what you are looking for and we will help you explore current opportunities.</p><a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, I am interested in villa and townhouse launches in ${emirate}. Please send me confirmed opportunities.`)}`}>Discuss {emirate} <Arrow /></a></div>}
+      {visible.length === 0 && <div className="launchEmpty"><p className="eyebrow">{emirate}</p><h3>Your next address, thoughtfully selected.</h3><p>Our next verified launch selection for {emirate} will appear here. Tell us what you are looking for and we will help you explore current opportunities.</p><a className="textLink" href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, I am interested in villa and townhouse launches in ${emirate}. Please send me confirmed opportunities.`)}`}>Discuss {emirate} </a></div>}
     </div>
-    {compact && <div className="shell launchAll"><Link className="textLink" href="/new-launches">Explore all UAE launches <Arrow /></Link><p>View the full collection, release details and emirate filters.</p></div>}
+    {compact && <div className="shell launchAll"><Link className="textLink" href="/new-launches">Explore all UAE launches </Link><p>View the full collection, release details and emirate filters.</p></div>}
   </section>;
 }

@@ -4,7 +4,7 @@ import { type FormEvent } from "react";
 import { prepareEnquiry } from "../prepare-enquiry";
 import { briefLines } from "../whatsapp-enquiry";
 import { trackWhatsappForm } from "./GoogleAnalytics";
-import { Arrow } from "./SiteChrome";
+
 
 export function PropertyBrief({ intent }: { intent: "buy" | "sell" }) {
   const seller = intent === "sell";
@@ -42,7 +42,7 @@ export function PropertyBrief({ intent }: { intent: "buy" | "sell" }) {
           : <select name="funding" defaultValue="" required><option value="" disabled>Select funding</option><option>Cash purchase</option><option>Mortgage pre-approved</option><option>Mortgage advice needed</option><option>Developer payment plan</option><option>To discuss</option></select>}
         </label>
         <label className="briefWide">{seller ? "Property details" : "Your priorities"}<textarea name="details" rows={4} maxLength={1200} placeholder={seller ? "Villa type, bedrooms, plot, condition and anything else we should know" : "Bedrooms, view, preferred locations and essential features"} /></label>
-        <button className="button gold" type="submit">Prepare my brief <Arrow /></button>
+        <button className="button gold" type="submit">Prepare my brief </button>
         <small>Your brief stays in this browser tab and is not sent automatically. Review it on our contact page, then call us to discuss it.</small>
       </form>
     </div>
