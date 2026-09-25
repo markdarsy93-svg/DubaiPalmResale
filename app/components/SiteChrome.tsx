@@ -32,7 +32,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
   const visibleServices = serviceNavFor(locale);
   const ui = chromeUi[locale];
   const home = localizedPath(locale);
-  return <nav className="nav shell" aria-label={ui.menu}>
+  return <div className="siteHeaderSlot"><nav className="nav shell" aria-label={ui.menu}>
     <Link className="brand" href={home} aria-label={ui.home}>
       <b>M<span>&amp;</span>A</b>
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
@@ -54,7 +54,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
       { href: "/contact", label: ui.consultation },
     ]} />
     <Link className="navCta" href={`${home}#contact`}>{ui.consultation} </Link>
-  </nav>;
+  </nav></div>;
 }
 
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {

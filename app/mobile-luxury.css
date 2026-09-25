@@ -148,6 +148,20 @@
   .palmQuestions details p{padding-inline-end:0;font-size:16px}
   .palmGuideCta small{max-width:100%;line-height:1.8}
 }
+
+/* Keep the primary navigation available throughout every page. The slot
+   preserves the original document flow while the navigation stays fixed. */
+html{scroll-padding-top:128px}
+.siteHeaderSlot{height:112px;flex:0 0 112px}
+.siteHeaderSlot>.nav{position:fixed!important;z-index:100;top:0;right:0;left:0;width:100%!important;margin:0!important;box-shadow:0 12px 36px #00000014;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+:is(.luxuryHome,.portfolioPage,.propertyPage) .siteHeaderSlot{height:96px;flex-basis:96px}
+@media(max-width:900px){
+  :is(.luxuryHome,.portfolioPage,.propertyPage) .siteHeaderSlot{height:92px;flex-basis:92px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:96px}
+  .siteHeaderSlot,:is(.luxuryHome,.portfolioPage,.propertyPage) .siteHeaderSlot{height:80px;flex-basis:80px}
+}
 @media(max-width:400px){
   .nav.shell{padding-inline:16px;gap:10px}.nav .brand small{display:none}
   .nav .brand b{font-size:1.85rem}.nav .brand i{font-size:11px;letter-spacing:.02em}
