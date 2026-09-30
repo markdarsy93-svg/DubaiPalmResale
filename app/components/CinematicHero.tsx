@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { SiteHeader } from "./SiteChrome";
+import { whatsappHref } from "../service-data";
 
 export const palmFilm = "https://www.nakheel.com/videos/nakheelcorporatelibraries/default-video-library/palm-jebel-ali.mp4?sfvrsn=a35b6dcb_6";
 
@@ -20,7 +21,7 @@ export default function CinematicHero() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const update = () => {
       setReduced(preference.matches);
-      setEnabled(!preference.matches && !connection?.saveData);
+      if (preference.matches || connection?.saveData) setEnabled(false);
     };
     update();
     preference.addEventListener("change", update);
@@ -67,12 +68,12 @@ export default function CinematicHero() {
     <div className="cinematicVeil" />
     <SiteHeader />
     <div className="cinematicTitle shell">
-      <p className="eyebrow">Dubai &amp; the Emirates / Private property advisory</p>
+      <p className="eyebrow">Palm Jebel Ali resale &amp; assignment specialists</p>
       <h1><span>Mark <i>&amp;</i></span><span className="copperName">Alice.</span></h1>
-      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="button gold" href="#developer-stock">Explore the portfolio </a></div>
+      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="heroWhatsapp" href={whatsappHref("Hello Mark & Alice, I would like to discuss Palm Jebel Ali.")}>Speak with us on WhatsApp</a><a className="button gold" href="#palm-selection">Explore Palm Jebel Ali </a></div>
     </div>
-    <Link className="floatingResidence" href="/properties/5955-v9"><img src="/stock/5955.webp" alt="Raffles Villas on Palm Jumeirah" width="720" height="405" /><span>In the collection / Palm Jumeirah</span><b>Raffles Villas </b></Link>
-    <div className="cinematicBottom shell"><a href="#super-luxury">Scroll to discover </a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>
-    <p className="cinematicCredit">Palm Jebel Ali · Developer film by Nakheel</p>
+    <Link className="floatingResidence" href="/palm-jebel-ali-frond-f"><img src="/frond-f-beach.jpg" alt="Frond F Beach collection — developer visualisation" width="720" height="405" /><span>Palm Jebel Ali / Developer visualisation</span><b>Discover Frond F</b></Link>
+    <div className="cinematicBottom shell"><a href="#palm-selection">Scroll to discover </a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>
+    <p className="cinematicCredit">Palm Jebel Ali · Nakheel developer visualisation</p>
   </section>;
 }

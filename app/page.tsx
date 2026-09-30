@@ -1,16 +1,15 @@
 "use client";
 
-import { prepareEnquiry } from "./prepare-enquiry";
-import { FormEvent, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import DeveloperStock from "./components/DeveloperStock";
 import LuxuryHighlights from "./components/LuxuryHighlights";
 import LuxurySales from "./components/LuxurySales";
 import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
 import PropertyCinema from "./components/PropertyCinema";
-import { trackWhatsappForm } from "./components/GoogleAnalytics";
-import { FloatingWhatsapp, SiteFooter } from "./components/SiteChrome";
+import EnquiryForm from "./components/EnquiryForm";
+import PalmFocus from "./components/PalmFocus";
+import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
 const collections = [
@@ -84,33 +83,14 @@ export default function Home() {
     [activeCategory],
   );
 
-  function submitEnquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") || "").trim();
-    const phone = String(data.get("phone") || "").trim();
-    const interest = String(data.get("interest") || "Dubai property");
-    const budget = String(data.get("budget") || "Not specified").trim();
-    const message = [
-      "Hello Mark & Alice, I would like a private Dubai property consultation.",
-      `Name: ${name}`,
-      `Phone: ${phone || "Not provided"}`,
-      `Interest: ${interest}`,
-      `Budget: ${budget || "Not specified"}`,
-      "Source: dubaipalmresale.com/",
-    ].join("\n");
-    trackWhatsappForm(interest);
-    prepareEnquiry(message);
-  }
-
   return <main className="luxuryHome">
     <CinematicHero />
-    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors </a><span>Dubai · Abu Dhabi · The Emirates</span></div>
+    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors </a><span>Palm Jebel Ali · Dubai luxury villas</span></div>
 
-    <LuxurySales compact />
-    <LuxuryHighlights />
-    <DeveloperStock compact />
+    <PalmFocus />
     <PropertyCinema />
+    <LuxuryHighlights />
+    <LuxurySales compact />
     <WhyDubai />
 
     <section className="intro section shell" id="expertise">
@@ -127,9 +107,9 @@ export default function Home() {
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
-      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">A complete<br /><em>perspective.</em></h2></div><p>Dedicated expertise for the moments before, during and after a Dubai property transaction.</p></header>
+      <header className="sectionHead shell"><div><p className="eyebrow">Property services</p><h2 id="services-title">A complete<br /><em>perspective.</em></h2></div><p>Acquisition and sale advice, with Palm Jebel Ali resale and assignments at the centre of our practice.</p></header>
       <div className="serviceHubGrid shell">
-        {serviceNav.map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div></Link>)}
+        {serviceNav.slice(0, 2).map((service,index)=><Link href={`/${service.slug}`} key={service.slug}><span>{String(index + 1).padStart(2,"0")}</span><div><h3>{service.label}</h3><p>{service.summary}</p></div></Link>)}
       </div>
     </section>
 
@@ -197,6 +177,7 @@ export default function Home() {
       </div>
     </section>
 
+    <p className="shell formNote">Transaction volumes and experience above are advisor-reported.</p>
     <section className="developers section">
       <div className="shell developerHead"><div><p className="eyebrow">Developer network</p><h2>Access across the<br />UAE&apos;s leading names.</h2></div><p>We compare the market across master developers and design-led brands, then select the opportunity that best fits your brief.</p></div>
       <div className="shell developerGrid">{developers.map((developer,i)=><div className={`devMark dev${i}`} key={developer}>{developer}</div>)}</div>
@@ -214,18 +195,11 @@ export default function Home() {
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
-      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Prepare your property brief, then speak directly with Mark & Alice about your next step.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like a private property consultation.")}`}><span>Private consultation</span><b>+971 58 541 4999</b></a></div>
-      <form onSubmit={submitEnquiry}>
-        <label>Full name<input name="name" placeholder="Your name" required /></label>
-        <label>Phone<input name="phone" type="tel" placeholder="+971" /></label>
-        <label>I am interested in<select name="interest" defaultValue=""><option value="" disabled>Select a service or address</option>{serviceNav.map((service)=><option key={service.slug}>{service.label}</option>)}{communities.map((item)=><option key={item.name}>{item.name}</option>)}<option>Other Dubai property</option></select></label>
-        <label>Budget / asking price<input name="budget" placeholder="AED" /></label>
-        <button className="button gold" type="submit">Prepare my brief </button>
-        <small>Your brief is saved in this browser tab for you to review. It is not sent automatically. Call us from the contact page to discuss it.</small>
-      </form>
+      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Share your plans with Mark & Alice, or start a conversation directly on WhatsApp.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like a private property consultation.")}`}><span>Private consultation</span><b>+971 58 541 4999</b></a></div>
+      <EnquiryForm />
     </div></section>
 
     <SiteFooter />
-    <FloatingWhatsapp />
+
   </main>;
 }

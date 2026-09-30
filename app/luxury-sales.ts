@@ -10,7 +10,7 @@ export type LuxurySale = {
 };
 export const luxurySales=(data as LuxurySale[]).filter(home=>isListedSalePrice(home.price)&&home.price>=15_000_000&&home.furnishing==="Unfurnished");
 export const saleCommunities=[...priorityCommunities,...[...new Set(luxurySales.map(home=>home.community))].filter(c=>!priorityCommunities.includes(c)).sort()];
-export const salePrice=(value:number)=>`AED ${value.toLocaleString("en-US")}`;
+export const salePrice=(value:number)=>`AED ${(value / 1_000_000).toLocaleString("en-US", { maximumFractionDigits: 2 })}M`;
 export const saleEnquiry=(home:LuxurySale)=>`/contact?text=${encodeURIComponent(`Hello Mark & Alice, I am interested in ${home.title}, ${home.community}, advertised at ${salePrice(home.price)}. Please confirm current availability, the asking price, photographs, layout, payment terms and viewing arrangements.`)}`;
 export function selectLuxurySales(filters:SaleFilters){
   return selectLuxuryListings(luxurySales,filters);

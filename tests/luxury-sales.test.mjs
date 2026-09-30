@@ -8,7 +8,7 @@ const homes=await read('../app/data/luxury-sales.json');
 const approved=await read('../app/data/approved-property-photos.json');
 const {default:worker}=await import('../dist/server/index.js');
 const request=path=>worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
-const visible=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+const visible=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<!--.*?-->/g,'');
 const initial={community:'',type:'',beds:'',budget:'',status:'',sort:'priority'};
 
 test('sale minimum removes low-priced stock from routes and discovery while preserving annual rentals',async()=>{
@@ -39,10 +39,12 @@ test('luxury opportunities keep genuine prices and area basis with no duplicated
     const response=await request('/homes/'+h.id);assert.equal(response.status,200);
     const html=visible(await response.text());assert.ok(html.includes('AED '+h.price.toLocaleString('en-US')));assert.ok(html.includes(h.areaLabel));assert.ok(html.includes('Advertised unfurnished'));
     assert.ok(sitemap.includes('/homes/'+h.id));assert.doesNotMatch(html,/<iframe\b/);
-    for(const match of html.matchAll(/<(?:a|form)\b[^>]*\b(?:href|action)="([^"]*)"/g)){const href=match[1].replaceAll('&amp;','&');if(!href.startsWith('tel:'))assert.equal(new URL(href,'http://localhost').origin,'http://localhost');}
+    for(const match of html.matchAll(/<(?:a|form)\b[^>]*\b(?:href|action)="([^"]*)"/g)){const href=match[1].replaceAll('&amp;','&');if(!href.startsWith('tel:')&&!href.startsWith('https://wa.me/971585414999'))assert.equal(new URL(href,'http://localhost').origin,'http://localhost');}
     for(const photo of h.images){assert.ok(photo.src.startsWith('/sales/'));assert.ok(photo.caption&&photo.alt);assert.ok((await stat(new URL('../public'+photo.src,import.meta.url))).size>1000);}
   }
   assert.equal((await request('/homes/not-a-property')).status,404);
+  assert.equal((await request('/homes/palm-courtyard-cinema-villa')).status,404);
+  assert.ok(!sitemap.includes('/homes/palm-courtyard-cinema-villa'));
 });
 
 test('luxury filters combine correctly, favour Palm and preserve AED 1 million spacing',()=>{

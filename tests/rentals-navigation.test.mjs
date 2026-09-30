@@ -34,20 +34,20 @@ test('rental filters combine type, community and annual budget without mutating 
   assert.equal(selectRentals(rentals,'','',Infinity,'size-desc')[0].areaSqft,7823);
   assert.equal(JSON.stringify(rentals),original);
 });
-test('public navigation stays on this site across sales, rentals, guides and languages',async()=>{
+test('navigation stays onsite except the authorised WhatsApp contact channel',async()=>{
   const routes=['/','/new-launches','/modon-nawayef-east','/palm-jebel-ali-frond-f','/palm-jebel-ali-villas-for-sale','/palm-jebel-ali-resale','/palm-jebel-ali-villa-prices','/palm-jebel-ali-market-report-2026','/palm-jebel-ali-beach-collection','/palm-jebel-ali-coral-collection','/properties/1777-athlon-zeston-v-11-01','/properties/1777-athlon-zeston-v-51-01','/properties/8120-v-189','/rent',...rentals.map(r=>'/rent/'+r.id),'/contact',...['','/ar','/fr','/ru','/zh','/tr'].flatMap(l=>[...(l?[l]:[]),...['buy','sell','rent','mortgage','property-management','snagging'].map(s=>l+'/'+s)])];
   for(const path of [...new Set(routes)]){
     const response=await request(path);assert.equal(response.status,200,path);const html=visible(await response.text());
     for(const match of html.matchAll(/<(?:a|form)\b[^>]*\b(?:href|action)="([^"]*)"/g)){
-      const href=match[1].replaceAll('&amp;','&');if(href.startsWith('tel:'))continue;
+      const href=match[1].replaceAll('&amp;','&');if(href.startsWith('tel:')||href.startsWith('https://wa.me/971585414999'))continue;
       const url=new URL(href,'http://localhost');assert.equal(url.origin,'http://localhost',`${path} links outside: ${href}`);
     }
-    assert.doesNotMatch(html,/<iframe\b|Explore in 3D|Continue on WhatsApp|Direct WhatsApp/);
+    assert.doesNotMatch(html,/<iframe\b|Explore in 3D/);
   }
 });
-test('contact brief is escaped, stays unsent and provides direct phone contact',async()=>{
+test('contact form escapes a supplied brief and provides phone and WhatsApp contact',async()=>{
   const html=await(await request('/contact?text='+encodeURIComponent('<script>alert(1)</script>'))).text();
-  assert.match(html,/href="tel:\+971585414999"/);assert.match(html,/This brief has not been sent/);assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.match(html,/href="tel:\+971585414999"/);assert.match(html,/Send my enquiry/);assert.match(html,/name="consent"/);assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.doesNotMatch(visible(html),/<script>alert\(1\)<\/script>/);
   const prepare=await readFile(new URL('../app/prepare-enquiry.ts',import.meta.url),'utf8');assert.match(prepare,/sessionStorage/);assert.doesNotMatch(prepare,/encodeURIComponent|https?:/);
 });

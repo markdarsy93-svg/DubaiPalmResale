@@ -3,7 +3,7 @@ import type { PalmGuide, PalmGuideSlug } from "../palm-jebel-ali-guide-data";
 import { PALM_MODIFIED, PALM_REVIEWED, palmGuides } from "../palm-jebel-ali-guide-data";
 import { WHATSAPP } from "../service-data";
 import { SITE_NAME, SITE_URL } from "../seo";
-import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
 
 const officialSource = "https://www.nakheel.com/en/media-centre/press-releases/news-detail/2026/08/20/nakheel-unveils-limited-collection-of-44-beachfront-villas-on-palm-jebel-ali-s-frond-f";
 
@@ -151,6 +151,6 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
     </section>
 
     <SiteFooter />
-    <FloatingWhatsapp message={guide.whatsapp} />
+
   </main>;
 }

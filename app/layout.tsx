@@ -11,8 +11,11 @@ import { GoogleAnalyticsEvents } from "./components/GoogleAnalytics";
 import "./mobile-luxury.css";
 import AppRuntime from "./components/AppRuntime";
 import "./property-app.css";
+import "./audit-polish.css";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
+import { FloatingWhatsapp } from "./components/SiteChrome";
+import { ExchangeProvider } from "./components/CurrencyEstimate";
 
 const GOOGLE_ANALYTICS_ID = "G-SX0TWE0JS4";
 
@@ -34,10 +37,10 @@ export const metadata: Metadata = {
   applicationName: "Mark & Alice",
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dubai Luxury Villas & Property Advisory | Mark & Alice",
+    default: "Palm Jebel Ali Villas for Sale & Resale | Mark & Alice",
     template: "%s | Mark & Alice",
   },
-  description: "Buy, sell and manage Dubai luxury villas and waterfront property with Mark & Alice, specialists in Palm Jumeirah, Palm Jebel Ali and leading villa communities.",
+  description: "Palm Jebel Ali resale and assignment specialists. Explore villa prices, Frond F floor plans and selected luxury Dubai properties with Mark & Alice.",
   keywords: [
     "Dubai luxury villas",
     "Palm Jumeirah property",
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
   creator: "Mark & Alice Private Property Advisory",
   publisher: "Mark & Alice Private Property Advisory",
   openGraph: {
-    title: "Dubai Luxury Villas & Property Advisory | Mark & Alice",
+    title: "Palm Jebel Ali Villas for Sale & Resale | Mark & Alice",
     description: "Private access to Dubai villas, waterfront homes and the communities shaping the city's next chapter.",
     url: "/",
     siteName: SITE_NAME,
@@ -62,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dubai Luxury Villas & Property Advisory | Mark & Alice",
+    title: "Palm Jebel Ali Villas for Sale & Resale | Mark & Alice",
     description: "Private access to Dubai villas, waterfront homes and landmark communities.",
     images: ["/hero-dubai-villa.png"],
   },
@@ -139,7 +142,7 @@ gtag('config', '${GOOGLE_ANALYTICS_ID}');`,
                     "@type": "ContactPoint",
                     telephone: "+971585414999",
                     contactType: "Private property enquiries",
-                    availableLanguage: ["English", "Arabic", "French", "Russian", "Chinese", "Turkish"],
+                    availableLanguage: ["English"],
                   },
                   sameAs: [
                     "https://www.instagram.com/markdarsy_therealtor/",
@@ -200,7 +203,8 @@ gtag('config', '${GOOGLE_ANALYTICS_ID}');`,
       >
         <GoogleAnalyticsEvents />
         <AppRuntime />
-        {children}
+        <ExchangeProvider>{children}</ExchangeProvider>
+        <FloatingWhatsapp />
       </body>
     </html>
   );

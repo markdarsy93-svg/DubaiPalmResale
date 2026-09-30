@@ -1,3 +1,4 @@
+import CurrencyEstimate from "./CurrencyEstimate";
 import Link from "next/link";
 import { inventory, money, layoutLabel, type StockUnit } from "../inventory-data";
 import { floorDrawings, handoverLabel, paymentSummary, propertyDetails } from "../property-details";
@@ -16,8 +17,8 @@ export default function PropertyCard({ unit }: { unit: StockUnit }) {
       <h3><Link href={`/properties/${unit.id}`}>{project.name}</Link></h3>
       <p className="stockReference">{project.developer}</p>
       {developerMedia[unit.id]&&<Link className="stockMediaLink" href={`/properties/${unit.id}#developer-media`}>Film · Interior panoramas </Link>}
-      <div className="stockSpecs"><span>{layoutLabel(unit)}</span><span>{unit.size.toLocaleString("en-US")} ft²</span></div>
-      <p className="stockPrice">{money(unit.price)}</p>
+      <div className="stockSpecs"><span>{layoutLabel(unit)}</span><span>{unit.size.toLocaleString("en-US", { maximumFractionDigits: 0 })} ft²</span></div>
+      <p className="stockPrice">{money(unit.price)}<CurrencyEstimate aed={unit.price}/></p>
       <dl className="stockExtra">
         <div><dt>Expected handover</dt><dd>{handoverLabel(details?.completion || project.completion)}</dd></div>
         <div><dt>Payment plan</dt><dd><Link href={`/properties/${unit.id}#payment-plan`}>{paymentSummary(details?.paymentPlans)}</Link></dd></div>

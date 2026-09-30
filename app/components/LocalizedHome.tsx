@@ -9,7 +9,7 @@ import { communitiesBase, developers, homeCopy, type CategoryKey } from "../loca
 import { serviceNavFor } from "../localized-service-data";
 import { WHATSAPP } from "../service-data";
 import { trackWhatsappForm } from "./GoogleAnalytics";
-import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
 
 type LocalizedLocale = Exclude<Locale, "en">;
 type CategoryFilter = "all" | CategoryKey;
@@ -175,6 +175,6 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     </div></section>
 
     <SiteFooter locale={locale} />
-    <FloatingWhatsapp message={copy.contact.whatsapp} locale={locale} />
+
   </main>;
 }

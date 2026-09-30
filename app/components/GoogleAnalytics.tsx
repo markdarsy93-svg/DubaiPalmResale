@@ -10,7 +10,7 @@ declare global {
 }
 
 const isWhatsappLink = (href: string) =>
-  new URL(href, window.location.origin).pathname === "/contact";
+  ["/contact"].includes(new URL(href, window.location.origin).pathname) || new URL(href, window.location.origin).hostname === "wa.me";
 
 function sendContactEvent(method: "onsite_contact" | "onsite_brief", details: Record<string, string>) {
   // Preparing a brief does not confirm a sent or received enquiry.

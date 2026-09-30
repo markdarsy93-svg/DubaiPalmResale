@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader, SiteFooter, FloatingWhatsapp } from "../components/SiteChrome";
+import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { modonEast } from "../modon-media";
 import { whatsappHref } from "../service-data";
 
@@ -36,6 +36,6 @@ export default function ModonNawayefEast() {
       <p className="developerMediaCredit">Source: Modon — Nawayef East · Checked {modonEast.checkedAt}. These are project visualisations, not photographs of completed or individually available units. Designs, finishes and inclusions are subject to the developer’s final confirmation.</p>
     </section>
     <section className="modonContact shell"><div><p className="eyebrow">Your private consultation</p><h2>A home with<br/><em>a different outlook.</em></h2><p>Let us confirm the latest villa availability, layouts, pricing and handover details for your requirements.</p></div><a className="button dark" href={whatsappHref(enquiry)}>Speak to Mark &amp; Alice </a></section>
-    <SiteFooter/><FloatingWhatsapp message={enquiry}/>
+    <SiteFooter/>
   </main>;
 }

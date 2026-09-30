@@ -6,7 +6,7 @@ export const inventory = snapshot as {checkedAt:string;projects:Record<string,St
 export const collectionUnits = inventory.units.filter(unit => isListedSalePrice(unit.price) && isCollectionType(unit.type) && isListedProject(inventory.projects[unit.projectId]));
 export const luxuryFeaturedIds = ["777-7", "5955-v9", "7198-bayn-views-v-01-sw"];
 export const luxuryFeatured = luxuryFeaturedIds.flatMap(id => collectionUnits.find(unit => unit.id === id) || []);
-export const money=(n:number)=>`AED ${n.toLocaleString("en-US",{maximumFractionDigits:2})}`;
+export const money=(n:number)=>`AED ${(n / 1_000_000).toLocaleString("en-US", { maximumFractionDigits: 2 })}M`;
 export const emirates = ["Dubai", "Abu Dhabi", "Ras Al Khaimah", "Sharjah", "Ajman", "Umm Al Quwain", "Fujairah"];
 export const bedroomLabel=(n:number|null)=>n===null?"Not specified":n===0?"Studio":`${n} bedroom${n===1?"":"s"}`;
 export const layoutLabel=(unit:StockUnit)=>unit.bedrooms===null?(unit.layout||"Commercial space"):bedroomLabel(unit.bedrooms);

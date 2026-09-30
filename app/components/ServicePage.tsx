@@ -2,13 +2,13 @@ import Link from "next/link";
 import { localizedPath, localeDetails, type Locale } from "../i18n";
 import { serviceNavFor, serviceUi } from "../localized-service-data";
 import { ServiceConfig, whatsappHref } from "../service-data";
-import { FloatingWhatsapp, SiteFooter, SiteHeader } from "./SiteChrome";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { PropertyBrief } from "./PropertyBrief";
 
 export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; locale?: Locale }) {
   const visibleServices = serviceNavFor(locale);
   const ui = serviceUi[locale];
-  const related = visibleServices.filter((service)=>service.slug !== config.slug);
+  const related = visibleServices.filter((service)=>["buy", "sell"].includes(service.slug) && service.slug !== config.slug);
   const briefIntent = locale === "en" && (config.slug === "buy" || config.slug === "sell") ? config.slug : null;
   const enquiryHref = briefIntent ? "#private-brief" : whatsappHref(config.whatsapp);
 
@@ -86,6 +86,6 @@ export function ServicePage({ config, locale = "en" }: { config: ServiceConfig; 
     </section>
 
     <SiteFooter locale={locale} />
-    <FloatingWhatsapp message={config.whatsapp} locale={locale} />
+
   </main>;
 }

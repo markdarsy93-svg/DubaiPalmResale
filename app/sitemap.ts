@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...rentals.map(rental => ({ path: `/rent/${rental.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/modon-nawayef-east", changeFrequency: "monthly" as const, priority: 0.8 },
     ...collectionUnits.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
+    { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.2 },
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/palm-jebel-ali-frond-f", changeFrequency: "daily" as const, priority: 1 },
     ...palmGuideSlugs.map((slug) => ({

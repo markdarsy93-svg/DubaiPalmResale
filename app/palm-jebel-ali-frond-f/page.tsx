@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FloatingWhatsapp, SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { beachVillas, coralVillas, paymentPlan, type FrondVilla } from "../frond-f-data";
 import { PALM_MODIFIED, PALM_REVIEWED } from "../palm-jebel-ali-guide-data";
 import { WHATSAPP } from "../service-data";
@@ -215,6 +215,6 @@ export default function FrondFLaunchPage() {
     </section>
 
     <SiteFooter />
-    <FloatingWhatsapp message="Hello Mark, please send me the current availability and best options for the final Palm Jebel Ali Frond F launch." />
+
   </main>;
 }

@@ -1,0 +1,373 @@
+{
+  "reviewDate": "2026-09-25",
+  "publication": {
+    "status": "not_published",
+    "localChangesPrepared": true,
+    "liveSiteChanged": false,
+    "build": "passed",
+    "checksPassed": 25,
+    "checksFailed": 0,
+    "salesAfterWithdrawal": 31,
+    "unchangedRentals": 7,
+    "developerStock": "Unchanged; account sign-in required."
+  },
+  "projectId": "appgprj_6a76c8806458819185bed97013608d38",
+  "baseCommit": "4ed040d9762ca5d003e56c849386f5a73690560b",
+  "coverage": {
+    "propertyFinderSourcePagesRetrieved": 39,
+    "sales": 32,
+    "rentals": 7,
+    "browserVerifiedSourcePages": 2,
+    "developerProjectsVerified": 0,
+    "complete": false
+  },
+  "method": "Known Property Finder source pages retrieved through Exa; retrieved snapshots may be cached. Material discrepancy and withdrawal checked in the live browser. Only browser-confirmed withdrawal is applied. Unchanged source retrievals do not independently establish current availability. No public blanket verification date advanced.",
+  "changes": [
+    {
+      "id": "palm-courtyard-cinema-villa",
+      "action": "remove_from_active_collection",
+      "reason": "Property Finder live page explicitly says the villa is no longer available.",
+      "sourceId": "131537703",
+      "checkedAt": "2026-09-25"
+    }
+  ],
+  "resolvedDiscrepancies": [
+    {
+      "id": "palm-quadruplex-penthouse",
+      "sourceId": "107291695",
+      "retrievedSnapshot": "6 bedrooms; 13,095 ft²",
+      "liveBrowser": "5 bedrooms; 13,096 ft²; AED 55,000,000; Unfurnished",
+      "decision": "Preserve existing 5-bedroom, 13,096 ft² listing. Do not apply cached discrepancy.",
+      "checkedAt": "2026-09-25"
+    }
+  ],
+  "blocked": [
+    {
+      "source": "GenieMap",
+      "status": "sign_in_required",
+      "evidence": "Both a new Amali Island tab and the existing account tab redirected to https://geniemap.net/login.",
+      "action": "Preserve developer inventory and prior verification date; no unavailability inferred."
+    },
+    {
+      "source": "Sites source repository",
+      "status": "network_connection_failed",
+      "evidence": "Official source-opening workflow and native Windows Git fallback both failed to connect to git.chatgpt-team.site:443.",
+      "action": "Prepare checked local changes; cannot push or publish until source repository connectivity is restored."
+    }
+  ],
+  "photoPolicy": "No new images added. Approved matching photos and exclusions preserved.",
+  "records": [
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-g-110520889.html",
+      "sourceId": "110520889",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 240000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-a-145056670.html",
+      "sourceId": "145056670",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 135000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-p-146459063.html",
+      "sourceId": "146459063",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 80000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-130664932.html",
+      "sourceId": "130664932",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 78000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-l-142846639.html",
+      "sourceId": "142846639",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 73000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-k-131537703.html",
+      "sourceId": "131537703",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": null,
+      "withdrawalInSnapshot": true
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-a-109488884.html",
+      "sourceId": "109488884",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 49990000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-o-126101843.html",
+      "sourceId": "126101843",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 36500000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-garden-homes-garden-homes-frond-p-147776332.html",
+      "sourceId": "147776332",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 35000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-the-crescent-atlantis-the-royal-residences-145049064.html",
+      "sourceId": "145049064",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 75000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-marina-residences-marina-residences-1-107291695.html",
+      "sourceId": "107291695",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 55000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-palm-jumeirah-the-crescent-kingdom-of-sheba-balqis-residences-balqis-residence-block-c-145522951.html",
+      "sourceId": "145522951",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 40000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-o-101277832.html",
+      "sourceId": "101277832",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 42000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-n-133443805.html",
+      "sourceId": "133443805",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 25000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jebel-ali-palm-jebel-ali-frond-m-145047307.html",
+      "sourceId": "145047307",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 20550000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-majestic-vistas-lamborghini-mansions-132486762.html",
+      "sourceId": "132486762",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 51000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-122472935.html",
+      "sourceId": "122472935",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 65000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-majestic-vistas-lamborghini-mansions-140141514.html",
+      "sourceId": "140141514",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 60000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-fairway-vistas-145049904.html",
+      "sourceId": "145049904",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 39000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-118572021.html",
+      "sourceId": "118572021",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 34000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-emerald-hills-132489330.html",
+      "sourceId": "132489330",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 31000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-address-hillcrest-144621907.html",
+      "sourceId": "144621907",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 27500000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-emirates-hills-sector-p-149536863.html",
+      "sourceId": "149536863",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 57000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-cavalli-estates-138299448.html",
+      "sourceId": "138299448",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 22000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-trump-estates-bel-air-138325828.html",
+      "sourceId": "138325828",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 18000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-veneto-at-damac-hills-115913530.html",
+      "sourceId": "115913530",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 16500000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-jumeirah-jumeirah-1-sur-la-mer-137432365.html",
+      "sourceId": "137432365",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 30000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-jumeirah-jumeirah-bay-island-villa-amalfi-140155472.html",
+      "sourceId": "140155472",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 23000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-jumeirah-pearl-jumeirah-nb-residences-nb-residences-1-142860867.html",
+      "sourceId": "142860867",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 58000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-jumeirah-islands-mediterranean-clusters-master-view-145060438.html",
+      "sourceId": "145060438",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 48895000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-al-barari-altissima-135181074.html",
+      "sourceId": "135181074",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 72000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-jumeirah-golf-estates-wildflower-139672713.html",
+      "sourceId": "139672713",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 69950000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/villa-for-rent-dubai-jumeirah-islands-mediterranean-clusters-entertainment-foyer-138304150.html",
+      "sourceId": "138304150",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 700000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/penthouse-for-rent-dubai-dubai-marina-dubai-marina-towers-al-anbar-tower-127025421.html",
+      "sourceId": "127025421",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 750000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/townhouse-for-rent-dubai-al-barari-ixora-148620519.html",
+      "sourceId": "148620519",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 800000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/villa-for-rent-dubai-tilal-al-ghaf-alaya-149080563.html",
+      "sourceId": "149080563",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 875000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/villa-for-rent-dubai-mohammed-bin-rashid-city-district-one-district-one-villas-district-one-b-villas-139704609.html",
+      "sourceId": "139704609",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 1000000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/villa-for-rent-dubai-jumeirah-golf-estates-sanctuary-falls-147796569.html",
+      "sourceId": "147796569",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 1200000,
+      "withdrawalInSnapshot": false
+    },
+    {
+      "sourceUrl": "https://www.propertyfinder.ae/en/plp/rent/villa-for-rent-dubai-arabian-ranches-mirador-141895010.html",
+      "sourceId": "141895010",
+      "retrievedAt": "2026-09-25",
+      "retrievalMethod": "Exa webpage text; live freshness not independently established",
+      "advertisedPriceSnapshot": 1250000,
+      "withdrawalInSnapshot": false
+    }
+  ]
+}

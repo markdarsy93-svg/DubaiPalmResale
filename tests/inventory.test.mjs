@@ -106,9 +106,10 @@ test('curation preserves source prices and enforces AED 1M gaps across filters',
   assert.equal(JSON.stringify(stock),before);
 });
 
-test('homepage features and Emirate links render; excluded property types cannot be opened',async()=>{
+test('homepage prioritises Palm Jebel Ali while developer filters and excluded types remain correct',async()=>{
   const html=await(await request('/')).text();
-  for(const expected of ['super-luxury','why-dubai','Amali Island','Raffles Villas The Palm Dubai','Y Views at Bayn','Abu Dhabi','Ras Al Khaimah','Penthouses'])assert.ok(html.includes(expected));
+  for(const expected of ['palm-selection','why-dubai','Frond F','Selected resale opportunities','Developer stock'])assert.ok(html.includes(expected),expected);
+  assert.ok(html.indexOf('id="palm-selection"') < html.indexOf('id="super-luxury"'));
   const abuDhabi=await(await request('/new-launches?emirate=Abu%20Dhabi&type=Townhouse')).text();
   assert.match(abuDhabi,/<option[^>]*selected[^>]*>Abu Dhabi<\/option>/);
   assert.match(abuDhabi,/<option[^>]*selected[^>]*>Townhouse<\/option>/);

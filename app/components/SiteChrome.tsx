@@ -32,28 +32,18 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
   const visibleServices = serviceNavFor(locale);
   const ui = chromeUi[locale];
   const home = localizedPath(locale);
+  const primaryLinks = [...visibleServices.slice(0, 2).map(service => ({ href: localizedPath(locale, service.slug), label: service.label })), { href: "/new-launches", label: ui.launch }, { href: "/#why-dubai", label: "Why Dubai" }, { href: `${home}#about`, label: ui.about }, { href: "/contact", label: "Contact" }];
   return <div className="siteHeaderSlot"><nav className="nav shell" aria-label={ui.menu}>
     <Link className="brand" href={home} aria-label={ui.home}>
       <b>M<span>&amp;</span>A</b>
       <i>MARK &amp; ALICE<small>PRIVATE PROPERTY ADVISORY</small></i>
     </Link>
     <div className="links serviceLinks">
-      {visibleServices.slice(0, 3).map((service)=><Link className={current === service.slug ? "active" : ""} href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
-      <Link className="launchNavLink" href="/new-launches">{ui.launch}</Link>
-      <Link href={`${home}#addresses`}>{ui.communities}</Link>
-      {locale === "en" && <Link href="/#why-dubai">Why Dubai</Link>}
+      {primaryLinks.map(link => <Link href={link.href} key={link.href}>{link.label}</Link>)}
     </div>
     <LanguageSwitcher locale={locale} current={current} />
-    <MobileNavigation menuLabel={ui.menu} closeLabel={{ en: "Close", ar: "إغلاق", fr: "Fermer", ru: "Закрыть", zh: "关闭", tr: "Kapat" }[locale]} links={[
-      ...visibleServices.map(service => ({ href: localizedPath(locale, service.slug), label: service.label })),
-      { href: "/new-launches", label: ui.launch },
-      { href: "/app", label: "Mark & Alice app" },
-      ...(locale === "en" ? [{ href: "/#why-dubai", label: "Why Dubai" }] : []),
-      { href: `${home}#addresses`, label: ui.communities },
-      { href: `${home}#about`, label: ui.about },
-      { href: "/contact", label: ui.consultation },
-    ]} />
-    <Link className="navCta" href={`${home}#contact`}>{ui.consultation} </Link>
+    <MobileNavigation menuLabel={ui.menu} closeLabel={{ en: "Close", ar: "إغلاق", fr: "Fermer", ru: "Закрыть", zh: "关闭", tr: "Kapat" }[locale]} links={primaryLinks} />
+    <a className="navCta" href={WHATSAPP}>WhatsApp</a>
   </nav></div>;
 }
 
@@ -67,7 +57,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
     </Link>
     <p>{ui.location}</p>
     <div>
-      {visibleServices.map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
+      {visibleServices.slice(0, 3).map((service)=><Link href={localizedPath(locale, service.slug)} key={service.slug}>{service.label}</Link>)}
       <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link>
       <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
       <Link href="/new-launches">Developer villas &amp; townhouses</Link>
@@ -75,10 +65,10 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       <Link href="/palm-jebel-ali-resale">Palm Jebel Ali resale</Link>
       <a href={WHATSAPP}>Contact</a>
     </div>
-    <span>© 2026 Mark &amp; Alice</span>
+    <Link href="/privacy">Privacy</Link><p className="siteDisclaimer">Advertised market opportunities and developer stock. Prices and availability may change. Confirm the property, area basis, payment terms and sale documentation before proceeding. Developer imagery is illustrative; dated source reviews appear with each collection.</p><span>© 2026 Mark &amp; Alice</span>
   </footer>;
 }
 
 export function FloatingWhatsapp({ message = "Hello Mark & Alice, I would like to discuss Dubai property opportunities.", locale = "en" }: { message?: string; locale?: Locale }) {
-  return <a className="floatingCta" href={whatsappHref(message)} aria-label={chromeUi[locale].contact}><span>{chromeUi[locale].consultation}</span></a>;
+  return <a className="floatingCta" href={whatsappHref(message)} aria-label={chromeUi[locale].contact}><span>WhatsApp · Mark &amp; Alice</span></a>;
 }

@@ -1,3 +1,4 @@
+import CurrencyEstimate from "./CurrencyEstimate";
 import Link from "next/link";
 import { inventory, luxuryFeatured, money, layoutLabel, checkedDate } from "../inventory-data";
 import { handoverLabel } from "../property-details";
@@ -11,7 +12,7 @@ export default function LuxuryHighlights() {
       const project = inventory.projects[unit.projectId];
       return <article className={`luxuryHighlight luxuryHighlight${index}`} key={unit.id}>
         <Link className="luxuryHighlightImage" href={`/properties/${unit.id}`} tabIndex={-1} aria-hidden="true"><DepthImage src={project.image} /><span>{index === 0 ? "Island living" : index === 1 ? "Palm Jumeirah" : "Abu Dhabi collection"}</span></Link>
-        <div className="luxuryHighlightBody"><p className="eyebrow">{project.emirate} / {project.district}</p><h3><Link href={`/properties/${unit.id}`}>{project.name}</Link></h3><p className="luxuryHighlightSpecs">{layoutLabel(unit)} <span>·</span> {unit.size.toLocaleString("en-US")} ft² <span>·</span> {handoverLabel(project.completion)}</p><div className="luxuryHighlightBottom"><p>{money(unit.price)}</p><Link href={`/properties/${unit.id}`} className="textLink" aria-label={`Discover ${project.name}`}>Explore</Link></div></div>
+        <div className="luxuryHighlightBody"><p className="eyebrow">{project.emirate} / {project.district}</p><h3><Link href={`/properties/${unit.id}`}>{project.name}</Link></h3><p className="luxuryHighlightSpecs">{layoutLabel(unit)} <span>·</span> {unit.size.toLocaleString("en-US", { maximumFractionDigits: 0 })} ft² <span>·</span> {handoverLabel(project.completion)}</p><div className="luxuryHighlightBottom"><p>{money(unit.price)}<CurrencyEstimate aed={unit.price}/></p><Link href={`/properties/${unit.id}`} className="textLink" aria-label={`Discover ${project.name}`}>Explore</Link></div></div>
       </article>;
     })}</div>
     <p className="luxuryFootnote shell">Developer stock · Checked {checkedDate}. Availability and price subject to confirmation. Images show the project.</p>

@@ -1,9 +1,10 @@
+import CurrencyEstimate from "../../components/CurrencyEstimate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { inventory, collectionUnits, money, layoutLabel } from "../../inventory-data";
 import { floorDrawings, handoverLabel, propertyDetails } from "../../property-details";
-import { SiteHeader, SiteFooter, FloatingWhatsapp } from "../../components/SiteChrome";
+import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
 import { whatsappHref } from "../../service-data";
 import { developerMedia } from "../../developer-media";
 import DeveloperMediaGallery from "../../components/DeveloperMediaGallery";
@@ -15,7 +16,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const unit=collectionUnits.find(u=>u.id===id);
   if(!unit)return{title:"Property not found"};
   const project=inventory.projects[unit.projectId];
-  return{title:`${project.name} · ${layoutLabel(unit)} ${unit.type}`,description:`${layoutLabel(unit)} · ${unit.type.toLowerCase()} in ${project.district}, ${project.emirate}. ${unit.size.toLocaleString("en-US")} ft² at ${money(unit.price)}. View available floor plans, payment terms and expected handover.`,alternates:{canonical:`/properties/${id}`}};
+  return{title:`${project.name} · ${layoutLabel(unit)} ${unit.type}`,description:`${layoutLabel(unit)} · ${unit.type.toLowerCase()} in ${project.district}, ${project.emirate}. ${unit.size.toLocaleString("en-US", {maximumFractionDigits:0})} ft² at ${money(unit.price)}. View available floor plans, payment terms and expected handover.`,alternates:{canonical:`/properties/${id}`}};
 }
 
 export default async function Property({params}:Props){
@@ -31,7 +32,7 @@ export default async function Property({params}:Props){
   const documents=details?.documents||[];
   const additionalDrawings=(details?.unitPlanCounts?.[unit.number]||0)>drawings.length;
   const handover=handoverLabel(details?.completion||project.completion);
-  const area=`${unit.size.toLocaleString("en-US")} ft²`;
+  const area=`${unit.size.toLocaleString("en-US", {maximumFractionDigits:0})} ft²`;
   const sqm=`${(unit.size/10.7639104167).toLocaleString("en-US",{maximumFractionDigits:2})} m²`;
   const enquiry=`Hello Mark & Alice, I am interested in the developer-stock ${unit.type.toLowerCase()} at ${project.name}, ${project.emirate}: ${layoutLabel(unit)} · ${unit.type.toLowerCase()}, ${unit.size} sq ft, listed at ${money(unit.price)} (checked 23 September 2026). Please confirm availability, the floor plan, payment plan and handover date.`;
   const requestPlan=whatsappHref(`Hello Mark & Alice, please send me the floor plan for ${layoutLabel(unit)} ${unit.type.toLowerCase()} at ${project.name}, ${project.emirate}, ${area}, listed at ${money(unit.price)}.`);
@@ -40,7 +41,7 @@ export default async function Property({params}:Props){
     <div className="shell propertyBreadcrumb"><Link href="/new-launches">All developer stock</Link><span>{project.emirate} / {project.district}</span></div>
     <section className="propertyIntro shell">
       <div><p className="eyebrow">{project.developer} · Developer stock</p><h1>{project.name}</h1><p className="propertySubtitle">{layoutLabel(unit)} · {unit.type}</p></div>
-      <div><p className="propertyPrice">{money(unit.price)}</p><p>Listed price · Checked 23 September 2026</p></div>
+      <div><p className="propertyPrice">{money(unit.price)}<CurrencyEstimate aed={unit.price}/></p><p className="signaturePriceExact">AED {unit.price.toLocaleString("en-US")} asking price</p><p>Listed price · Checked 23 September 2026</p></div>
     </section>
     <dl className="propertyKeyFacts shell"><div><dt>Property size</dt><dd>{area}<small>{sqm}</small></dd></div><div><dt>Expected handover</dt><dd>{handover}</dd></div><div><dt>Floor plan</dt><dd><a href="#floor-plan">{drawings.length ? `${drawings.length} drawing${drawings.length===1?"":"s"}` : "On request"} </a></dd></div><div><dt>Payment plan</dt><dd><a href="#payment-plan">{paymentPlans.length ? `${paymentPlans.length} option${paymentPlans.length===1?"":"s"}` : "On request"} </a></dd></div></dl>
     {media&&<nav className="propertyMediaNav shell" aria-label="Explore property media"><a href="#developer-media">Watch the villa film </a><a href="#floor-plan">Explore the floor plans </a></nav>}
@@ -59,6 +60,6 @@ export default async function Property({params}:Props){
       <a className="textLink" href={whatsappHref(enquiry)}>Confirm this unit’s payment terms </a>
     </section>
     {documents.length>0&&<section className="propertyDocumentSection shell"><header><div><p className="eyebrow">Further reading</p><h2>The project <em>collection.</em></h2></div><p>Read the published project brochures and supporting documents. Unit availability and contractual terms require confirmation.</p></header><ul className="projectDocuments">{documents.map(doc=><li key={doc.url}><a href={doc.url.startsWith("/") && !doc.url.startsWith("//") ? doc.url : whatsappHref(`Hello Mark & Alice, please send me the ${doc.label} for ${project.name}.`)}>{doc.url.startsWith("/") ? doc.label : `Request ${doc.label}`} </a></li>)}</ul></section>}
-    <SiteFooter/><FloatingWhatsapp message={enquiry}/>
+    <SiteFooter/>
   </main>;
 }

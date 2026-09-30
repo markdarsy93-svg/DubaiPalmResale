@@ -133,33 +133,6 @@
     "images": []
   },
   {
-    "id": "palm-courtyard-cinema-villa",
-    "title": "The courtyard cinema villa",
-    "community": "Palm Jumeirah",
-    "address": "Signature Villas · Frond K",
-    "type": "Villa",
-    "price": 68000000,
-    "bedrooms": 5,
-    "bathrooms": "6",
-    "areaSqft": 8500,
-    "areaLabel": "Built-up area",
-    "plotSqft": 16418,
-    "status": "Ready",
-    "handover": "Advertised as vacant on transfer. Confirm possession with the seller.",
-    "paymentPlan": "Resale payment terms to be confirmed with the seller.",
-    "description": "An extended Signature Villa with several living rooms, an upgraded kitchen and a cinema room. The large plot includes an established garden and pool.",
-    "features": [
-      "Grand courtyard",
-      "Private cinema",
-      "Upgraded kitchen",
-      "Garden and pool",
-      "Maid’s room"
-    ],
-    "furnishing": "Unfurnished",
-    "checkedAt": "24 September 2026",
-    "images": []
-  },
-  {
     "id": "palm-marina-beach-villa",
     "title": "The marina beach villa",
     "community": "Palm Jumeirah",
