@@ -12,6 +12,7 @@ import "./mobile-luxury.css";
 import AppRuntime from "./components/AppRuntime";
 import "./property-app.css";
 import "./audit-polish.css";
+import "./villa-intelligence.css";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
 import { FloatingWhatsapp } from "./components/SiteChrome";

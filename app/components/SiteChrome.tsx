@@ -32,7 +32,7 @@ export function SiteHeader({ current, locale = "en" }: { current?: ServiceSlug; 
   const visibleServices = serviceNavFor(locale);
   const ui = chromeUi[locale];
   const home = localizedPath(locale);
-  const primaryLinks = [...visibleServices.slice(0, 2).map(service => ({ href: localizedPath(locale, service.slug), label: service.label })), { href: "/new-launches", label: ui.launch }, { href: "/#why-dubai", label: "Why Dubai" }, { href: `${home}#about`, label: ui.about }, { href: "/contact", label: "Contact" }];
+  const primaryLinks = [...visibleServices.slice(0, 2).map(service => ({ href: localizedPath(locale, service.slug), label: service.label })), { href: "/new-launches", label: ui.launch }, { href: "/dubai-villa-communities", label: "Villa Intelligence" }, { href: `${home}#about`, label: ui.about }, { href: "/contact", label: "Contact" }];
   return <div className="siteHeaderSlot"><nav className="nav shell" aria-label={ui.menu}>
     <Link className="brand" href={home} aria-label={ui.home}>
       <b>M<span>&amp;</span>A</b>
@@ -61,6 +61,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       <Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali villas for sale</Link>
       <Link href="/palm-jebel-ali-frond-f">Frond F</Link>
       <Link href="/new-launches">Developer villas &amp; townhouses</Link>
+      <Link href="/dubai-villa-communities">Dubai villa communities</Link>
       <Link href="/advisors/mark-darsy">Mark Darsy</Link>
       <Link href="/advisors/alice-al-raheb">Alice Al Raheb</Link>
       <Link href="/app">Mark &amp; Alice app</Link>

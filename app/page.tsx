@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { villaCommunityCount } from "./villa-community-data";
 import LuxuryHighlights from "./components/LuxuryHighlights";
 import LuxurySales from "./components/LuxurySales";
 import WhyDubai from "./components/WhyDubai";
@@ -130,6 +131,17 @@ export default function Home() {
         </article>)}
       </div>
       <p className="availability shell">Project descriptions are for orientation only. Availability, pricing, specifications and incentives require confirmation at the time of enquiry.</p>
+    </section>
+
+    <section className="palmRelated section shell" aria-labelledby="villa-intelligence-title">
+      <header className="sectionHead"><div><p className="eyebrow">Dubai Villa Intelligence</p><h2 id="villa-intelligence-title">{villaCommunityCount} communities.<br /><em>Compared properly.</em></h2></div><p>Explore Dubai&apos;s villa market by corridor, community maturity, lifestyle and buyer fit before comparing individual homes.</p></header>
+      <div>
+        <Link href="/dubai-villa-communities#west-dubai"><span>Sheikh Zayed corridor</span><h3>Established western Dubai</h3></Link>
+        <Link href="/dubai-villa-communities#al-khail-mbr"><span>Al Khail &amp; MBR City</span><h3>The central growth corridor</h3></Link>
+        <Link href="/dubai-villa-communities#golf-dubailand"><span>Golf &amp; Dubailand</span><h3>Dubai&apos;s villa heartland</h3></Link>
+        <Link href="/dubai-villa-communities#dubai-south"><span>Dubai South</span><h3>The southern expansion</h3></Link>
+      </div>
+      <Link className="textLink" href="/dubai-villa-communities">Open the complete Dubai villa communities guide</Link>
     </section>
 
     <section className="palmRelated section shell" aria-labelledby="palm-insights-title">

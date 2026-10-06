@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collectionUnits.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.2 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/dubai-villa-communities", changeFrequency: "monthly" as const, priority: 0.95 },
     { path: "/advisors/mark-darsy", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/advisors/alice-al-raheb", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
