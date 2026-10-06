@@ -19,6 +19,6 @@ test('contact and sale pages render one global contact button and listing schema
  const home=await import('../app/data/luxury-sales.json',{with:{type:'json'}});
  const h=home.default[0];const html=await(await request('/homes/'+h.id)).text();
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1]));
- const listing=schemas.find(x=>x['@type']==='RealEstateListing');
+ const listing=schemas.flatMap(x=>x['@graph']||[x]).find(x=>x['@type']==='RealEstateListing');
  assert.equal(listing.offers.price,h.price);assert.equal(listing.about.address.addressLocality,h.community);
 });

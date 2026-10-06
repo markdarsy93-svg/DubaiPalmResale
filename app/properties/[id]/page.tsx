@@ -9,14 +9,16 @@ import { whatsappHref } from "../../service-data";
 import { developerMedia } from "../../developer-media";
 import DeveloperMediaGallery from "../../components/DeveloperMediaGallery";
 import approvedPhotos from "../../data/approved-property-photos.json";
+import { SITE_URL } from "../../seo";
 
 type Props={params:Promise<{id:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {id}=await params;
   const unit=collectionUnits.find(u=>u.id===id);
-  if(!unit)return{title:"Property not found"};
+  if(!unit)return{title:"Property not found",robots:{index:false,follow:true}};
   const project=inventory.projects[unit.projectId];
-  return{title:`${project.name} · ${layoutLabel(unit)} ${unit.type}`,description:`${layoutLabel(unit)} · ${unit.type.toLowerCase()} in ${project.district}, ${project.emirate}. ${unit.size.toLocaleString("en-US", {maximumFractionDigits:0})} ft² at ${money(unit.price)}. View available floor plans, payment terms and expected handover.`,alternates:{canonical:`/properties/${id}`}};
+  const title=`${project.name} · ${layoutLabel(unit)} ${unit.type}`;const description=`${layoutLabel(unit)} · ${unit.type.toLowerCase()} in ${project.district}, ${project.emirate}. ${unit.size.toLocaleString("en-US", {maximumFractionDigits:0})} ft² at ${money(unit.price)}. View available floor plans, payment terms and expected handover.`;
+  return{title,description,alternates:{canonical:`/properties/${id}`},openGraph:{title,description,url:`/properties/${id}`,type:"website",images:[{url:project.image,alt:`${project.name} project illustration`}]},twitter:{card:"summary_large_image",title,description,images:[project.image]}};
 }
 
 export default async function Property({params}:Props){
@@ -36,7 +38,9 @@ export default async function Property({params}:Props){
   const sqm=`${(unit.size/10.7639104167).toLocaleString("en-US",{maximumFractionDigits:2})} m²`;
   const enquiry=`Hello Mark & Alice, I am interested in the developer-stock ${unit.type.toLowerCase()} at ${project.name}, ${project.emirate}: ${layoutLabel(unit)} · ${unit.type.toLowerCase()}, ${unit.size} sq ft, listed at ${money(unit.price)} (checked 23 September 2026). Please confirm availability, the floor plan, payment plan and handover date.`;
   const requestPlan=whatsappHref(`Hello Mark & Alice, please send me the floor plan for ${layoutLabel(unit)} ${unit.type.toLowerCase()} at ${project.name}, ${project.emirate}, ${area}, listed at ${money(unit.price)}.`);
+  const structuredData={"@context":"https://schema.org","@graph":[{"@type":"RealEstateListing","@id":`${SITE_URL}/properties/${unit.id}#listing`,url:`${SITE_URL}/properties/${unit.id}`,name:`${project.name} · ${layoutLabel(unit)} ${unit.type}`,description:`Developer-stock ${unit.type.toLowerCase()} in ${project.district}, ${project.emirate}.`,dateModified:"2026-09-23",mainEntityOfPage:`${SITE_URL}/properties/${unit.id}`,image:`${SITE_URL}${project.image}`,offers:{"@type":"Offer",price:unit.price,priceCurrency:"AED",availability:"https://schema.org/LimitedAvailability",url:`${SITE_URL}/properties/${unit.id}`,seller:{"@id":`${SITE_URL}/#organization`}},about:{"@type":"Residence",name:project.name,floorSize:{"@type":"QuantitativeValue",value:unit.size,unitCode:"FTK"},address:{"@type":"PostalAddress",addressLocality:project.district,addressRegion:project.emirate,addressCountry:"AE"}}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:SITE_URL},{"@type":"ListItem",position:2,name:"New developments",item:`${SITE_URL}/new-launches`},{"@type":"ListItem",position:3,name:project.name,item:`${SITE_URL}/properties/${unit.id}`}]}]};
   return <main className="propertyPage">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
     <SiteHeader/>
     <div className="shell propertyBreadcrumb"><Link href="/new-launches">All developer stock</Link><span>{project.emirate} / {project.district}</span></div>
     <section className="propertyIntro shell">

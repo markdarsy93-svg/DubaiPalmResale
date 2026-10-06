@@ -163,6 +163,7 @@ export default function Home() {
           <h4>Senior Property Consultant · Dubai Villa Specialist</h4>
           <p>With more than eight years in Dubai real estate, Mark specialises in secondary and off-plan villa communities. He combines market evidence, developer relationships and hands-on negotiation experience to help buyers identify the right property and sellers position it correctly.</p>
           <p>His track record includes more than AED 200 million in Palm Jebel Ali sales, with transactions personally guided from valuation and negotiation through NOC, conveyancing and trustee-office transfer.</p>
+          <Link className="textLink" href="/advisors/mark-darsy">View Mark&apos;s advisor profile</Link>
           <div className="bioProof"><span><b>8+ years</b>Dubai real estate</span><span><b>AED 200M+</b>Palm Jebel Ali sales</span><span><b>A–Z</b>Transaction guidance</span></div>
         </article>
         <article className="bioCard">
@@ -172,6 +173,7 @@ export default function Home() {
           <p>With over 10 years of experience in Dubai&apos;s real estate market, Alice Al Raheb specialises in advising private clients, investors and homeowners across some of the city&apos;s most sought-after residential opportunities. She closes AED 1 billion in property transactions annually.</p>
           <p>Her approach is personal, strategic and relationship-led. By understanding each client&apos;s lifestyle, investment objectives and long-term priorities, Alice provides carefully selected opportunities tailored to their individual goals.</p>
           <p>With extensive knowledge of Dubai&apos;s luxury, off-plan and investment markets, Alice is known for making complex property decisions feel clear and considered. From the first conversation and property selection through negotiation, acquisition and completion, she provides a seamless, highly personalised service built on trust, market knowledge and long-term relationships.</p>
+          <Link className="textLink" href="/advisors/alice-al-raheb">View Alice&apos;s advisor profile</Link>
           <div className="bioProof"><span><b>10+ years</b>Dubai real estate</span><span><b>AED 1B</b>Annual property transactions</span><span><b>A–Z</b>Acquisition guidance</span></div>
         </article>
       </div>

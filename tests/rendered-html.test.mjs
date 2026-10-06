@@ -4,7 +4,7 @@ import test from "node:test";
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
 
-test("renders development preview metadata", async () => {
+test("renders production SEO metadata", async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -30,7 +30,9 @@ test("renders development preview metadata", async () => {
     /^text\/html\b/i,
   );
   const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
+  assert.doesNotMatch(html, developmentPreviewMeta);
+  assert.match(html, /<title>Dubai Luxury Villas/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/dubaipalmresale\.com\//i);
   assert.match(html, /hreflang="x-default"/i);
 });
 
@@ -71,5 +73,7 @@ test("publishes discovery files for Google", async () => {
 
   const robots = await worker.fetch(new Request("http://localhost/robots.txt"), env, ctx);
   assert.equal(robots.status, 200);
-  assert.match(await robots.text(), /https:\/\/dubaipalmresale\.com\/sitemap\.xml/);
+  const robotsText = await robots.text();
+  assert.match(robotsText, /https:\/\/dubaipalmresale\.com\/sitemap\.xml/);
+  assert.match(robotsText, /OAI-SearchBot/);
 });

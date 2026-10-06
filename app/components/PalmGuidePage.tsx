@@ -51,6 +51,15 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
           ...(guide.slug === "palm-jebel-ali-villas-for-sale" ? [] : [{ "@type": "ListItem", position: 3, name: `${guide.title} ${guide.emphasis}`, item: `${SITE_URL}${path}` }]),
         ],
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}${path}#faq`,
+        mainEntity: guide.questions.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
     ],
   };
 

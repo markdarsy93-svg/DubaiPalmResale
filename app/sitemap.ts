@@ -8,7 +8,7 @@ import { rentals } from "./rental-data";
 import { luxurySales } from "./luxury-sales";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-09-23T00:00:00+04:00");
+  const lastModified = new Date("2026-10-06T00:00:00+04:00");
   const serviceFrequency: Record<ServiceSlug, { changeFrequency: "weekly" | "monthly"; priority: number }> = {
     buy: { changeFrequency: "weekly", priority: 0.9 },
     sell: { changeFrequency: "weekly", priority: 0.9 },
@@ -24,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/modon-nawayef-east", changeFrequency: "monthly" as const, priority: 0.8 },
     ...collectionUnits.map(unit => ({ path: `/properties/${unit.id}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.2 },
+    { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/advisors/mark-darsy", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/advisors/alice-al-raheb", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/palm-jebel-ali-frond-f", changeFrequency: "daily" as const, priority: 1 },
     ...palmGuideSlugs.map((slug) => ({
