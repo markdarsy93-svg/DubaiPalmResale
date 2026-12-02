@@ -8,6 +8,7 @@ import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
 import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
+import NakheelMap3D from "./components/NakheelMap3D";
 import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -76,6 +77,7 @@ export default function Home() {
     <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisor </a><span>Nakheel villas · Palm Jebel Ali · Palm Jumeirah</span></div>
 
     <PalmFocus />
+    <NakheelMap3D />
     <LuxurySales compact />
     <WhyDubai />
 
