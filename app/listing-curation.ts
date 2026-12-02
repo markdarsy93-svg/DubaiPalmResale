@@ -1,7 +1,7 @@
 export const MINIMUM_PRICE_GAP = 1_000_000;
 export const MINIMUM_SALE_PRICE = 9_000_000;
 export const isListedSalePrice = (price: number) => Number.isFinite(price) && price >= MINIMUM_SALE_PRICE;
-export const priorityCommunities = ["Palm Jumeirah", "Palm Jebel Ali", "Dubai Hills Estate", "Emirates Hills", "DAMAC Hills", "Sur La Mer"];
+export const priorityCommunities = ["Palm Jebel Ali", "Palm Jumeirah", "Jumeirah Islands", "Jumeirah Park", "Jebel Ali Village", "Al Furjan"];
 export type SaleFilters={community:string;type:string;beds:string;budget:string;status:string;sort:string};
 export function selectLuxuryListings<T extends {id:string;price:number;community:string;type:string;bedrooms:number;status:string;images?:readonly unknown[]}>(rows:readonly T[],filters:SaleFilters){
   const matching=rows.filter(h=>h.price>=15_000_000&&(!filters.community||h.community===filters.community)&&(!filters.type||h.type===filters.type)&&(!filters.beds||h.bedrooms>=Number(filters.beds))&&(!filters.budget||h.price<=Number(filters.budget))&&(!filters.status||h.status===filters.status));

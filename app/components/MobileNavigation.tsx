@@ -34,7 +34,7 @@ export default function MobileNavigation({ menuLabel, closeLabel, links }: {
       trigger.current?.focus({ preventScroll: true });
     }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="navigationPanel">
-        <header><span>MARK &amp; ALICE</span><button type="button" onClick={close} autoFocus>{closeLabel}</button></header>
+        <header><span>MARK DARSY</span><button type="button" onClick={close} autoFocus>{closeLabel}</button></header>
         <nav aria-label={menuLabel}>{links.map(link => <Link href={link.href} key={link.href} onClick={close}>{link.label}</Link>)}</nav>
       </div>
     </dialog>

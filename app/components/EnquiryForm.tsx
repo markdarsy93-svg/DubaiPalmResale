@@ -8,13 +8,13 @@ export default function EnquiryForm({ intent = "enquiry", initialMessage = "", i
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState("");
-  const [whatsapp, setWhatsapp] = useState(whatsappHref(initialMessage || "Hello Mark & Alice, I would like a private property consultation."));
+  const [whatsapp, setWhatsapp] = useState(whatsappHref(initialMessage || "Hello Mark, I would like a private property consultation."));
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
     const field = (key: string) => String(form.get(key) || "").trim();
-    const message = [`Hello Mark & Alice, ${intent === "sell" ? "I would like a property valuation." : intent === "price-list" ? "please send me the latest Palm Jebel Ali Frond F price list." : "I would like a private consultation."}`, `Name: ${field("name")}`, `Phone: ${field("phone")}`, `Community: ${field("community")}`, `Budget / expectation: ${field("budget")}`, `Timing: ${field("timing")}`, field("message")].join("\n");
+    const message = [`Hello Mark, ${intent === "sell" ? "I would like a property valuation." : intent === "price-list" ? "please send me the latest Palm Jebel Ali Frond F price list." : "I would like a private consultation."}`, `Name: ${field("name")}`, `Phone: ${field("phone")}`, `Community: ${field("community")}`, `Budget / expectation: ${field("budget")}`, `Timing: ${field("timing")}`, field("message")].join("\n");
     setWhatsapp(whatsappHref(message));
     setBusy(true); setError("");
     requestId.current ||= crypto.randomUUID();
@@ -27,7 +27,7 @@ export default function EnquiryForm({ intent = "enquiry", initialMessage = "", i
     } catch (failure) { setError(failure instanceof Error && failure.name !== "TimeoutError" ? failure.message : "The connection timed out. Please try again or use WhatsApp. Your details are still here."); }
     finally { setBusy(false); }
   }
-  if (receipt) return <div className="enquiryReceipt" role="status"><p className="eyebrow">Request received</p><h3>Thank you.</h3><p>Your enquiry has been saved securely. You can also send your brief directly to Mark &amp; Alice on WhatsApp.</p><a className="button gold" href={whatsapp}>Send my brief on WhatsApp</a><p className="formNote">WhatsApp opens with your message ready. Press Send there to start the conversation.</p><small>Reference: {receipt}</small></div>;
+  if (receipt) return <div className="enquiryReceipt" role="status"><p className="eyebrow">Request received</p><h3>Thank you.</h3><p>Your enquiry has been saved securely. You can also send your brief directly to Mark Darsy on WhatsApp.</p><a className="button gold" href={whatsapp}>Send my brief on WhatsApp</a><p className="formNote">WhatsApp opens with your message ready. Press Send there to start the conversation.</p><small>Reference: {receipt}</small></div>;
   return <form className="enquiryForm" onSubmit={submit} aria-label={intent === "sell" ? "Request a property valuation" : "Send a property enquiry"}>
     <label htmlFor={`${id}-name`}>Full name<input id={`${id}-name`} name="name" autoComplete="name" minLength={2} maxLength={100} required /></label>
     <label htmlFor={`${id}-phone`}>WhatsApp / phone<input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="Include country code" maxLength={40} required /></label>
@@ -36,7 +36,7 @@ export default function EnquiryForm({ intent = "enquiry", initialMessage = "", i
     <label className="briefWide" htmlFor={`${id}-timing`}>Your timing<select id={`${id}-timing`} name="timing" defaultValue="" required><option value="" disabled>Select timing</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>Exploring options</option></select></label>
     <label className="briefWide" htmlFor={`${id}-message`}>{intent === "sell" ? "Villa details" : "Your brief"}<textarea id={`${id}-message`} name="message" rows={4} maxLength={6000} defaultValue={initialMessage} placeholder={intent === "sell" ? "Frond, villa type, bedrooms and payment position" : "Bedrooms, preferred view and any questions"} /></label>
     <label className="enquiryTrap" aria-hidden="true">Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label>
-    <label className="enquiryConsent briefWide"><input type="checkbox" name="consent" required /><span>I agree to Mark &amp; Alice contacting me about this request. <a href="/privacy">Privacy notice</a></span></label>
+    <label className="enquiryConsent briefWide"><input type="checkbox" name="consent" required /><span>I agree to Mark Darsy contacting me about this request. <a href="/privacy">Privacy notice</a></span></label>
     <button className="button gold" type="submit" disabled={busy}>{busy ? "Sending request…" : intent === "sell" ? "Request my valuation" : intent === "price-list" ? "Request the price list" : "Send my enquiry"}</button>
     <a className="textLink" href={whatsapp}>Prefer WhatsApp?</a>
     {error && <p className="formError briefWide" role="alert">{error}</p>}
