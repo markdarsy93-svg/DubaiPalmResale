@@ -10,6 +10,7 @@ import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
 import NakheelMap3D from "./components/NakheelMap3D";
 import PalmExplorer from "./components/PalmExplorer";
+import PalmMasterplan from "./components/PalmMasterplan";
 import DldTransactions from "./components/DldTransactions";
 import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
@@ -79,6 +80,7 @@ export default function Home() {
     <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisor </a><span>Nakheel villas · Palm Jebel Ali · Palm Jumeirah</span></div>
 
     <PalmExplorer />
+    <PalmMasterplan />
     <PalmFocus />
     <NakheelMap3D />
     <DldTransactions />

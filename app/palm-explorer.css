@@ -15,7 +15,7 @@
 @keyframes pxpPulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
 .pxpPin span{margin-top:-7px;padding:7px 12px;border-radius:999px;background:#07101699;backdrop-filter:blur(6px);border:1px solid #ffffff38;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
 .pxpPin:hover span,.pxpPin.isActive span,.pxpPin:focus-visible span{background:#e8cf9f;color:#10221b}
-.pxpCard{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:108px;width:min(340px,calc(100% - 48px));padding:24px;background:#07101699;backdrop-filter:blur(14px);border:1px solid #ffffff2b}
+.pxpCard{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:108px;z-index:2;width:min(340px,calc(100% - 48px));padding:24px;background:#07101699;backdrop-filter:blur(14px);border:1px solid #ffffff2b}
 .pxpCard h3{margin:0 0 12px;font:400 38px/1 var(--display);color:#e8cf9f}
 .pxpCard>p{margin:0 0 14px;color:#fffd;font-size:14px;line-height:1.65}
 .pxpCard ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:6px}
@@ -28,6 +28,9 @@
 .pxpTools{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:48px}
 .pxpBar button,.pxpTools button{height:42px;padding:0 18px;border-radius:999px;border:1px solid #ffffff45;background:#07101680;backdrop-filter:blur(8px);color:#fff;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .pxpBar button:hover,.pxpBar button[aria-pressed="true"],.pxpTools button:hover,.pxpTools button[aria-pressed="true"]{background:#e8cf9f;border-color:#e8cf9f;color:#10221b}
+.pxpClose{position:absolute;right:8px;top:6px;width:32px;height:32px;border:0;background:none;color:#fffc;font-size:22px;line-height:1;cursor:pointer}
+.pxpClose:hover{color:#e8cf9f}
+.pxpTools .pxpPick{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid #e8cf9f;background:#e8cf9f;color:#10221b;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .pxpNote{margin-top:16px;font-size:11px;color:#fff8}
 @media(max-width:760px){
 .pxpStage{height:86vh;min-height:620px}

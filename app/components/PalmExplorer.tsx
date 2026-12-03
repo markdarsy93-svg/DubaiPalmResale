@@ -18,7 +18,7 @@ const scenes: Scene[] = [
 
 // Points of interest on the aerial render (image coordinates 0..1)
 const spots = [
-  { id: "fronds", label: "Villa fronds", x: .53, y: .615, zoom: 1.8, scene: 0, copy: "Sixteen fronds of beachfront villas. Tap Frond F to see Nakheel's current villa release." },
+  { id: "fronds", label: "Villa fronds", x: .53, y: .615, zoom: 1.8, scene: 0, copy: "Beach and Coral villas on Fronds A to F. Open the master plan to pick a villa by its unit number and see its layout." },
   { id: "crescent", label: "Crescent resorts", x: .68, y: .745, zoom: 1.75, scene: 0, copy: "The outer crescent holds the island's hotels and beach resorts, facing the open Gulf." },
   { id: "bridge", label: "Gateway bridge", x: .27, y: .725, zoom: 1.75, scene: 0, copy: "Bridges link Palm Jebel Ali to Sheikh Zayed Road and the Jebel Ali mainland." },
 ];
@@ -41,8 +41,22 @@ vec3 look(sampler2D tex,vec2 size,vec2 s,float scale,vec2 center){
   float lum=dot(col,vec3(.299,.587,.114));
   float g=step(.9965,h(floor(uv*size/1.3)+floor(uTime*7.)))*water*smoothstep(.45,.9,lum)*uMotion;
   col+=g*vec3(1.,.95,.85)*1.4;
-  vec3 dark=col*vec3(.16,.2,.34)+vec3(.0,.008,.03);
-  vec3 lights=smoothstep(.5,.85,lum)*col*vec3(1.7,1.35,.95)*smoothstep(.42,.5,uv.y);
+  // Blue-hour night: lifted blue tones, glowing warm lights, starry sky, moonlit water
+  float land=smoothstep(.4,.47,uv.y);
+  vec3 tint=vec3(.36,.44,.72);
+  vec3 dark=col*tint+vec3(.02,.04,.1);
+  vec3 skyN=mix(vec3(.05,.09,.22),vec3(.2,.27,.5),smoothstep(.0,.44,uv.y));
+  skyN+=step(.9975,h(floor(uv*size/2.)))*(1.-smoothstep(.2,.4,uv.y))*.9*(.6+.4*sin(uTime*2.+uv.x*500.));
+  dark=mix(skyN+lum*vec3(.12,.14,.22),dark,land);
+  float lumA=dot(a,vec3(.299,.587,.114));
+  float spark=smoothstep(.03,.16,dot(c,vec3(.299,.587,.114))-lumA);
+  float warm=clamp((col.r-col.b)*2.5+.35,0.,1.);
+  float glow=spark*smoothstep(.22,.5,lum)*land*(1.-water*.7);
+  vec3 lights=glow*mix(vec3(1.,.95,1.05),vec3(1.9,1.35,.75),warm)*col*2.2;
+  vec3 h2=texture2D(tex,uv+vec2(.0025,0.)).rgb+texture2D(tex,uv-vec2(.0025,0.)).rgb+texture2D(tex,uv+vec2(0.,.0025)).rgb+texture2D(tex,uv-vec2(0.,.0025)).rgb;
+  float lumH=dot(h2*.25,vec3(.299,.587,.114));
+  lights+=smoothstep(.06,.2,lumH-lumA*.9)*vec3(1.,.72,.4)*.25*land;
+  lights+=water*smoothstep(.25,.6,lum)*vec3(.55,.5,.45)*.18*land*(.6+.4*sin(uTime*1.5+uv.x*300.));
   col=mix(col,dark+lights,uNight);
   return col;
 }
@@ -64,6 +78,7 @@ export default function PalmExplorer() {
   const [scene, setScene] = useState(0);
   const [spot, setSpot] = useState<string | null>(null);
   const [night, setNight] = useState(false);
+  const [card, setCard] = useState(false);
   const [ready, setReady] = useState(false);
   const [pins, setPins] = useState<{ x: number; y: number; visible: boolean }[]>([]);
 
@@ -227,14 +242,15 @@ export default function PalmExplorer() {
     };
   }, []);
 
-  function showScene(index: number) { setScene(index); setSpot(null); api.current?.reset(); api.current?.show(index); }
+  function showScene(index: number) { setScene(index); setSpot(null); setCard(index !== 0); api.current?.reset(); api.current?.show(index); }
   function openSpot(id: string) {
     const p = spots.find(s => s.id === id)!;
     if (scene !== 0) { setScene(0); api.current?.show(0); }
     setSpot(id);
+    setCard(true);
     api.current?.zoomTo(p.x, p.y, p.zoom);
   }
-  function wholeIsland() { setSpot(null); setScene(0); api.current?.show(0); api.current?.reset(); }
+  function wholeIsland() { setSpot(null); setScene(0); setCard(false); api.current?.show(0); api.current?.reset(); }
   function toggleNight() { setNight(v => { api.current?.night(!v); return !v; }); }
 
   const active = scenes[scene];
@@ -256,22 +272,26 @@ export default function PalmExplorer() {
         onClick={() => openSpot(p.id)}
         aria-pressed={spot === p.id}
       ><i aria-hidden="true" /><span>{p.label}</span></button>)}</div>}
-      <article className="pxpCard" aria-live="polite">
+      {card && <article className="pxpCard" aria-live="polite">
+        <button className="pxpClose" onClick={() => setCard(false)} aria-label="Close">×</button>
         <p className="eyebrow light">{activeSpot ? "Palm Jebel Ali" : active.eyebrow}</p>
         <h3>{activeSpot ? activeSpot.label : active.title}</h3>
         <p>{activeSpot ? activeSpot.copy : active.copy}</p>
         {!activeSpot && <ul>{active.facts.map(f => <li key={f}>{f}</li>)}</ul>}
         <div className="pxpActions">
-          <Link className="button gold" href={active.href}>{active.cta}</Link>
+          {spot === "fronds"
+            ? <a className="button gold" href="#pja-masterplan">Choose a villa</a>
+            : <Link className="button gold" href={active.href}>{active.cta}</Link>}
           <a className="textLink" href={whatsappHref(`Hello Mark, please send me current opportunities for ${activeSpot ? activeSpot.label : active.title} on Palm Jebel Ali.`)}>Ask Mark</a>
         </div>
-      </article>
+      </article>}
       <div className="pxpBar">
         <div className="pxpScenes" role="group" aria-label="Choose a view">{scenes.map((s, i) => <button key={s.id} onClick={() => showScene(i)} aria-pressed={scene === i && !spot}>{s.title}</button>)}</div>
       </div>
       <div className="pxpTools">
         {scene === 0 && spot && <button onClick={wholeIsland}>Whole island</button>}
         <button onClick={toggleNight} aria-pressed={night}>{night ? "Sunset" : "Night"}</button>
+        <a className="pxpPick" href="#pja-masterplan">Choose a villa</a>
       </div>
     </div>
     <p className="shell pxpNote">Images are Nakheel's official renders of Palm Jebel Ali. Prices are starting prices from Nakheel's price lists, confirmed by Mark at enquiry.</p>
