@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import plan from "../data/pja-masterplan.json";
 import frondO from "../data/frond-o-units.json";
+import frondOPlan from "../data/frond-o-plots.json";
 import FrondUnitsPlan, { type FrondUnit } from "./FrondUnitsPlan";
 import { beachVillas, coralVillas, type FrondVilla } from "../frond-f-data";
 import { whatsappHref } from "../service-data";
@@ -135,7 +136,7 @@ export default function PalmMasterplan() {
         </nav>
       </header>
 
-      {frond === "O" && <FrondUnitsPlan frond="O" units={frondO.units as FrondUnit[]} source={frondO.source} />}
+      {frond === "O" && <FrondUnitsPlan frond="O" units={frondO.units as FrondUnit[]} plan={frondOPlan} />}
       {frond !== "O" && <div className="pmpGrid">
         <div
           className={`pmpMap ${active ? "isZoomed" : ""}`}

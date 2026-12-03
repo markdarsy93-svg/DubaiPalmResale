@@ -68,19 +68,24 @@
   .pmpPanel{padding:18px}
   .pmpPanel h3{font-size:30px}
 }
-/* Frond plot plan drawn from the DLD unit register */
-.fupMap{position:relative;background:#0a2f3b;border:1px solid #ffffff1f;overflow:hidden}
-.fupMap svg{display:block;width:100%;height:auto}
-.fupLabel{font:600 20px Arial,sans-serif;letter-spacing:.22em;fill:#e8cf9f}
-.fupSub{font:600 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;fill:#ffffffb3}
-.fupPlot{cursor:pointer;transition:opacity .25s}
-.fupPlot rect{stroke:#0a2f3b;stroke-width:.8}
-.fupPlot:hover rect{stroke:#fff;stroke-width:1.6}
-.fupPlot.isActive rect{stroke:#fff;stroke-width:2.6;filter:drop-shadow(0 0 6px #e8cf9f)}
-.fupPlot:focus{outline:none}.fupPlot:focus-visible rect{stroke:#e8cf9f;stroke-width:2.4}
-.fupNum{font:700 8.5px Arial,sans-serif;pointer-events:none}
-.fupNum.coral{font-size:11px}
+/* Frond plot plan on Nakheel's aerial, sizes from the DLD unit register */
+.fupMap{position:relative;background:#0a2f3b;border:1px solid #ffffff1f;overflow:hidden;overflow:clip}
+.fupMap svg{display:block;width:100%;height:auto;aspect-ratio:2080/1420;touch-action:pan-y;user-select:none}
+.fupMap svg.isZoomed{cursor:grab;touch-action:none}
+.fupLabel{font-family:Arial,sans-serif;font-weight:600;letter-spacing:.2em;fill:#e8cf9f;paint-order:stroke;stroke:#071016;stroke-width:3px;pointer-events:none}
+.fupPlot{cursor:pointer}
+.fupPlot rect{fill-opacity:.62;stroke:#fff;stroke-opacity:.85;stroke-width:1.5;transition:fill-opacity .2s,opacity .25s}
+.fupPlot:hover rect{fill-opacity:.9;stroke-width:3}
+.fupPlot.isDim{opacity:.18}
+.fupPlot.isActive rect{fill:#e8cf9f!important;fill-opacity:.95;stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 10px #e8cf9f)}
+.fupPlot:focus{outline:none}.fupPlot:focus-visible rect{stroke:#e8cf9f;stroke-width:4}
+.fupNum{font:700 13px Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:#0a1e26;stroke-width:2.5px;pointer-events:none}
+.fupNum.coral{font-size:16px}
+.fupPlot.isActive .fupNum{fill:#10221b;stroke:none}
+.fupZoom{position:absolute;left:14px;bottom:12px;display:flex;gap:6px}
+.fupZoom button{min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1px solid #ffffff45;background:#071016b3;backdrop-filter:blur(6px);color:#fff;font:600 16px Arial,sans-serif;cursor:pointer}
+.fupZoom button:last-child:not(:nth-child(-n+2)){font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.fupZoom button:hover{background:#e8cf9f;color:#10221b}
 .fupType{display:flex;align-items:center;gap:10px;width:100%;padding:3px 6px;margin:0 -6px;border:1px solid transparent;background:none;color:#fffd;font:13px Arial,sans-serif;text-align:left;cursor:pointer}
 .fupType:hover,.fupType.isOn{border-color:#e8cf9f;color:#e8cf9f}
 .fupType i{display:inline-block;width:12px;height:12px;border:1px solid #ffffff66;flex:none}
-@media(max-width:760px){.fupMap{overflow-x:auto}.fupMap svg{width:900px;max-width:none}}
