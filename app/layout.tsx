@@ -15,6 +15,7 @@ import "./audit-polish.css";
 import "./villa-intelligence.css";
 import "./nakheel-map.css";
 import "./palm-island-3d.css";
+import "./palm-explorer.css";
 import "./dld-transactions.css";
 import { languageAlternates } from "./i18n";
 import { SITE_NAME, SITE_URL } from "./seo";
