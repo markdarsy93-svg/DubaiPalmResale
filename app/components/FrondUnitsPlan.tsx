@@ -11,11 +11,22 @@ export type FrondUnit = { n: string; beds: number; bua: number; buaM: number; pl
 
 // Layout images we hold from Nakheel's broker packs, by villa type name
 const layouts: Record<string, { src: string; note?: string }> = {
-  "Blue Horizon": { src: "/pja/floor-blue-horizon.jpg", note: "Nakheel's current Blue Horizon plan." },
-  "Indigo Ocean": { src: "/pja/floor-indigo-ocean.jpg", note: "Nakheel's current Indigo Ocean plan." },
-  "Redwood": { src: "/frond-f-floor-redwood.jpg", note: "Nakheel's Redwood plan from the Frond F release; this frond's version is close but sizes differ slightly." },
-  "Red Aurora": { src: "/frond-f-floor-red-aurora.jpg", note: "Nakheel's Red Aurora plan from the Frond F release; this frond's version is close but sizes differ slightly." },
-  "Porcelain Roses": { src: "/frond-f-floor-porcelain-roses.jpg", note: "Nakheel's Porcelain Roses plan from the Frond F release; this frond's version is close but sizes differ slightly." },
+  "Blue Horizon": { src: "/pja/floor-blue-horizon-fronds-m-p.jpg" },
+  "Indigo Ocean": { src: "/pja/floor-indigo-ocean-fronds-m-p.jpg" },
+  "Acquamarina": { src: "/pja/floor-acquamarina.jpg" },
+  "Azure Blue": { src: "/pja/floor-azure-blue.jpg" },
+  "Coral Living": { src: "/pja/floor-coral-living.jpg" },
+  "Cranberry Sky": { src: "/pja/floor-cranberry-sky.jpg" },
+  "Hibiscus": { src: "/pja/floor-hibiscus.jpg" },
+  "Mediterranean": { src: "/pja/floor-mediterranean.jpg" },
+  "Porcelain Roses": { src: "/pja/floor-porcelain-roses.jpg" },
+  "Provence": { src: "/pja/floor-provence.jpg" },
+  "Red Aurora": { src: "/pja/floor-red-aurora.jpg" },
+  "Redwood": { src: "/pja/floor-redwood.jpg" },
+  "Ruby Sunset": { src: "/pja/floor-ruby-sunset.jpg" },
+  "Sapphire": { src: "/pja/floor-sapphire.jpg" },
+  "Terracotta": { src: "/pja/floor-terracotta.jpg" },
+  "Tropical Mist": { src: "/pja/floor-tropical-mist.jpg" },
 };
 
 const beachShades = ["#0c3249", "#1d4f6b", "#316a82", "#457895", "#5a8fab", "#74b4cd", "#9ccfdf", "#c5e7ed"];
