@@ -33,6 +33,8 @@ const beachShades = ["#0c3249", "#1d4f6b", "#316a82", "#457895", "#5a8fab", "#74
 const coralShades = ["#6e2c28", "#8a3a33", "#ac5046", "#c45c4c", "#d36454", "#ea765f", "#f59275", "#eeaa88"];
 
 const fmt = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+// keep labels readable: turn any upside-down angle round by 180 degrees
+const upright = (deg: number) => { const d = ((deg % 360) + 540) % 360 - 180; return d > 90 ? d - 180 : d < -90 ? d + 180 : d; };
 const fmt0 = (v: number) => Math.round(v).toLocaleString("en-US");
 
 export type FrondPlot = { n: string; x: number; y: number; a: number; w: number; h: number };
@@ -102,7 +104,7 @@ export default function FrondUnitsPlan({ frond, units, plan }: { frond: string; 
           return <g key={p.n} transform={`translate(${p.x} ${p.y}) rotate(${p.a})`} className={`fupPlot ${sel === p.n ? "isActive" : ""} ${dim ? "isDim" : ""}`}
             onClick={() => tap(p.n)} role="button" tabIndex={0} aria-label={`Villa V-${p.n}, ${u.type}`} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel(p.n); } }}>
             <rect x={-p.w / 2} y={-p.h / 2} width={p.w} height={p.h} fill={colours[u.type]} />
-            {view.z >= 1.6 && <text transform="rotate(-90)" textAnchor="middle" dominantBaseline="central" className={`fupNum ${u.col}`}>{p.n}</text>}
+            {view.z >= 1.6 && <text transform={`rotate(${upright(p.a - 90) - p.a})`} textAnchor="middle" dominantBaseline="central" className={`fupNum ${u.col}`}>{p.n}</text>}
           </g>;
         })}
         <text x={view.x + 22 / view.z * 2} y={view.y + 54 / view.z * 2} className="fupLabel" style={{ fontSize: 40 / view.z }}>FROND {frond}</text>
