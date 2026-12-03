@@ -15,7 +15,7 @@
 @keyframes pxpPulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
 .pxpPin span{margin-top:-7px;padding:7px 12px;border-radius:999px;background:#07101699;backdrop-filter:blur(6px);border:1px solid #ffffff38;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
 .pxpPin:hover span,.pxpPin.isActive span,.pxpPin:focus-visible span{background:#e8cf9f;color:#10221b}
-.pxpCard{position:absolute;right:max(24px,calc((100% - 1400px)/2));bottom:96px;width:min(380px,calc(100% - 48px));padding:28px;background:#07101699;backdrop-filter:blur(14px);border:1px solid #ffffff2b}
+.pxpCard{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:108px;width:min(340px,calc(100% - 48px));padding:24px;background:#07101699;backdrop-filter:blur(14px);border:1px solid #ffffff2b}
 .pxpCard h3{margin:0 0 12px;font:400 38px/1 var(--display);color:#e8cf9f}
 .pxpCard>p{margin:0 0 14px;color:#fffd;font-size:14px;line-height:1.65}
 .pxpCard ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:6px}
@@ -32,7 +32,7 @@
 @media(max-width:760px){
 .pxpStage{height:86vh;min-height:620px}
 .pxpHead{top:28px;left:18px;right:18px}
-.pxpCard{left:12px;right:12px;width:auto;padding:16px 18px}
+.pxpCard{left:12px;right:12px;top:auto;width:auto;padding:16px 18px}
 .pxpCard h3{font-size:28px}.pxpCard>p{font-size:13px;margin-bottom:10px}.pxpCard ul{display:none}
 .pxpBar{left:12px;right:12px;bottom:14px;flex-direction:column;align-items:stretch}
 .pxpScenes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
