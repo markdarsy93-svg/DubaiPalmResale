@@ -1,0 +1,47 @@
+/* Palm Jebel Ali interactive render explorer */
+.pxp{background:#070f14;color:#fff;padding-bottom:28px}
+.pxpStage{position:relative;height:min(92vh,900px);min-height:560px;overflow:hidden;background:#1a1420}
+.pxpPoster,.pxpCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pxpPoster{object-fit:cover;transition:opacity .8s}
+.pxpCanvas{touch-action:pan-y;cursor:crosshair}
+.pxpShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0710168c 0%,#07101600 26%,#07101600 62%,#071016cc 100%)}
+.pxpHead{position:absolute;left:max(24px,calc((100% - 1400px)/2));top:48px;pointer-events:none;max-width:620px}
+.pxpHead h2{margin:0;font:400 clamp(42px,5.4vw,84px)/.95 var(--display);letter-spacing:-.03em;text-shadow:0 2px 30px #0006}
+.pxpHead h2 em{color:#e8cf9f}
+.pxpPins{position:absolute;inset:0;pointer-events:none}
+.pxpPin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#fff;pointer-events:auto;cursor:pointer;will-change:transform}
+.pxpPin i{position:relative;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8cf9f;box-shadow:0 0 0 5px #e8cf9f40}
+.pxpPin i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #e8cf9f;animation:pxpPulse 2.4s ease-out infinite}
+@keyframes pxpPulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.pxpPin span{margin-top:-7px;padding:7px 12px;border-radius:999px;background:#07101699;backdrop-filter:blur(6px);border:1px solid #ffffff38;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
+.pxpPin:hover span,.pxpPin.isActive span,.pxpPin:focus-visible span{background:#e8cf9f;color:#10221b}
+.pxpCard{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:108px;z-index:2;width:min(340px,calc(100% - 48px));padding:24px;background:#07101699;backdrop-filter:blur(14px);border:1px solid #ffffff2b}
+.pxpCard h3{margin:0 0 12px;font:400 38px/1 var(--display);color:#e8cf9f}
+.pxpCard>p{margin:0 0 14px;color:#fffd;font-size:14px;line-height:1.65}
+.pxpCard ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:6px}
+.pxpCard li{font-size:12px;letter-spacing:.06em;color:#fffc;padding-left:16px;position:relative}
+.pxpCard li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:1px;background:#e8cf9f}
+.pxpActions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.pxpActions .textLink{color:#fff}
+.pxpBar{position:absolute;left:max(24px,calc((100% - 1400px)/2));right:max(24px,calc((100% - 1400px)/2));bottom:24px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pxpScenes,.pxpTools{display:flex;gap:8px;flex-wrap:wrap}
+.pxpTools{position:absolute;right:max(24px,calc((100% - 1400px)/2));top:48px}
+.pxpBar button,.pxpTools button{height:42px;padding:0 18px;border-radius:999px;border:1px solid #ffffff45;background:#07101680;backdrop-filter:blur(8px);color:#fff;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pxpBar button:hover,.pxpBar button[aria-pressed="true"],.pxpTools button:hover,.pxpTools button[aria-pressed="true"]{background:#e8cf9f;border-color:#e8cf9f;color:#10221b}
+.pxpClose{position:absolute;right:8px;top:6px;width:32px;height:32px;border:0;background:none;color:#fffc;font-size:22px;line-height:1;cursor:pointer}
+.pxpClose:hover{color:#e8cf9f}
+.pxpTools .pxpPick{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid #e8cf9f;background:#e8cf9f;color:#10221b;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.pxpNote{margin-top:16px;font-size:11px;color:#fff8}
+@media(max-width:760px){
+.pxpStage{height:86vh;min-height:620px}
+.pxpHead{top:28px;left:18px;right:18px}
+.pxpCard{left:12px;right:12px;top:auto;width:auto;padding:16px 18px}
+.pxpCard h3{font-size:28px}.pxpCard>p{font-size:13px;margin-bottom:10px}.pxpCard ul{display:none}
+.pxpBar{left:12px;right:12px;bottom:14px;flex-direction:column;align-items:stretch}
+.pxpScenes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pxpScenes button{flex:none}.pxpBar button,.pxpTools button{height:38px;padding:0 14px}
+.pxpTools{top:140px;bottom:auto;right:12px}
+.pxpCard>p{display:none}.pxpCard .eyebrow{margin-bottom:6px}.pxpCard h3{margin-bottom:12px}
+.pxpBar{bottom:72px}.pxpCard{bottom:124px}.pxpCard .button{padding:12px 16px}
+.pxpPin span{display:none}
+}

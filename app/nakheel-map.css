@@ -1,0 +1,47 @@
+/* Interactive 3D Nakheel map (CSS 3D + SVG, no libraries) */
+@property --nm3-sway{syntax:"<angle>";inherits:true;initial-value:0deg}
+.nm3{background:#0b1a1f;color:#fff;overflow:hidden}
+.nm3 .sectionHead p{color:#fffb}
+.nm3Layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:48px;align-items:center;margin-top:56px}
+.nm3Viewport{position:relative;aspect-ratio:10/7;perspective:1400px;perspective-origin:50% 20%;cursor:grab;touch-action:pan-y;user-select:none}
+.nm3Viewport:active{cursor:grabbing}
+.nm3Animated{animation:nm3Sway 14s ease-in-out infinite}
+@keyframes nm3Sway{0%,100%{--nm3-sway:-4deg}50%{--nm3-sway:4deg}}
+.nm3Plane{position:absolute;inset:6% 4%;transform-style:preserve-3d;transform:rotateX(var(--nm3-tilt)) rotateZ(calc(var(--nm3-rot) + var(--nm3-sway)));transition:transform .7s cubic-bezier(.2,.7,.2,1);border-radius:10px;box-shadow:0 60px 90px #0009}
+.nm3Viewport:active .nm3Plane{transition:none}
+.nm3Land{display:block;width:100%;height:100%;border-radius:10px}
+.nm3Coast{filter:drop-shadow(0 -2px 0 #f2e3c5)}
+.nm3Road{fill:none;stroke:#fff8;stroke-width:5;stroke-linecap:round}
+.nm3RoadThin{stroke-width:3;stroke:#fff5}
+.nm3Palm{fill:#e8d6b1;stroke:#e8d6b1}
+.nm3Trunk,.nm3Fronds rect{stroke:none}
+.nm3Lakes circle{fill:#1d6a72;stroke:#e8d6b1;stroke-width:2}
+.nm3SeaLabel{fill:#ffffff40;font:600 18px Arial,sans-serif;letter-spacing:.4em}
+.nm3LandLabel{fill:#10221b55}
+.nm3Pin{position:absolute;width:0;height:0;padding:0;border:0;background:none;transform-style:preserve-3d;cursor:pointer}
+.nm3Stand{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:translateX(-50%) rotateZ(calc(-1 * (var(--nm3-rot) + var(--nm3-sway)))) rotateX(calc(-1 * var(--nm3-tilt)));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.nm3Stand b{white-space:nowrap;font:600 11px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;background:#0b1a1fe6;color:#fff;border:1px solid #ffffff30;border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.nm3Stand i{display:block;width:2px;height:34px;background:linear-gradient(#dcc9a4,#dcc9a400)}
+.nm3Stand i:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#dcc9a4;box-shadow:0 0 0 6px #dcc9a433}
+.nm3Pin:hover b,.nm3Pin:focus-visible b,.nm3Pin.isActive b{background:#b99b69;color:#10221b;transform:translateY(-4px)}
+.nm3Pin.isActive i{height:56px}
+.nm3Pin:focus-visible{outline:none}
+.nm3Pin:focus-visible b{outline:2px solid #fff;outline-offset:2px}
+.nm3Controls{position:absolute;right:8px;bottom:0;display:flex;gap:6px}
+.nm3Controls button{min-width:44px;height:44px;border:1px solid #ffffff40;background:#0b1a1fcc;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;border-radius:999px}
+.nm3Controls button:hover{border-color:#dcc9a4;color:#dcc9a4}
+.nm3Card{border:1px solid #ffffff22;padding:36px;background:#ffffff08}
+.nm3Card h3{font:400 clamp(34px,3.4vw,48px)/1 Georgia,serif;letter-spacing:-.04em;margin:0 0 18px;color:#dcc9a4}
+.nm3Card>p{color:#fffc;line-height:1.7;margin:0 0 18px}
+.nm3Card ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+.nm3Card li{font-size:13px;color:#fffd;padding-left:18px;position:relative}
+.nm3Card li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:1px;background:#b99b69}
+.nm3Actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:28px}
+.nm3Actions .textLink{color:#fff}
+.nm3List{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #ffffff22;padding-top:20px}
+.nm3List button{border:1px solid #ffffff30;background:none;color:#fffc;font-size:11px;letter-spacing:.06em;padding:8px 11px;border-radius:999px;cursor:pointer}
+.nm3List button[aria-pressed="true"],.nm3List button:hover{background:#b99b69;border-color:#b99b69;color:#10221b}
+.nm3Note{margin-top:28px;font-size:11px;color:#fff7}
+@media(max-width:900px){.nm3Layout{grid-template-columns:1fr;gap:28px}.nm3Card{padding:24px}.nm3Stand b{font-size:9px;padding:5px 7px}.nm3Stand i{height:22px}.nm3Pin.isActive i{height:34px}}
+@media(max-width:560px){.nm3Viewport{aspect-ratio:5/4;perspective-origin:50% 0}.nm3Plane{inset:0 -6% 8%}.nm3Pin:not(.isActive) b{display:none}.nm3Pin:not(.isActive) i{height:14px}.nm3Stand{min-width:40px;min-height:40px;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){.nm3Plane,.nm3Stand{transition:none}}

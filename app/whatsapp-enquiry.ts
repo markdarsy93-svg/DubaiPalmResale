@@ -8,8 +8,8 @@ export function briefLines(intent: "buy" | "sell", data: FormData, source: strin
   const field = (name: string) => String(data.get(name) || "").trim() || "To discuss";
   return [
     intent === "sell"
-      ? "Hello Mark & Alice, I would like a confidential pricing consultation for my property."
-      : "Hello Mark & Alice, please help me build a shortlist of Dubai villas or waterfront homes.",
+      ? "Hello Mark, I would like a confidential pricing consultation for my property."
+      : "Hello Mark, please help me build a shortlist of Dubai villas or waterfront homes.",
     `Name: ${field("name")}`,
     `Phone: ${field("phone")}`,
     `Community: ${field("community")}`,

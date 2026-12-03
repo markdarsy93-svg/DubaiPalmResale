@@ -68,9 +68,9 @@ export default function CinematicHero() {
     <div className="cinematicVeil" />
     <SiteHeader />
     <div className="cinematicTitle shell">
-      <p className="eyebrow">Palm Jebel Ali resale &amp; assignment specialists</p>
-      <h1><span>Mark <i>&amp;</i></span><span className="copperName">Alice.</span></h1>
-      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="heroWhatsapp" href={whatsappHref("Hello Mark & Alice, I would like to discuss Palm Jebel Ali.")}>Speak with us on WhatsApp</a><a className="button gold" href="#palm-selection">Explore Palm Jebel Ali </a></div>
+      <p className="eyebrow">Nakheel Specialist · Palm Jebel Ali resale &amp; assignments</p>
+      <h1><span>Mark</span><span className="copperName">Darsy.</span></h1>
+      <div className="cinematicIntro"><p>Exceptional homes.<br />An entirely personal perspective.</p><a className="heroWhatsapp" href={whatsappHref("Hello Mark, I would like to discuss Palm Jebel Ali.")}>Speak with Mark on WhatsApp</a><a className="button gold" href="#palm-selection">Explore Palm Jebel Ali </a></div>
     </div>
     <Link className="floatingResidence" href="/palm-jebel-ali-frond-f"><img src="/frond-f-beach.jpg" alt="Frond F Beach collection — developer visualisation" width="720" height="405" /><span>Palm Jebel Ali / Developer visualisation</span><b>Discover Frond F</b></Link>
     <div className="cinematicBottom shell"><a href="#palm-selection">Scroll to discover </a><a href="#property-films">Watch the films <span aria-hidden="true">▷</span></a><button onClick={() => { reset(); setEnabled(value => !value); }} aria-pressed={enabled}>{enabled ? "Pause motion" : "Play motion"}<span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button></div>

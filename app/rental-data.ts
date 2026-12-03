@@ -7,4 +7,4 @@ export type Rental = {
 };
 export const rentals=data as Rental[];
 export const annualPrice=(value:number)=>`AED ${value.toLocaleString("en-US")} / year`;
-export const rentalEnquiry=(r:Rental)=>`/contact?text=${encodeURIComponent(`Hello Mark & Alice, please confirm the unfurnished ${r.bedrooms}-bedroom ${r.type.toLowerCase()} at ${r.title}, ${r.community}, advertised at ${annualPrice(r.annualRent)}. Please confirm current availability, photographs, viewing arrangements and tenancy terms.`)}`;
+export const rentalEnquiry=(r:Rental)=>`/contact?text=${encodeURIComponent(`Hello Mark, please confirm the unfurnished ${r.bedrooms}-bedroom ${r.type.toLowerCase()} at ${r.title}, ${r.community}, advertised at ${annualPrice(r.annualRent)}. Please confirm current availability, photographs, viewing arrangements and tenancy terms.`)}`;

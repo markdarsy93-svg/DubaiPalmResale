@@ -5,7 +5,7 @@ import { onsiteContactCopy } from "../onsite-contact-copy";
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { localeDetails, localizedPath, type Locale } from "../i18n";
-import { communitiesBase, developers, homeCopy, type CategoryKey } from "../localized-home-data";
+import { communitiesBase, homeCopy, type CategoryKey } from "../localized-home-data";
 import { serviceNavFor } from "../localized-service-data";
 import { WHATSAPP } from "../service-data";
 import { trackWhatsappForm } from "./GoogleAnalytics";
@@ -14,7 +14,7 @@ import { SiteFooter, SiteHeader } from "./SiteChrome";
 type LocalizedLocale = Exclude<Locale, "en">;
 type CategoryFilter = "all" | CategoryKey;
 
-const categoryOrder: CategoryFilter[] = ["all", "waterfront", "private", "new", "investment"];
+const categoryOrder: CategoryFilter[] = ["all", "waterfront", "private", "new"];
 
 function whatsappLink(message: string) {
   return `${WHATSAPP}?text=${encodeURIComponent(message)}`;
@@ -132,24 +132,12 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
       </header>
       <div className="shell bioGrid">
         <article className="bioCard">
-          <div className="bioIdentity"><span>01 · Mark</span><b>MD</b></div>
+          <div className="bioIdentity"><span>Mark</span><b>MD</b></div>
           <h3>Mark Darsy</h3><h4>{copy.bios.markRole}</h4>
           {copy.bios.mark.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className="bioProof">{copy.bios.proof.map(([number, label]) => <span key={number}><b>{number}</b>{label}</span>)}</div>
         </article>
-        <article className="bioCard">
-          <div className="bioIdentity"><span>02 · Alice</span><b>AA</b></div>
-          <h3>Alice Al Raheb</h3><h4>{copy.bios.aliceRole}</h4>
-          {copy.bios.alice.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <div className="bioProof">{copy.bios.aliceProof.map(([number, label]) => <span key={number}><b>{number}</b>{label}</span>)}</div>
-        </article>
       </div>
-    </section>
-
-    <section className="developers section">
-      <div className="shell developerHead"><div><p className="eyebrow">{copy.developer.eyebrow}</p><h2>{copy.developer.title}</h2></div><p>{copy.developer.copy}</p></div>
-      <div className="shell developerGrid">{developers.map((developer, index) => <div className={`devMark dev${index}`} key={developer}>{developer}</div>)}</div>
-      <p className="shell developerNote">{copy.developer.note}</p>
     </section>
 
     <section className="process section">
@@ -158,7 +146,7 @@ export function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     </section>
 
     <section className="about section" id="our-approach">
-      <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>{copy.about.global}</small></div></div>
+      <div className="portrait"><div><b>MD</b><small>{copy.about.global}</small></div></div>
       <div className="aboutCopy"><p className="eyebrow">{copy.about.eyebrow}</p><h2>{copy.about.title}</h2>{copy.about.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<a className="textLink" href="#contact">{copy.about.link} </a></div>
     </section>
 

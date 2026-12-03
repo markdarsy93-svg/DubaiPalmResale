@@ -136,7 +136,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
       <div className="shell">
         <div><p className="eyebrow light">Facts, interpretation, verification</p><h2>Source-led.<br /><em>Unit-specific.</em></h2></div>
         <div>
-          <p>Official destination and Frond F facts are referenced from Nakheel’s 20 August 2026 release and supplied developer material. Market commentary is Mark &amp; Alice’s advisory interpretation. Exact availability, price, area, schedule and transfer terms must be reconfirmed for the selected villa.</p>
+          <p>Official destination and Frond F facts are referenced from Nakheel’s 20 August 2026 release and supplied developer material. Market commentary is Mark Darsy’s advisory interpretation. Exact availability, price, area, schedule and transfer terms must be reconfirmed for the selected villa.</p>
           <small>Source: Nakheel official release · 20 August 2026</small>
           <small>*Launch figures are historical release references, not an offer or guarantee of present availability.</small>
         </div>
@@ -154,7 +154,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         <p className="eyebrow light">Private Palm Jebel Ali advisory</p>
         <h2>{guide.ctaTitle}</h2>
         <p>{guide.ctaCopy}</p>
-        <a className="button gold" href={whatsappHref(guide.whatsapp)}>Speak to Mark &amp; Alice </a>
+        <a className="button gold" href={whatsappHref(guide.whatsapp)}>Speak to Mark Darsy </a>
         <small>Private enquiry · No obligation · Live availability confirmed individually</small>
       </div>
     </section>

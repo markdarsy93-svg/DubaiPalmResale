@@ -54,13 +54,13 @@ export default function PropertyApp({ properties }: { properties: AppProperty[] 
     else if (saved.length >= 200) setMessage("Your shortlist is full. Remove a home before saving another.");
     else { persist([...saved, home.id]); setMessage(`${home.title} saved.`); }
   }
-  const shortlistEnquiry = `/contact?text=${encodeURIComponent(`Hello Mark & Alice, I would like a private comparison and viewing information for these homes:\n\n${shortlist.slice(0, 10).map(home => `${home.title} · ${home.community} · ${money(home)} (${collectionNames[home.collection]})\n${home.href}`).join("\n\n")}`)}`;
+  const shortlistEnquiry = `/contact?text=${encodeURIComponent(`Hello Mark, I would like a private comparison and viewing information for these homes:\n\n${shortlist.slice(0, 10).map(home => `${home.title} · ${home.community} · ${money(home)} (${collectionNames[home.collection]})\n${home.href}`).join("\n\n")}`)}`;
 
   return <main className="propertyApp">
-    <header className="appHeader appShell"><a className="appBrand" href="/" aria-label="Mark and Alice website"><b>M<span>&amp;</span>A</b><span>MARK &amp; ALICE</span></a><AppInstall /></header>
+    <header className="appHeader appShell"><a className="appBrand" href="/" aria-label="Mark Darsy website"><b>MD</b><span>MARK DARSY</span></a><AppInstall /></header>
     {offline && <div className="appConnection appShell" role="status">You’re offline. Showing the last loaded collection. Reconnect for current details and enquiries.</div>}
     <div className="appShell appContent">
-      <div className="appHeading"><div><p className="eyebrow">Your private collection</p><h1>{view === "saved" ? "Saved homes." : view === "concierge" ? "At your service." : "Find your address."}</h1></div><p>{view === "explore" ? collection === "rent" ? "Unfurnished residences · From AED 700,000 / year" : collection === "developer" ? "Developer collection · From AED 9 million" : "Luxury Dubai · From AED 15 million" : view === "saved" ? "A considered shortlist, kept on this device." : "A personal conversation with Mark & Alice."}</p></div>
+      <div className="appHeading"><div><p className="eyebrow">Your private collection</p><h1>{view === "saved" ? "Saved homes." : view === "concierge" ? "At your service." : "Find your address."}</h1></div><p>{view === "explore" ? collection === "rent" ? "Unfurnished residences · From AED 700,000 / year" : collection === "developer" ? "Developer collection · From AED 9 million" : "Luxury Dubai · From AED 15 million" : view === "saved" ? "A considered shortlist, kept on this device." : "A personal conversation with Mark Darsy."}</p></div>
 
       {view === "explore" && <>
         <div className="appCollections" role="group" aria-label="Property collection">{(Object.keys(collectionNames) as AppCollection[]).map(value => <button key={value} aria-pressed={collection === value} onClick={() => { setCollection(value); setFilters({ ...emptyAppFilters }); setLimit(12); }}>{collectionNames[value]}</button>)}</div>
@@ -99,7 +99,7 @@ export default function PropertyApp({ properties }: { properties: AppProperty[] 
       </>}
 
       {view === "concierge" && <section className="appConcierge"><p className="eyebrow">Private property advisory</p><h2>Let’s find<br/><em>your next address.</em></h2><p>Tell us about your preferred community, budget and timing. We will help you compare the details and discuss viewing arrangements.</p><a className="appPrimary" href={shortlist.length ? shortlistEnquiry : "/contact"}>{shortlist.length ? "Discuss your saved homes" : "Prepare your property brief"}</a><a className="appPhone" href="tel:+971585414999">+971 58 541 4999</a><p className="appFootnote">Review and send your request through our contact form, or speak directly on WhatsApp.</p><hr/><p className="appFootnote">Browse the collection from your home screen. Your saved homes stay on this device.</p></section>}
-      <footer className="appFooter"><a href="/">Visit the website</a><span>Mark &amp; Alice · Dubai</span></footer>
+      <footer className="appFooter"><a href="/">Visit the website</a><span>Mark Darsy · Dubai</span></footer>
     </div>
     <nav className="appTabBar" aria-label="App navigation"><button aria-current={view === "explore" ? "page" : undefined} onClick={() => navigate("explore")}>Explore</button><button aria-current={view === "saved" ? "page" : undefined} onClick={() => navigate("saved")}>Saved{loaded && saved.length > 0 ? ` (${saved.length})` : ""}</button><button aria-current={view === "concierge" ? "page" : undefined} onClick={() => navigate("concierge")}>Concierge</button></nav>
   </main>;

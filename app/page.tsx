@@ -3,13 +3,15 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { villaCommunityCount } from "./villa-community-data";
-import LuxuryHighlights from "./components/LuxuryHighlights";
 import LuxurySales from "./components/LuxurySales";
 import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
-import PropertyCinema from "./components/PropertyCinema";
 import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
+import NakheelMap3D from "./components/NakheelMap3D";
+import PalmExplorer from "./components/PalmExplorer";
+import PalmMasterplan from "./components/PalmMasterplan";
+import DldTransactions from "./components/DldTransactions";
 import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -17,19 +19,19 @@ const collections = [
   {
     label: "Waterfront icons",
     title: "Life at the water's edge",
-    places: "Palm Jumeirah · Palm Jebel Ali · Sur La Mer",
+    places: "Palm Jumeirah · Palm Jebel Ali",
     image: "waterfront",
   },
   {
-    label: "Private estates",
+    label: "Island & lake villas",
     title: "Space, privacy, permanence",
-    places: "Emirates Hills · Dubai Hills Estate · DAMAC Hills",
+    places: "Jumeirah Islands · Jumeirah Park",
     image: "estates",
   },
   {
-    label: "Future addresses",
-    title: "Enter before the city arrives",
-    places: "The Oasis · The Heights · Sobha Sanctuary",
+    label: "Family communities",
+    title: "Room to grow",
+    places: "Jebel Ali Village · Al Furjan · Tilal Al Furjan",
     image: "future",
   },
 ];
@@ -37,37 +39,26 @@ const collections = [
 type Community = {
   name: string;
   developer: string;
-  category: "Waterfront" | "Private estates" | "New communities" | "Investment";
+  category: "Waterfront" | "Island & lake" | "Family communities";
   description: string;
 };
 
 const communities: Community[] = [
   { name: "Palm Jumeirah", developer: "Nakheel", category: "Waterfront", description: "Iconic beachfront villas and rare residences on Dubai's most recognised island." },
-  { name: "Palm Jebel Ali", developer: "Nakheel", category: "Waterfront", description: "A new global waterfront destination with exceptional beachfront villa collections." },
-  { name: "Sur La Mer", developer: "Meraas", category: "Waterfront", description: "Mediterranean-inspired 3–5 bedroom townhouses on the Jumeirah 1 shoreline." },
-  { name: "Emirates Hills", developer: "Emaar", category: "Private estates", description: "Legacy golf-front mansions and individual plots in an established private enclave." },
-  { name: "Dubai Hills Estate", developer: "Emaar", category: "Private estates", description: "Family villas, parkland and championship golf in the green heart of Dubai." },
-  { name: "DAMAC Hills", developer: "DAMAC", category: "Private estates", description: "Golf-front villas and substantial private estates within an established green community." },
-  { name: "The Acres", developer: "Meraas", category: "New communities", description: "Nature-led standalone villas shaped around gardens, lakes and outdoor living." },
-  { name: "The Oasis", developer: "Emaar", category: "New communities", description: "Waterfront villas, branded residences and grand mansions surrounded by greenery." },
-  { name: "The Heights", developer: "Emaar", category: "New communities", description: "A country-club and wellness destination of villas and townhouses near Dubai South." },
-  { name: "Sobha Sanctuary", developer: "Sobha Realty", category: "New communities", description: "A wellness-led master community bringing villas, residences and nature together." },
-  { name: "Sobha Elwood", developer: "Sobha Realty", category: "New communities", description: "Forest-inspired 4–6 bedroom villas within a low-density green landscape." },
-  { name: "Expo Valley Villas", developer: "Expo City Dubai", category: "New communities", description: "Sustainable, connected villa living within Dubai's future-focused urban district." },
-  { name: "Binghatti Hills", developer: "Binghatti", category: "Investment", description: "A design-led residential landmark with resort-style amenities in Dubai Science Park." },
+  { name: "Palm Jebel Ali", developer: "Nakheel", category: "Waterfront", description: "Nakheel's new island, with Beach and Coral Collection villas on twelve fronds." },
+  { name: "Jumeirah Islands", developer: "Nakheel", category: "Island & lake", description: "Gated island clusters of villas around lakes, where lake position and upgrades drive value." },
+  { name: "Jumeirah Park", developer: "Nakheel", category: "Island & lake", description: "Large-plot family villas in gated clusters between Jumeirah Islands and JLT." },
+  { name: "Jebel Ali Village", developer: "Nakheel", category: "Family communities", description: "A redeveloped villa community off Sheikh Zayed Road, compared unit by unit." },
+  { name: "Al Furjan", developer: "Nakheel", category: "Family communities", description: "Family townhouses and villas in a mature community near the Metro." },
+  { name: "Tilal Al Furjan", developer: "Nakheel", category: "Family communities", description: "Newer villas next to Al Furjan, where plot and handover stage need direct comparison." },
 ];
 
-const categories = ["All", "Waterfront", "Private estates", "New communities", "Investment"] as const;
+const categories = ["All", "Waterfront", "Island & lake", "Family communities"] as const;
 
 const privateOpportunities = [
   ["01", "Off-market villas", "Owner-direct and discreet opportunities shared only with qualified buyers."],
   ["02", "Priority launch access", "Early registration, allocation support and first-look access to selected releases."],
   ["03", "Special opportunities", "Developer incentives, motivated resales and payment-plan advantages when available."],
-];
-
-const developers = [
-  "EMAAR", "NAKHEEL", "MERAAS", "WASL", "BINGHATTI", "DAMAC",
-  "SOBHA REALTY", "ELLINGTON", "SELECT GROUP", "ALDAR", "OMNIYAT", "DUBAI PROPERTIES",
 ];
 
 const process = [
@@ -86,21 +77,23 @@ export default function Home() {
 
   return <main className="luxuryHome">
     <CinematicHero />
-    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisors </a><span>Palm Jebel Ali · Dubai luxury villas</span></div>
+    <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisor </a><span>Nakheel villas · Palm Jebel Ali · Palm Jumeirah</span></div>
 
+    <PalmExplorer />
+    <PalmMasterplan />
     <PalmFocus />
-    <PropertyCinema />
-    <LuxuryHighlights />
+    <NakheelMap3D />
+    <DldTransactions />
     <LuxurySales compact />
     <WhyDubai />
 
     <section className="intro section shell" id="expertise">
       <div><p className="eyebrow">A more considered standard</p><h2>Not more property.<br /><em>Better property.</em></h2></div>
-      <div className="copy"><p>We advise buyers, investors and owners across Dubai&apos;s most desirable villa and waterfront communities.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark &amp; Alice </a></div>
+      <div className="copy"><p>We advise buyers, investors and owners in Nakheel&apos;s villa and waterfront communities, and nothing else.</p><p>Every option is filtered for its position, quality, value and fit—giving you clarity before you commit capital.</p><a className="textLink" href="#about">Meet Mark Darsy </a></div>
     </section>
 
     <section className="collections section" id="collections">
-      <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From established trophy addresses to the next generation of master communities.</p></header>
+      <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From the Palms to Nakheel&apos;s established family communities.</p></header>
       <div className="collectionGrid shell">{collections.map((item, index)=><article className={`collectionCard ${item.image} collection${index}`} key={item.label}>
         <div className="collectionTop"><span>0{index + 1}</span><p>{item.label}</p></div>
         <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`Explore ${item.label}`}>Explore</a></div>
@@ -116,8 +109,8 @@ export default function Home() {
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">
-        <div><p className="eyebrow light">The Dubai address book</p><h2>Where we<br /><em>specialise.</em></h2></div>
-        <p>A focused portfolio of iconic, established and emerging addresses. Select a collection, then request the strongest current opportunities.</p>
+        <div><p className="eyebrow light">The Nakheel address book</p><h2>Where we<br /><em>specialise.</em></h2></div>
+        <p>Nakheel communities only. Select a collection, then request the strongest current opportunities.</p>
       </div>
       <div className="categoryTabs shell" role="group" aria-label="Filter communities">
         {categories.map((category)=><button key={category} className={activeCategory === category ? "active" : ""} onClick={()=>setActiveCategory(category)} aria-pressed={activeCategory === category}>{category}</button>)}
@@ -127,21 +120,15 @@ export default function Home() {
           <div className="communityMeta"><span>{community.category}</span><small>{community.developer}</small></div>
           <h3>{community.name}</h3>
           <p>{community.description}</p>
-          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark & Alice, please send me the best current opportunities in ${community.name}.`)}`}>Request opportunities </a>
+          <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hello Mark, please send me the best current opportunities in ${community.name}.`)}`}>Request opportunities </a>
         </article>)}
       </div>
       <p className="availability shell">Project descriptions are for orientation only. Availability, pricing, specifications and incentives require confirmation at the time of enquiry.</p>
     </section>
 
     <section className="palmRelated section shell" aria-labelledby="villa-intelligence-title">
-      <header className="sectionHead"><div><p className="eyebrow">Dubai Villa Intelligence</p><h2 id="villa-intelligence-title">{villaCommunityCount} communities.<br /><em>Compared properly.</em></h2></div><p>Explore Dubai&apos;s villa market by corridor, community maturity, lifestyle and buyer fit before comparing individual homes.</p></header>
-      <div>
-        <Link href="/dubai-villa-communities#west-dubai"><span>Sheikh Zayed corridor</span><h3>Established western Dubai</h3></Link>
-        <Link href="/dubai-villa-communities#al-khail-mbr"><span>Al Khail &amp; MBR City</span><h3>The central growth corridor</h3></Link>
-        <Link href="/dubai-villa-communities#golf-dubailand"><span>Golf &amp; Dubailand</span><h3>Dubai&apos;s villa heartland</h3></Link>
-        <Link href="/dubai-villa-communities#dubai-south"><span>Dubai South</span><h3>The southern expansion</h3></Link>
-      </div>
-      <Link className="textLink" href="/dubai-villa-communities">Open the complete Dubai villa communities guide</Link>
+      <header className="sectionHead"><div><p className="eyebrow">Nakheel Villa Intelligence</p><h2 id="villa-intelligence-title">{villaCommunityCount} communities.<br /><em>Compared properly.</em></h2></div><p>Compare Nakheel&apos;s villa communities by maturity, lifestyle and buyer fit before comparing individual homes.</p></header>
+      <Link className="textLink" href="/dubai-villa-communities">Open the Nakheel villa communities guide</Link>
     </section>
 
     <section className="palmRelated section shell" aria-labelledby="palm-insights-title">
@@ -158,58 +145,42 @@ export default function Home() {
     <section className="privateList section" id="private-list">
       <div className="shell privateIntro">
         <div><p className="eyebrow light">Exclusive inventory &amp; special opportunities</p><h2>Private access.<br /><em>First look.</em></h2></div>
-        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, please send me today's private inventory and special opportunities.")}`}>Request today&apos;s private list </a></div>
+        <div><p>The strongest opportunity is not always the most advertised. We privately match qualified clients with selected inventory, informed resale positions and time-sensitive terms.</p><a className="button ghost" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark, please send me today's private inventory and special opportunities.")}`}>Request today&apos;s private list </a></div>
       </div>
       <div className="shell opportunityGrid">{privateOpportunities.map(([n,t,c])=><article key={n}><span>{n}</span><div><p>Shared on request</p><h3>{t}</h3><small>{c}</small></div><a href="#contact" aria-label={`Request ${t}`}>Enquire</a></article>)}</div>
     </section>
 
     <section className="advisorBios section" id="about" aria-labelledby="advisors-title">
       <header className="shell biosHeading">
-        <div><p className="eyebrow">Your private advisors</p><h2 id="advisors-title">Two perspectives.<br /><em>One standard.</em></h2></div>
-        <p>Individual expertise, shared judgment and one clear commitment to the client&apos;s interests.</p>
+        <div><p className="eyebrow">Your Nakheel specialist</p><h2 id="advisors-title">One specialist.<br /><em>One standard.</em></h2></div>
+        <p>Independent advice and one clear commitment to the client&apos;s interests. Mark Darsy, BRN 52456.</p>
       </header>
       <div className="shell bioGrid">
         <article className="bioCard">
-          <div className="bioIdentity"><span>01 · Mark&apos;s bio</span><b>MD</b></div>
+          <div className="bioIdentity"><span>Mark&apos;s bio</span><b>MD</b></div>
           <h3>Mark Darsy</h3>
-          <h4>Senior Property Consultant · Dubai Villa Specialist</h4>
-          <p>With more than eight years in Dubai real estate, Mark specialises in secondary and off-plan villa communities. He combines market evidence, developer relationships and hands-on negotiation experience to help buyers identify the right property and sellers position it correctly.</p>
+          <h4>Nakheel Specialist · BRN 52456</h4>
+          <p>With more than eight years in Dubai real estate, Mark specialises in Nakheel villa communities, resale and off-plan. He combines market evidence, developer relationships and hands-on negotiation experience to help buyers identify the right property and sellers position it correctly.</p>
           <p>His track record includes more than AED 200 million in Palm Jebel Ali sales, with transactions personally guided from valuation and negotiation through NOC, conveyancing and trustee-office transfer.</p>
           <Link className="textLink" href="/advisors/mark-darsy">View Mark&apos;s advisor profile</Link>
           <div className="bioProof"><span><b>8+ years</b>Dubai real estate</span><span><b>AED 200M+</b>Palm Jebel Ali sales</span><span><b>A–Z</b>Transaction guidance</span></div>
         </article>
-        <article className="bioCard">
-          <div className="bioIdentity"><span>02 · Alice&apos;s bio</span><b>AA</b></div>
-          <h3>Alice Al Raheb</h3>
-          <h4>Dubai Property Associate Director · Private Client Advisor</h4>
-          <p>With over 10 years of experience in Dubai&apos;s real estate market, Alice Al Raheb specialises in advising private clients, investors and homeowners across some of the city&apos;s most sought-after residential opportunities. She closes AED 1 billion in property transactions annually.</p>
-          <p>Her approach is personal, strategic and relationship-led. By understanding each client&apos;s lifestyle, investment objectives and long-term priorities, Alice provides carefully selected opportunities tailored to their individual goals.</p>
-          <p>With extensive knowledge of Dubai&apos;s luxury, off-plan and investment markets, Alice is known for making complex property decisions feel clear and considered. From the first conversation and property selection through negotiation, acquisition and completion, she provides a seamless, highly personalised service built on trust, market knowledge and long-term relationships.</p>
-          <Link className="textLink" href="/advisors/alice-al-raheb">View Alice&apos;s advisor profile</Link>
-          <div className="bioProof"><span><b>10+ years</b>Dubai real estate</span><span><b>AED 1B</b>Annual property transactions</span><span><b>A–Z</b>Acquisition guidance</span></div>
-        </article>
       </div>
     </section>
 
-    <p className="shell formNote">Transaction volumes and experience above are advisor-reported.</p>
-    <section className="developers section">
-      <div className="shell developerHead"><div><p className="eyebrow">Developer network</p><h2>Access across the<br />UAE&apos;s leading names.</h2></div><p>We compare the market across master developers and design-led brands, then select the opportunity that best fits your brief.</p></div>
-      <div className="shell developerGrid">{developers.map((developer,i)=><div className={`devMark dev${i}`} key={developer}>{developer}</div>)}</div>
-      <p className="shell developerNote">Developer names and trademarks remain the property of their respective owners. Inclusion does not imply an exclusive partnership.</p>
-    </section>
-
+    <p className="shell formNote">Transaction volume and experience above are advisor-reported.</p>
     <section className="process section">
       <header className="sectionHead shell"><div><p className="eyebrow">The private client process</p><h2>Clear from brief<br />to completion.</h2></div><p>A calm, evidence-led process designed to protect your time and your position.</p></header>
       <div className="processGrid shell">{process.map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div>
     </section>
 
     <section className="about section" id="our-approach">
-      <div className="portrait"><div><b>M<span>&amp;</span>A</b><small>Dubai · Advising globally</small></div></div>
-      <div className="aboutCopy"><p className="eyebrow">Mark &amp; Alice</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>Mark&apos;s specialist villa-market knowledge is matched by a simple commitment from both of us: filter the noise, protect the client&apos;s interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation </a></div>
+      <div className="portrait"><div><b>MD</b><small>Dubai · Nakheel Specialist</small></div></div>
+      <div className="aboutCopy"><p className="eyebrow">Mark Darsy</p><h2>Local knowledge.<br />Global perspective.</h2><p>Based in Dubai and connected internationally, we bring market experience, honest guidance and highly personal service to every relationship.</p><p>One focus, Nakheel villas, and one commitment: filter the noise, protect the client&apos;s interests and make every step feel clear.</p><a className="textLink" href="#contact">Begin a private conversation </a></div>
     </section>
 
     <section className="contact section" id="contact"><div className="contactGrid shell">
-      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Share your plans with Mark & Alice, or start a conversation directly on WhatsApp.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark & Alice, I would like a private property consultation.")}`}><span>Private consultation</span><b>+971 58 541 4999</b></a></div>
+      <div><p className="eyebrow light">Begin a private conversation</p><h2>Your Dubai story<br />starts here.</h2><p>Share your plans with Mark, or start a conversation directly on WhatsApp.</p><a className="directContact" href={`${WHATSAPP}?text=${encodeURIComponent("Hello Mark, I would like a private property consultation.")}`}><span>Private consultation</span><b>+971 58 541 4999</b></a></div>
       <EnquiryForm />
     </div></section>
 

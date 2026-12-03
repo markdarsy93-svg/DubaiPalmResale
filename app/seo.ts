@@ -3,7 +3,7 @@ import { languageAlternates, localeDetails, locales } from "./i18n";
 import { serviceConfigs, type ServiceSlug } from "./service-data";
 
 export const SITE_URL = "https://dubaipalmresale.com";
-export const SITE_NAME = "Mark & Alice";
+export const SITE_NAME = "Mark Darsy";
 
 export function createPageMetadata({
   title,
