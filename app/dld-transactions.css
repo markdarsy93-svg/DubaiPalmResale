@@ -1,0 +1,16 @@
+/* Recent DLD transactions */
+.dldTx{background:#f6f2ea;color:#10221b}
+.dldTxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.dldTxCard{background:#fff;border:1px solid #e4dccb;border-radius:12px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.dldTxType{margin:0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a7b5e}
+.dldTxCard h3{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
+.dldTxMedian{margin:0 0 12px;font-size:1.9rem;font-weight:600;color:#10221b;display:flex;flex-direction:column}
+.dldTxMedian span{font-size:.7rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#78817c}
+.dldTxCard dl{margin:0 0 16px;display:grid;gap:8px;border-top:1px solid #eee6d6;padding-top:14px}
+.dldTxCard dl div{display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.dldTxCard dt{color:#78817c}
+.dldTxCard dd{margin:0;font-weight:600;text-align:right}
+.dldTxCard .textLink{margin-top:auto;color:#8a6d3b}
+.dldTxNote{margin-top:28px;font-size:.75rem;line-height:1.7;color:#737b77}
+.dldTxNote a{color:inherit;text-decoration:underline}
+@media (max-width:760px){.dldTx .sectionHead{flex-direction:column;align-items:flex-start;gap:18px}.dldTxMedian{font-size:1.6rem}}

@@ -10,6 +10,7 @@ import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
 import NakheelMap3D from "./components/NakheelMap3D";
 import PalmIsland3D from "./components/PalmIsland3D";
+import DldTransactions from "./components/DldTransactions";
 import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -80,6 +81,7 @@ export default function Home() {
     <PalmIsland3D />
     <PalmFocus />
     <NakheelMap3D />
+    <DldTransactions />
     <LuxurySales compact />
     <WhyDubai />
 
