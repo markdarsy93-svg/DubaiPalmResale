@@ -68,3 +68,19 @@
   .pmpPanel{padding:18px}
   .pmpPanel h3{font-size:30px}
 }
+/* Frond plot plan drawn from the DLD unit register */
+.fupMap{position:relative;background:#0a2f3b;border:1px solid #ffffff1f;overflow:hidden}
+.fupMap svg{display:block;width:100%;height:auto}
+.fupLabel{font:600 20px Arial,sans-serif;letter-spacing:.22em;fill:#e8cf9f}
+.fupSub{font:600 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;fill:#ffffffb3}
+.fupPlot{cursor:pointer;transition:opacity .25s}
+.fupPlot rect{stroke:#0a2f3b;stroke-width:.8}
+.fupPlot:hover rect{stroke:#fff;stroke-width:1.6}
+.fupPlot.isActive rect{stroke:#fff;stroke-width:2.6;filter:drop-shadow(0 0 6px #e8cf9f)}
+.fupPlot:focus{outline:none}.fupPlot:focus-visible rect{stroke:#e8cf9f;stroke-width:2.4}
+.fupNum{font:700 8.5px Arial,sans-serif;pointer-events:none}
+.fupNum.coral{font-size:11px}
+.fupType{display:flex;align-items:center;gap:10px;width:100%;padding:3px 6px;margin:0 -6px;border:1px solid transparent;background:none;color:#fffd;font:13px Arial,sans-serif;text-align:left;cursor:pointer}
+.fupType:hover,.fupType.isOn{border-color:#e8cf9f;color:#e8cf9f}
+.fupType i{display:inline-block;width:12px;height:12px;border:1px solid #ffffff66;flex:none}
+@media(max-width:760px){.fupMap{overflow-x:auto}.fupMap svg{width:900px;max-width:none}}

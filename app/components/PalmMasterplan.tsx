@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import plan from "../data/pja-masterplan.json";
+import frondO from "../data/frond-o-units.json";
+import FrondUnitsPlan, { type FrondUnit } from "./FrondUnitsPlan";
 import { beachVillas, coralVillas, type FrondVilla } from "../frond-f-data";
 import { whatsappHref } from "../service-data";
 
@@ -129,10 +131,12 @@ export default function PalmMasterplan() {
         <nav className="pmpFronds" aria-label="Choose a frond">
           <button onClick={() => pickFrond(null)} aria-pressed={!frond}>All fronds</button>
           {fronds.map(f => <button key={f.frond} onClick={() => pickFrond(f.frond)} aria-pressed={frond === f.frond}>Frond {f.frond}</button>)}
+          <button onClick={() => pickFrond("O")} aria-pressed={frond === "O"}>Frond O</button>
         </nav>
       </header>
 
-      <div className="pmpGrid">
+      {frond === "O" && <FrondUnitsPlan frond="O" units={frondO.units as FrondUnit[]} source={frondO.source} />}
+      {frond !== "O" && <div className="pmpGrid">
         <div
           className={`pmpMap ${active ? "isZoomed" : ""}`}
           ref={box}
@@ -215,7 +219,7 @@ export default function PalmMasterplan() {
           {active && !chosen && <a className="button gold" href={whatsappHref(ask)}>Ask Mark about Frond {active.frond} <span>→</span></a>}
           <p className="pmpNote">Unit numbers and villa types are as shown on Nakheel's Villa Collection master plan. Prices, availability and exact plot sizes are confirmed by Mark at enquiry.</p>
         </aside>
-      </div>
+      </div>}
     </div>
 
     {plan2 && <div className="pmpBox" role="dialog" aria-modal="true" aria-label="Villa layout" onClick={() => setPlan2(null)}>
