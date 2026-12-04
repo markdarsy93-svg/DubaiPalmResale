@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function MarkDarsyPage() {
   const structuredData = { "@context": "https://schema.org", "@graph": [
-    { "@type": "ProfilePage", "@id": `${SITE_URL}/advisors/mark-darsy#profile`, url: `${SITE_URL}/advisors/mark-darsy`, name: "Mark Darsy · Dubai Villa Specialist", dateModified: "2026-10-06", mainEntity: { "@id": `${SITE_URL}/#mark-darsy` } },
+    { "@type": "ProfilePage", "@id": `${SITE_URL}/advisors/mark-darsy#profile`, url: `${SITE_URL}/advisors/mark-darsy`, name: "Mark Darsy · Dubai Villa Specialist", dateModified: "2026-10-06T09:00:00+04:00", mainEntity: { "@id": `${SITE_URL}/#mark-darsy` } },
     { "@type": "Person", "@id": `${SITE_URL}/#mark-darsy`, name: "Mark Darsy", url: `${SITE_URL}/advisors/mark-darsy`, jobTitle: "Senior Property Consultant · Dubai Villa Specialist", worksFor: { "@id": `${SITE_URL}/#organization` }, address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" }, sameAs: ["https://www.linkedin.com/in/markdarsy", "https://www.instagram.com/markdarsy_therealtor/"], knowsAbout: ["Dubai villa communities", "Palm Jebel Ali villas", "Dubai villa resales", "Dubai off-plan villas", "Property negotiation"] },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Mark Darsy", item: `${SITE_URL}/advisors/mark-darsy` }] }
   ] };
