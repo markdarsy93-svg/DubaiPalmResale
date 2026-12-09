@@ -37,6 +37,10 @@ export async function handleEnquiry(request: Request, env: EnquiryEnv) {
   }
   try {
     const db = enquiryDatabase(env);
+    await db.batch([
+      db.prepare("CREATE TABLE IF NOT EXISTS `enquiries` (`id` text PRIMARY KEY NOT NULL, `created_at` integer NOT NULL, `name` text NOT NULL, `phone` text NOT NULL, `intent` text NOT NULL, `community` text NOT NULL, `budget` text NOT NULL, `timing` text NOT NULL, `message` text NOT NULL, `source` text NOT NULL, `consent_at` integer NOT NULL, `client_hash` text NOT NULL, `notification_status` text DEFAULT 'not_configured' NOT NULL)"),
+      db.prepare("CREATE INDEX IF NOT EXISTS `idx_enquiries_client_created` ON `enquiries` (`client_hash`,`created_at`)"),
+    ]);
     const now = Date.now();
     const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${new Date(now).toISOString().slice(0, 10)}:${request.headers.get("cf-connecting-ip") || phone.replace(/\D/g, "")}`));
     const clientHash = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
