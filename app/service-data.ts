@@ -46,7 +46,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Own with confidence.",
     lede: "A private acquisition service for buyers who want fewer options, better evidence and a clear route from first brief to safe transfer.",
     cta: "Build my shortlist",
-    whatsapp: "Hello Mark & Alice, I would like to buy a property in Dubai and build a focused shortlist.",
+    whatsapp: "Hello Mark, I would like to buy a property in Dubai and build a focused shortlist.",
     introTitle: "The right property starts with the right questions.",
     introCopy: "We begin with how you want to live, what the asset must achieve and how long you intend to hold it. Only then do we compare ready homes, off-plan releases and discreet resale opportunities.",
     benefits: [
@@ -81,7 +81,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Move with confidence.",
     lede: "Confidential valuation, disciplined positioning and qualified-buyer management for owners who care about both price and certainty.",
     cta: "Request a valuation",
-    whatsapp: "Hello Mark & Alice, I am considering selling my Dubai property and would like a confidential valuation.",
+    whatsapp: "Hello Mark, I am considering selling my Dubai property and would like a confidential valuation.",
     introTitle: "A price is not a sales strategy.",
     introCopy: "Strong sales begin with the evidence behind the number, the reason a buyer should act and a clear plan for every stage of the campaign. We position the property to compete without sacrificing its value.",
     benefits: [
@@ -116,7 +116,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Not just the available one.",
     lede: "Focused rental representation for tenants seeking the right fit and owners seeking the right occupant, terms and tenancy process.",
     cta: "Discuss my rental",
-    whatsapp: "Hello Mark & Alice, I would like support with renting a property in Dubai.",
+    whatsapp: "Hello Mark, I would like support with renting a property in Dubai.",
     introTitle: "Good tenancies begin with the right match.",
     introCopy: "For tenants, we filter the market around lifestyle, commute, condition and real value. For owners, we position the property, manage access and focus on reliable applicants—not enquiry volume alone.",
     benefits: [
@@ -151,7 +151,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Move with confidence.",
     lede: "A coordinated route from early affordability questions to lender introduction, pre-approval, valuation and transaction timing.",
     cta: "Start the finance brief",
-    whatsapp: "Hello Mark & Alice, I would like help coordinating mortgage options for a Dubai property purchase.",
+    whatsapp: "Hello Mark, I would like help coordinating mortgage options for a Dubai property purchase.",
     introTitle: "Understand the finance before selecting the property.",
     introCopy: "We help organise the property and transaction side of the mortgage journey, then connect you with appropriate independent mortgage or banking specialists for regulated advice, eligibility and lender products.",
     benefits: [
@@ -176,7 +176,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
       ["03", "Secure pre-approval", "Lender reviews eligibility and confirms the applicable terms."],
       ["04", "Align the purchase", "Valuation, offer milestones and completion timing coordinated."],
     ],
-    notice: "Mark & Alice are not a bank, lender or mortgage provider and do not provide regulated mortgage advice. Financing is offered and approved solely by the relevant licensed provider, subject to its eligibility, valuation, rates, fees and final credit decision.",
+    notice: "Mark Darsy is not a bank, lender or mortgage provider and do not provide regulated mortgage advice. Financing is offered and approved solely by the relevant licensed provider, subject to its eligibility, valuation, rates, fees and final credit decision.",
   },
   "property-management": {
     slug: "property-management",
@@ -186,7 +186,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Simplify the ownership.",
     lede: "Practical owner representation across leasing, tenancy administration, property readiness and day-to-day coordination.",
     cta: "Discuss my property",
-    whatsapp: "Hello Mark & Alice, I would like to discuss property management for my Dubai property.",
+    whatsapp: "Hello Mark, I would like to discuss property management for my Dubai property.",
     introTitle: "Ownership should feel informed—not distant.",
     introCopy: "We act as an organised point of contact for the owner, bringing together leasing strategy, tenant communication, property condition and the third-party services needed to keep the asset ready and performing.",
     benefits: [
@@ -221,7 +221,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
     emphasis: "Before they become your problem.",
     lede: "Independent technical inspection coordination, clear snag reporting and structured developer follow-up before or after handover.",
     cta: "Arrange an inspection",
-    whatsapp: "Hello Mark & Alice, I would like to arrange snagging support for my Dubai property.",
+    whatsapp: "Hello Mark, I would like to arrange snagging support for my Dubai property.",
     introTitle: "Handover is a milestone—not the end of the inspection.",
     introCopy: "We coordinate the process with independent inspection specialists, help organise access and documentation, then keep the report, developer submission and de-snag follow-up moving toward a ready property.",
     benefits: [
@@ -246,7 +246,7 @@ export const serviceConfigs: Record<ServiceSlug, ServiceConfig> = {
       ["03", "Issue the report", "Receive and organise the technical findings for developer action."],
       ["04", "Verify readiness", "Coordinate de-snag review and the remaining handover steps."],
     ],
-    notice: "Mark & Alice coordinate the snagging journey but do not perform the technical inspection. Inspection findings, scope and liability remain with the appointed independent inspection provider.",
+    notice: "Mark Darsy coordinates the snagging journey but do not perform the technical inspection. Inspection findings, scope and liability remain with the appointed independent inspection provider.",
   },
 };
 

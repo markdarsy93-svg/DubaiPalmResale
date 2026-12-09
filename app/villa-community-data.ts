@@ -12,7 +12,7 @@ export type VillaCorridor = {
   }>;
 };
 
-export const villaCorridors: VillaCorridor[] = [
+const allCorridors: VillaCorridor[] = [
   {
     id: "west-dubai",
     eyebrow: "Sheikh Zayed Road and the coast",
@@ -21,14 +21,17 @@ export const villaCorridors: VillaCorridor[] = [
     communities: [
       { name: "Jumeirah Park", developer: "Nakheel", status: "Established", fit: "Family villas and central west-Dubai access", note: "Low-density villa districts positioned between Jumeirah Islands, JLT and the main road network." },
       { name: "Jumeirah Islands", developer: "Nakheel", status: "Established", fit: "Lakefront privacy and upgraded villas", note: "A gated collection of island clusters where lake position, plot relationship and renovation quality drive value." },
-      { name: "The Springs", developer: "Emaar", status: "Established", fit: "Townhouse living in Emirates Living", note: "A mature, landscaped community with smaller-format homes and strong access to schools and daily amenities." },
-      { name: "The Meadows", developer: "Emaar", status: "Established", fit: "Detached family villas", note: "Established streets, lakes and larger family homes within the wider Emirates Living master plan." },
-      { name: "The Lakes", developer: "Emaar", status: "Established", fit: "Central gated villa living", note: "A compact Emirates Living community valued for location, landscaping and access to golf and schools." },
-      { name: "Emirates Hills", developer: "Emaar", status: "Established", fit: "Custom mansions and golf frontage", note: "An individually designed, ultra-prime enclave where plot, architecture, condition and golf position must be assessed separately." },
       { name: "Palm Jumeirah", developer: "Nakheel", status: "Established", fit: "Ready beachfront villas", note: "A proven waterfront market with immediate lifestyle, deeper resale evidence and highly position-sensitive villas." },
+      { name: "Jebel Ali Village", developer: "Nakheel", status: "New generation", fit: "Family villas off Sheikh Zayed Road", note: "A redeveloped villa community where phase, villa type, plot and handover stage should be compared unit by unit." },
+      { name: "Al Furjan", developer: "Nakheel", status: "Established", fit: "Family townhouses and villas", note: "A mature community near the Metro where cluster, plot size and condition drive value." },
       { name: "Palm Jebel Ali", developer: "Nakheel", status: "New generation", fit: "New-build beachfront villas", note: "A developing waterfront destination where collection, frond, orientation, payment obligations and transfer terms are central." },
-      { name: "Sur La Mer", developer: "Meraas", status: "Established", fit: "Coastal townhouses near Jumeirah", note: "A limited Mediterranean-style waterfront collection with direct access to the Jumeirah coastline." },
-      { name: "Jumeirah Bay Island", developer: "Meraas", status: "Established", fit: "Ultra-prime island property", note: "A scarce island address associated with branded waterfront residences and a very limited villa market." },
+      { name: "Tilal Al Furjan", developer: "Nakheel", status: "Growing", fit: "Newer family villas", note: "Villas beside Al Furjan where plot size, phase and handover stage need direct comparison." },
+      { name: "Murooj Al Furjan", developer: "Nakheel", status: "Growing", fit: "Newer villas and townhouses", note: "A newer Nakheel neighbourhood within the Al Furjan area, compared by phase, layout and park position." },
+      { name: "Jumeirah Village Circle", developer: "Nakheel", status: "Established", fit: "Value villas and townhouses", note: "Nakheel-built villa and townhouse districts where district, plot and upgrades separate one home from the next." },
+      { name: "Jumeirah Village Triangle", developer: "Nakheel", status: "Established", fit: "Gated villa clusters", note: "Nakheel villa clusters with private gardens, compared by cluster, plot size and renovation." },
+      { name: "Veneto Villas", developer: "Nakheel", status: "Growing", fit: "Villas and townhouses near Jebel Ali", note: "A Nakheel villa and townhouse community in the Dubai Waterfront area, compared by type, plot and handover." },
+      { name: "Asora Bay", developer: "Meraas", status: "New generation", fit: "Island villas on Jumeirah Bay", note: "A small collection of villas on Jumeirah Bay Island, where plot, sea frontage and specification decide value." },
+      { name: "Sur La Mer", developer: "Meraas", status: "Growing", fit: "Beachside townhouses at La Mer", note: "Townhouses beside the La Mer beach, compared by row position, view and layout." },
     ],
   },
   {
@@ -37,16 +40,11 @@ export const villaCorridors: VillaCorridor[] = [
     title: "Central growth corridor",
     summary: "Communities linking Downtown Dubai, Meydan and Dubai Hills, ranging from mature family neighbourhoods to new low-density villa releases.",
     communities: [
-      { name: "Dubai Hills Estate", developer: "Emaar", status: "Growing", fit: "Central parks, schools and golf", note: "A large mixed-use community where subcommunity, plot, golf position and distance to amenities materially change the decision." },
-      { name: "District One", developer: "Meydan", status: "Growing", fit: "Central villas and lagoon living", note: "A low-density MBR City address combining large villas, landscaped space and proximity to Downtown Dubai." },
-      { name: "District One West", developer: "Meydan", status: "New generation", fit: "Newer villas in a gated setting", note: "A newer District One phase requiring comparison by plot, specification, construction stage and payment structure." },
-      { name: "Nad Al Sheba Gardens", developer: "Meraas", status: "New generation", fit: "Family villas near central Dubai", note: "A phased villa and townhouse community where release, product type and handover timing should be compared carefully." },
-      { name: "Sobha Hartland", developer: "Sobha Realty", status: "Growing", fit: "Central luxury and school access", note: "A mixed residential community with a limited villa component, close to Downtown and major education options." },
-      { name: "Sobha Hartland II", developer: "Sobha Realty", status: "New generation", fit: "Large new master plan", note: "A newer community where buyers should separate villa products from apartments and compare water, park and road positions." },
-      { name: "Opal Gardens", developer: "Meydan", status: "New generation", fit: "Gated MBR City villas", note: "A villa-led community in District 11 with contemporary products and a location tied to the wider MBR City growth story." },
-      { name: "Millennium Estates", developer: "G&Co", status: "Established", fit: "Large ready villas near Meydan", note: "A completed villa enclave where condition, plot, internal upgrades and road exposure shape resale value." },
-      { name: "The Fields", developer: "G&Co", status: "Growing", fit: "Townhouses and family living", note: "A District 11 community with multiple phases and product names that must be verified at unit level." },
-      { name: "Karl Lagerfeld Villas", developer: "Taraf", status: "New generation", fit: "Design-led branded villas", note: "A limited branded collection where specification, plot, delivery obligations and contractual inclusions require detailed review." },
+      { name: "Nad Al Sheba Gardens", developer: "Meraas", status: "New generation", fit: "Family villas and townhouses near Meydan", note: "A multi-phase Meraas community where phase, park position, plot and handover stage drive value." },
+      { name: "District One", developer: "Meydan", status: "Established", fit: "Large lagoon-side villas", note: "Contemporary villas beside the Crystal Lagoon, compared by lagoon frontage, plot and type." },
+      { name: "District One West", developer: "Meydan", status: "New generation", fit: "New villas in MBR City", note: "A newer District One release where phase, plot, payment plan and handover need direct comparison." },
+      { name: "Opal Gardens", developer: "Meydan", status: "New generation", fit: "Family villas and townhouses near Meydan", note: "A newer Meydan community, compared by phase, villa type, plot and handover." },
+      { name: "Nad Al Sheba Villas", developer: "Nakheel", status: "Growing", fit: "Family villas near Meydan", note: "Nakheel villas in Nad Al Sheba, close to Meydan and Al Khail Road, compared by villa type, plot and position." },
     ],
   },
   {
@@ -55,24 +53,24 @@ export const villaCorridors: VillaCorridor[] = [
     title: "Dubai's villa heartland",
     summary: "The broadest range of golf, park, lagoon and family communities, with both ready resales and major new master plans.",
     communities: [
-      { name: "Jumeirah Golf Estates", developer: "Jumeirah Golf Estates", status: "Growing", fit: "Golf villas and estate homes", note: "A multi-neighbourhood golf destination where course frontage, phase, service charges and build quality vary significantly." },
-      { name: "Victory Heights", developer: "Dubai Sports City", status: "Established", fit: "Mature golf community", note: "A settled villa community around the Els Club, with strong variation by village, golf position and renovation level." },
-      { name: "Tilal Al Ghaf", developer: "Majid Al Futtaim", status: "Growing", fit: "Lagoon-led luxury community", note: "A master plan spanning townhouses, villas and mansions; neighbourhood and lagoon relationship are essential comparisons." },
-      { name: "DAMAC Hills", developer: "DAMAC", status: "Established", fit: "Golf and family villas", note: "A large completed community where cluster, golf view, villa type and internal upgrades drive resale and rental performance." },
-      { name: "Arabian Ranches III", developer: "Emaar", status: "Growing", fit: "Newer family townhouses and villas", note: "A multi-cluster Emaar community with different delivery stages, plot relationships and amenity access." },
-      { name: "The Oasis", developer: "Emaar", status: "New generation", fit: "Waterfront villas and mansions", note: "A major low-density master plan where release, branded collection, water position and payment plan must be normalised." },
-      { name: "The Acres", developer: "Meraas", status: "New generation", fit: "Nature-led standalone villas", note: "A new villa community designed around gardens and water, with phases and product sizes requiring direct comparison." },
-      { name: "Athlon", developer: "Aldar", status: "New generation", fit: "Active family living", note: "A new Dubailand community positioned around movement, parks and connected neighbourhoods." },
-      { name: "Villanova", developer: "Dubai Properties", status: "Growing", fit: "Family townhouses and villas", note: "A phased community where cluster maturity, landscaping, plot and road position influence buyer preference." },
-      { name: "The Villa", developer: "Dubai Properties", status: "Established", fit: "Large plots and individual homes", note: "A mature Dubailand neighbourhood with meaningful variation in architecture, condition, location and renovation quality." },
-      { name: "Haven", developer: "Aldar", status: "New generation", fit: "Wellness-led family community", note: "A developing master plan where product type, phase, park relationship and handover schedule matter." },
-      { name: "Al Barari", developer: "Al Barari", status: "Established", fit: "Green ultra-prime estates", note: "A low-density, landscape-led community with distinct villa collections, custom homes and a broad range of condition and scale." },
-      { name: "Living Legends", developer: "Tanmiyat", status: "Established", fit: "Value-oriented golf living", note: "A completed golf community where villa condition, exact location and community upkeep should be reviewed closely." },
-      { name: "DAMAC Lagoons", developer: "DAMAC", status: "Growing", fit: "Lagoon-themed townhouses and villas", note: "A large themed development with multiple clusters, specifications and construction stages." },
-      { name: "DAMAC Islands", developer: "DAMAC", status: "New generation", fit: "Water-led new community", note: "A newer master plan that should be assessed by release, product, payment schedule and delivery evidence rather than theme alone." },
-      { name: "Town Square", developer: "Nshama", status: "Growing", fit: "Accessible family townhouses", note: "A large, increasingly mature community with townhouse clusters, central amenities and varied completion dates." },
-      { name: "Mira Oasis", developer: "Emaar", status: "Established", fit: "Established townhouse community", note: "A settled Reem community where type, plot and road relationship are key resale comparisons." },
-      { name: "DAMAC Hills 2", developer: "DAMAC", status: "Growing", fit: "Lower-entry villa and townhouse market", note: "A large outer-Dubai community where cluster maturity, access, amenities and total ownership cost need careful evaluation." },
+      { name: "The Acres", developer: "Meraas", status: "New generation", fit: "Family villas in Dubailand", note: "A Meraas villa community where phase, villa type, plot and handover stage drive value." },
+      { name: "The Acres Estates", developer: "Meraas", status: "New generation", fit: "Larger estate villas", note: "The larger-villa release at The Acres, compared collection by collection and plot by plot." },
+      { name: "Cherrywoods", developer: "Meraas", status: "Growing", fit: "Townhouses on Al Qudra Road", note: "Meraas townhouses, compared by row position, layout and condition." },
+      { name: "Villanova", developer: "Dubai Properties", status: "Growing", fit: "Family villas and townhouses in Dubailand", note: "Several sub-communities including La Tilia, where sub-community, plot and handover year decide value." },
+      { name: "Serena", developer: "Dubai Properties", status: "Growing", fit: "Value townhouses and villas", note: "Dubai Properties homes in Dubailand, compared by cluster, type and condition." },
+      { name: "Mudon", developer: "Dubai Properties", status: "Established", fit: "Family villas and townhouses", note: "A mature Dubai Properties community, compared by phase, plot and park position." },
+      { name: "The Villa", developer: "Dubai Properties", status: "Established", fit: "Large-plot family villas", note: "Spanish-style villas on generous plots, where plot, cluster and upgrades decide value." },
+    ],
+  },
+  {
+    id: "islands-east",
+    eyebrow: "Dubai Islands and the east",
+    title: "Deira coast and eastern Dubai",
+    summary: "Nakheel's newer island villas off the Deira coast and established townhouse neighbourhoods on the eastern side of the city.",
+    communities: [
+      { name: "Bay Villas Dubai Islands", developer: "Nakheel", status: "New generation", fit: "Island villas and townhouses", note: "Waterfront homes on Dubai Islands where phase, view, payment plan and handover date are central." },
+      { name: "Shorooq Mirdif", developer: "Dubai Properties", status: "Established", fit: "Family villas in Mirdif", note: "Established Dubai Properties villas, compared by type, plot and condition." },
+      { name: "Warsan Village", developer: "Nakheel", status: "Established", fit: "Value townhouses", note: "Nakheel townhouses near International City, compared by row position, plot and condition." },
     ],
   },
   {
@@ -81,14 +79,11 @@ export const villaCorridors: VillaCorridor[] = [
     title: "The southern expansion",
     summary: "Villa and townhouse communities positioned around Expo City, Emaar South and the long-term Al Maktoum International Airport growth corridor.",
     communities: [
-      { name: "Emaar South", developer: "Emaar", status: "Growing", fit: "Golf, townhouses and airport corridor", note: "A multi-neighbourhood community where golf position, phase, handover and access to the wider district vary." },
-      { name: "The Heights Country Club & Wellness", developer: "Emaar", status: "New generation", fit: "Wellness-led villas and townhouses", note: "A new Emaar master plan near Dubai South, requiring release-by-release comparison of product and payment terms." },
-      { name: "Expo Valley", developer: "Expo City Dubai", status: "Growing", fit: "Sustainable connected villas", note: "A villa and townhouse neighbourhood within Expo City, linked to a walkable and future-focused urban district." },
-      { name: "South Bay", developer: "Dubai South Properties", status: "Growing", fit: "Lagoon villas and mansions", note: "A residential-district community with townhouses, villas, waterfront mansions and a planned lagoon environment." },
-      { name: "The Pulse Beachfront", developer: "Dubai South Properties", status: "Growing", fit: "Completed and maturing family homes", note: "A gated residential community with townhouses and villas in Dubai South's Residential District." },
-      { name: "Hayat", developer: "Dubai South Properties", status: "New generation", fit: "New villa and townhouse master plan", note: "A large new community planned with townhouses, semi-detached and standalone villas, requiring phase-level verification." },
     ],
   },
 ];
+
+
+export const villaCorridors: VillaCorridor[] = allCorridors.filter(corridor => corridor.communities.length > 0);
 
 export const villaCommunityCount = villaCorridors.reduce((total, corridor) => total + corridor.communities.length, 0);

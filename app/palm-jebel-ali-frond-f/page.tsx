@@ -208,7 +208,7 @@ export default function FrondFLaunchPage() {
         <p>Request the live availability, exact plots and a direct comparison of the strongest Beach and Coral positions.</p>
         <div>
           <a className="button frondButton" href={enquiry}>Request current availability </a>
-          <Link className="button ghost" href="/">Return to Mark &amp; Alice </Link>
+          <Link className="button ghost" href="/">Return to Mark Darsy </Link>
         </div>
         <small>Plans, prices, availability, views, areas and specifications are indicative and may change. Images are illustrative. Pools, landscaping and certain features may not be included. The signed sale and purchase agreement and official developer documentation govern the transaction.</small>
       </div>

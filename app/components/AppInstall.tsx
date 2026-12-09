@@ -34,10 +34,10 @@ export default function AppInstall() {
   return <>
     {installed ? <span className="appInstalled">On your device</span> : <button className="appInstallButton" onClick={install} disabled={pending}>{pending ? "Opening…" : "Add to home screen"}</button>}
     <dialog className="appInstallDialog" ref={dialog} aria-labelledby="install-title" onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-      <div><header><p className="eyebrow">Mark &amp; Alice</p><button onClick={() => dialog.current?.close()}>Close</button></header>
+      <div><header><p className="eyebrow">Mark Darsy</p><button onClick={() => dialog.current?.close()}>Close</button></header>
         <img src="/app-icons/icon-192.png" alt="" width="72" height="72" />
         <h2 id="install-title">Your collection.<br/><em>One touch away.</em></h2>
-        {ios ? <ol><li>Open this page in Safari.</li><li>Open the Share menu and choose <strong>Add to Home Screen</strong>.</li><li>Enable <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol> : <ol><li>Open this page in Chrome, Edge or Safari.</li><li>In the browser menu, choose <strong>Install app</strong>, <strong>Add to Home Screen</strong> or <strong>Add to Dock</strong>, where available.</li><li>Confirm to keep Mark &amp; Alice on your device.</li></ol>}
+        {ios ? <ol><li>Open this page in Safari.</li><li>Open the Share menu and choose <strong>Add to Home Screen</strong>.</li><li>Enable <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol> : <ol><li>Open this page in Chrome, Edge or Safari.</li><li>In the browser menu, choose <strong>Install app</strong>, <strong>Add to Home Screen</strong> or <strong>Add to Dock</strong>, where available.</li><li>Confirm to keep Mark Darsy on your device.</li></ol>}
         <p>Installation options depend on your browser. You can also continue using the collection here.</p>
       </div>
     </dialog>
