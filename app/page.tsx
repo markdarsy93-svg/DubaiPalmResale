@@ -48,11 +48,32 @@ type Community = {
 const communities: Community[] = [
   { name: "Palm Jumeirah", developer: "Nakheel", category: "Waterfront", description: "Iconic beachfront villas and rare residences on Dubai's most recognised island." },
   { name: "Palm Jebel Ali", developer: "Nakheel", category: "Waterfront", description: "Nakheel's new island, with Beach and Coral Collection villas on twelve fronds." },
+  { name: "Bay Villas Dubai Islands", developer: "Nakheel", category: "Waterfront", description: "Nakheel's newer island villas and townhouses off the Deira coast." },
   { name: "Jumeirah Islands", developer: "Nakheel", category: "Island & lake", description: "Gated island clusters of villas around lakes, where lake position and upgrades drive value." },
   { name: "Jumeirah Park", developer: "Nakheel", category: "Island & lake", description: "Large-plot family villas in gated clusters between Jumeirah Islands and JLT." },
   { name: "Jebel Ali Village", developer: "Nakheel", category: "Family communities", description: "A redeveloped villa community off Sheikh Zayed Road, compared unit by unit." },
   { name: "Al Furjan", developer: "Nakheel", category: "Family communities", description: "Family townhouses and villas in a mature community near the Metro." },
   { name: "Tilal Al Furjan", developer: "Nakheel", category: "Family communities", description: "Newer villas next to Al Furjan, where plot and handover stage need direct comparison." },
+  { name: "Murooj Al Furjan", developer: "Nakheel", category: "Family communities", description: "A newer Nakheel neighbourhood within the Al Furjan area, with villas and townhouses." },
+  { name: "Jumeirah Village Circle", developer: "Nakheel", category: "Family communities", description: "Nakheel-built villa and townhouse districts where district, plot and upgrades drive value." },
+  { name: "Jumeirah Village Triangle", developer: "Nakheel", category: "Family communities", description: "Gated Nakheel villa clusters with private gardens, compared by cluster and plot." },
+  { name: "Veneto Villas", developer: "Nakheel", category: "Family communities", description: "Nakheel villas and townhouses in the Dubai Waterfront area near Jebel Ali." },
+  { name: "Nad Al Sheba Villas", developer: "Nakheel", category: "Family communities", description: "Nakheel family villas in Nad Al Sheba, close to Meydan and Al Khail Road." },
+  { name: "Warsan Village", developer: "Nakheel", category: "Family communities", description: "Nakheel townhouses near International City, compared by row position and condition." },
+  { name: "Asora Bay", developer: "Meraas", category: "Waterfront", description: "Meraas villas on Jumeirah Bay Island." },
+  { name: "Sur La Mer", developer: "Meraas", category: "Waterfront", description: "Meraas townhouses beside the La Mer beach." },
+  { name: "Nad Al Sheba Gardens", developer: "Meraas", category: "Family communities", description: "Meraas family villas and townhouses near Meydan, in several phases." },
+  { name: "The Acres", developer: "Meraas", category: "Family communities", description: "Meraas family villas in Dubailand." },
+  { name: "The Acres Estates", developer: "Meraas", category: "Family communities", description: "The larger estate villas at The Acres." },
+  { name: "Cherrywoods", developer: "Meraas", category: "Family communities", description: "Meraas townhouses on Al Qudra Road." },
+  { name: "Villanova", developer: "Dubai Properties", category: "Family communities", description: "Dubai Properties villas and townhouses in Dubailand, including La Tilia." },
+  { name: "Serena", developer: "Dubai Properties", category: "Family communities", description: "Dubai Properties townhouses and villas in Dubailand." },
+  { name: "Mudon", developer: "Dubai Properties", category: "Family communities", description: "A mature Dubai Properties family community." },
+  { name: "The Villa", developer: "Dubai Properties", category: "Family communities", description: "Large-plot Dubai Properties villas in Dubailand." },
+  { name: "Shorooq Mirdif", developer: "Dubai Properties", category: "Family communities", description: "Established Dubai Properties villas in Mirdif." },
+  { name: "District One", developer: "Meydan", category: "Island & lake", description: "Large villas beside the Crystal Lagoon in MBR City." },
+  { name: "District One West", developer: "Meydan", category: "Island & lake", description: "The newer District One villa release in MBR City." },
+  { name: "Opal Gardens", developer: "Meydan", category: "Family communities", description: "Newer Meydan villas and townhouses near Meydan." },
 ];
 
 const categories = ["All", "Waterfront", "Island & lake", "Family communities"] as const;
@@ -105,6 +126,7 @@ export default function Home() {
 
     <section className="lifeStrip section" aria-labelledby="life-title">
       <header className="sectionHead shell"><div><p className="eyebrow">Palm Jebel Ali · Beach &amp; Coral Collection</p><h2 id="life-title">Life at the<br /><em>water&apos;s edge.</em></h2></div><p>Pools, terraces and sunsets on Nakheel&apos;s new island. Official developer film, silent.</p></header>
+      <figure className="lifeDay shell"><SectionLoop name="loop-villa-24h" label="A Palm Jebel Ali Beach Collection villa from sunrise to night, 24 hours in ten seconds" /><figcaption>24 hours on the beach · sunrise to night</figcaption></figure>
       <div className="lifeGrid shell">
         <figure><SectionLoop name="loop-beach-pool" label="Beach Collection villa pool and garden from above" /><figcaption>Beach Collection · pool garden</figcaption></figure>
         <figure><SectionLoop name="loop-coral-pool" label="Coral Collection villa pool at sunset" /><figcaption>Coral Collection · sunset pool</figcaption></figure>
@@ -123,8 +145,8 @@ export default function Home() {
 
     <section className="addressBook section" id="addresses">
       <div className="addressIntro shell">
-        <div><p className="eyebrow light">The Nakheel address book</p><h2>Where we<br /><em>specialise.</em></h2></div>
-        <p>Nakheel communities only. Select a collection, then request the strongest current opportunities.</p>
+        <div><p className="eyebrow light">The villa address book</p><h2>Where we<br /><em>specialise.</em></h2></div>
+        <p>Villa and townhouse communities by Nakheel, Meraas and Dubai Properties, plus Meydan&apos;s District One and Opal Gardens. Select a collection, then request the strongest current opportunities.</p>
       </div>
       <div className="categoryTabs shell" role="group" aria-label="Filter communities">
         {categories.map((category)=><button key={category} className={activeCategory === category ? "active" : ""} onClick={()=>setActiveCategory(category)} aria-pressed={activeCategory === category}>{category}</button>)}

@@ -10,9 +10,30 @@ export const communitiesBase: Array<{ name: string; developer: string; category:
   { name:"Jebel Ali Village", developer:"Nakheel", category:"new" },
   { name:"Al Furjan", developer:"Nakheel", category:"new" },
   { name:"Tilal Al Furjan", developer:"Nakheel", category:"new" },
+  { name:"Murooj Al Furjan", developer:"Nakheel", category:"new" },
+  { name:"Jumeirah Village Circle", developer:"Nakheel", category:"new" },
+  { name:"Jumeirah Village Triangle", developer:"Nakheel", category:"private" },
+  { name:"Veneto Villas", developer:"Nakheel", category:"new" },
+  { name:"Nad Al Sheba Villas", developer:"Nakheel", category:"new" },
+  { name:"Warsan Village", developer:"Nakheel", category:"new" },
+  { name:"Bay Villas Dubai Islands", developer:"Nakheel", category:"waterfront" },
+  { name:"Asora Bay", developer:"Meraas", category:"waterfront" },
+  { name:"Sur La Mer", developer:"Meraas", category:"waterfront" },
+  { name:"Nad Al Sheba Gardens", developer:"Meraas", category:"new" },
+  { name:"The Acres", developer:"Meraas", category:"new" },
+  { name:"The Acres Estates", developer:"Meraas", category:"new" },
+  { name:"Cherrywoods", developer:"Meraas", category:"new" },
+  { name:"Villanova", developer:"Dubai Properties", category:"new" },
+  { name:"Serena", developer:"Dubai Properties", category:"new" },
+  { name:"Mudon", developer:"Dubai Properties", category:"new" },
+  { name:"The Villa", developer:"Dubai Properties", category:"new" },
+  { name:"Shorooq Mirdif", developer:"Dubai Properties", category:"new" },
+  { name:"District One", developer:"Meydan", category:"private" },
+  { name:"District One West", developer:"Meydan", category:"private" },
+  { name:"Opal Gardens", developer:"Meydan", category:"new" },
 ];
 
-export const developers = ["NAKHEEL"];
+export const developers = ["NAKHEEL", "MERAAS", "DUBAI PROPERTIES", "MEYDAN"];
 
 export type HomeCopy = {
   hero: { eyebrow:string; title:string; emphasis:string; lede:string; explore:string; privateList:string; whatsapp:string; rails:Array<[string,string]>; marquee:string[] };
