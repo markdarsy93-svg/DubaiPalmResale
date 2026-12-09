@@ -9,6 +9,7 @@ import CinematicHero from "./components/CinematicHero";
 import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
 import NakheelMap3D from "./components/NakheelMap3D";
+import BrandFilm from "./components/BrandFilm";
 import PalmExplorer from "./components/PalmExplorer";
 import PalmMasterplan from "./components/PalmMasterplan";
 import DldTransactions from "./components/DldTransactions";
@@ -101,6 +102,7 @@ export default function Home() {
   return <main className="luxuryHome">
     <CinematicHero />
     <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisor </a><span>Nakheel villas · Palm Jebel Ali · Palm Jumeirah</span></div>
+    <BrandFilm />
 
     <PalmExplorer />
     <PalmMasterplan />
@@ -126,7 +128,7 @@ export default function Home() {
 
     <section className="lifeStrip section" aria-labelledby="life-title">
       <header className="sectionHead shell"><div><p className="eyebrow">Palm Jebel Ali · Beach &amp; Coral Collection</p><h2 id="life-title">Life at the<br /><em>water&apos;s edge.</em></h2></div><p>Pools, terraces and sunsets on Nakheel&apos;s new island. Official developer film, silent.</p></header>
-      <figure className="lifeDay shell"><SectionLoop name="loop-villa-24h" label="A Palm Jebel Ali Beach Collection villa from sunrise to night, 24 hours in ten seconds" /><figcaption>24 hours on the beach · sunrise to night</figcaption></figure>
+      <figure className="lifeDay shell"><SectionLoop name="loop-real-villa-24h" label="A real Palm Jebel Ali beach villa from sunrise to night, 24 hours in twelve seconds" /><figcaption>A real Palm Jebel Ali villa · 24 hours, sunrise to night</figcaption></figure>
       <div className="lifeGrid shell">
         <figure><SectionLoop name="loop-beach-pool" label="Beach Collection villa pool and garden from above" /><figcaption>Beach Collection · pool garden</figcaption></figure>
         <figure><SectionLoop name="loop-coral-pool" label="Coral Collection villa pool at sunset" /><figcaption>Coral Collection · sunset pool</figcaption></figure>
