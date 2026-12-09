@@ -12,6 +12,8 @@ import NakheelMap3D from "./components/NakheelMap3D";
 import PalmExplorer from "./components/PalmExplorer";
 import PalmMasterplan from "./components/PalmMasterplan";
 import DldTransactions from "./components/DldTransactions";
+import SectionLoop from "./components/SectionLoop";
+import ScrollReveal from "./components/ScrollReveal";
 import { SiteFooter } from "./components/SiteChrome";
 import { serviceNav, WHATSAPP } from "./service-data";
 
@@ -95,9 +97,21 @@ export default function Home() {
     <section className="collections section" id="collections">
       <header className="sectionHead shell"><div><p className="eyebrow">Signature collections</p><h2>Three ways to<br />live exceptionally.</h2></div><p>From the Palms to Nakheel&apos;s established family communities.</p></header>
       <div className="collectionGrid shell">{collections.map((item, index)=><article className={`collectionCard ${item.image} collection${index}`} key={item.label}>
+        {index === 0 && <SectionLoop className="cardLoop" name="loop-coral-villa" />}
         <div className="collectionTop"><span>0{index + 1}</span><p>{item.label}</p></div>
         <div className="collectionBottom"><h3>{item.title}</h3><small>{item.places}</small><a href="#addresses" aria-label={`Explore ${item.label}`}>Explore</a></div>
       </article>)}</div>
+    </section>
+
+    <section className="lifeStrip section" aria-labelledby="life-title">
+      <header className="sectionHead shell"><div><p className="eyebrow">Palm Jebel Ali · Beach &amp; Coral Collection</p><h2 id="life-title">Life at the<br /><em>water&apos;s edge.</em></h2></div><p>Pools, terraces and sunsets on Nakheel&apos;s new island. Official developer film, silent.</p></header>
+      <div className="lifeGrid shell">
+        <figure><SectionLoop name="loop-beach-pool" label="Beach Collection villa pool and garden from above" /><figcaption>Beach Collection · pool garden</figcaption></figure>
+        <figure><SectionLoop name="loop-coral-pool" label="Coral Collection villa pool at sunset" /><figcaption>Coral Collection · sunset pool</figcaption></figure>
+        <figure><SectionLoop name="loop-beach-terrace" label="Sunken lounge terrace opening onto the beach" /><figcaption>Beach Collection · beach terrace</figcaption></figure>
+        <figure><SectionLoop name="loop-coral-firepit" label="Fire-pit terrace beside the water at dusk" /><figcaption>Coral Collection · fire-pit terrace</figcaption></figure>
+      </div>
+      <p className="shell lifeNote"><Link className="textLink" href="/palm-jebel-ali-beach-collection">Beach Collection resale</Link> <Link className="textLink" href="/palm-jebel-ali-coral-collection">Coral Collection resale</Link></p>
     </section>
 
     <section className="serviceHub section" aria-labelledby="services-title">
@@ -169,7 +183,8 @@ export default function Home() {
     </section>
 
     <p className="shell formNote">Transaction volume and experience above are advisor-reported.</p>
-    <section className="process section">
+    <section className="process section loopBg">
+      <SectionLoop className="bgv" name="loop-coral-living" />
       <header className="sectionHead shell"><div><p className="eyebrow">The private client process</p><h2>Clear from brief<br />to completion.</h2></div><p>A calm, evidence-led process designed to protect your time and your position.</p></header>
       <div className="processGrid shell">{process.map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div>
     </section>
@@ -185,6 +200,7 @@ export default function Home() {
     </div></section>
 
     <SiteFooter />
+    <ScrollReveal />
 
   </main>;
 }
