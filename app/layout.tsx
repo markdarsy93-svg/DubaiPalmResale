@@ -15,6 +15,7 @@ import "./audit-polish.css";
 import "./section-loops.css";
 import "./villa-intelligence.css";
 import "./nakheel-map.css";
+import "./name-reveal.css";
 import "./palm-island-3d.css";
 import "./palm-explorer.css";
 import "./palm-masterplan.css";

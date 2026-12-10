@@ -10,6 +10,8 @@ import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
 import NakheelMap3D from "./components/NakheelMap3D";
 import BrandFilm from "./components/BrandFilm";
+import CommunityCards from "./components/CommunityCards";
+import StockBento from "./components/StockBento";
 import PalmExplorer from "./components/PalmExplorer";
 import PalmMasterplan from "./components/PalmMasterplan";
 import DldTransactions from "./components/DldTransactions";
@@ -102,7 +104,9 @@ export default function Home() {
   return <main className="luxuryHome">
     <CinematicHero />
     <div className="advisoryStrip shell"><p>Private property. Personal perspective.</p><a href="#about">Meet your advisor </a><span>Nakheel villas · Palm Jebel Ali · Palm Jumeirah</span></div>
+    <CommunityCards />
     <BrandFilm />
+    <StockBento />
 
     <PalmExplorer />
     <PalmMasterplan />
