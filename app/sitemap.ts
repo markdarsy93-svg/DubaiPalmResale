@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, localizedPath } from "./i18n";
-import { palmGuideSlugs } from "./palm-jebel-ali-guide-data";
+import { palmGuideSlugs, pjaHubTwins } from "./palm-jebel-ali-guide-data";
 import { serviceConfigs, type ServiceSlug } from "./service-data";
 import { SITE_URL } from "./seo";
 import { collectionUnits } from "./inventory-data";
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/advisors/mark-darsy", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/new-launches", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/palm-jebel-ali-frond-f", changeFrequency: "daily" as const, priority: 1 },
-    ...palmGuideSlugs.map((slug) => ({
+    ...palmGuideSlugs.filter(slug => !pjaHubTwins[slug]).map((slug) => ({
       path: `/${slug}`,
       changeFrequency: slug === "palm-jebel-ali-market-report-2026" ? "weekly" as const : "monthly" as const,
       priority: slug === "palm-jebel-ali-villas-for-sale" ? 1 : 0.9,
