@@ -1,4 +1,5 @@
 import data from "./data/luxury-sales.json";
+import { whatsappHref } from "./service-data";
 import { isListedSalePrice, selectLuxuryListings, priorityCommunities, type SaleFilters } from "./listing-curation";
 export { priorityCommunities, type SaleFilters } from "./listing-curation";
 
@@ -12,6 +13,7 @@ export const luxurySales=(data as LuxurySale[]).filter(home=>isListedSalePrice(h
 export const saleCommunities=[...priorityCommunities,...[...new Set(luxurySales.map(home=>home.community))].filter(c=>!priorityCommunities.includes(c)).sort()];
 export const salePrice=(value:number)=>`AED ${(value / 1_000_000).toLocaleString("en-US", { maximumFractionDigits: 2 })}M`;
 export const saleEnquiry=(home:LuxurySale)=>`/contact?text=${encodeURIComponent(`Hello Mark, I am interested in ${home.title}, ${home.community}, advertised at ${salePrice(home.price)}. Please confirm current availability, the asking price, photographs, layout, payment terms and viewing arrangements.`)}`;
+export const saleWhatsapp=(home:LuxurySale)=>whatsappHref(`Hi Mark, please send me details on ${home.title}, ${home.community}, ${salePrice(home.price)}.`);
 export function selectLuxurySales(filters:SaleFilters){
   return selectLuxuryListings(luxurySales,filters);
 }
