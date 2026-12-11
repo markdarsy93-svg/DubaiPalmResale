@@ -230,6 +230,17 @@ export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
   },
 };
 
+/* Palm Jebel Ali hub = palmjebelali-resale.com (older, indexed). Guides that have a twin there
+   point Google to it, so the two sites stop competing for the same searches. */
+export const pjaHubTwins: Partial<Record<PalmGuideSlug, string>> = {
+  "palm-jebel-ali-resale": "https://palmjebelali-resale.com/palm-jebel-ali-resale-guide/",
+  "palm-jebel-ali-villa-prices": "https://palmjebelali-resale.com/palm-jebel-ali-villa-prices/",
+  "palm-jebel-ali-beach-collection": "https://palmjebelali-resale.com/beach-collection-resale/",
+  "palm-jebel-ali-coral-collection": "https://palmjebelali-resale.com/coral-collection-resale/",
+  "palm-jebel-ali-vs-palm-jumeirah": "https://palmjebelali-resale.com/palm-jebel-ali-vs-palm-jumeirah/",
+  "sell-palm-jebel-ali-villa": "https://palmjebelali-resale.com/sell-your-palm-jebel-ali-villa/",
+};
+
 export function palmGuideMetadata(guide: PalmGuide): Metadata {
   const path = `/${guide.slug}`;
   const pageTitle = `${guide.title} ${guide.emphasis}`.replace(/\.$/, "");
@@ -237,7 +248,7 @@ export function palmGuideMetadata(guide: PalmGuide): Metadata {
     title: pageTitle,
     description: guide.description,
     keywords: guide.keywords,
-    alternates: { canonical: path },
+    alternates: { canonical: pjaHubTwins[guide.slug] ?? path },
     openGraph: {
       title: `${pageTitle} | ${SITE_NAME}`,
       description: guide.description,
