@@ -3,6 +3,7 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { handleEnquiry } from "./enquiries";
 import { exchangeRates } from "./exchange-rates";
+import { withSecurityHeaders } from "./security-headers";
 
 interface Env {
   ASSETS: Fetcher;
@@ -29,6 +30,11 @@ interface ExecutionContext {
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    return withSecurityHeaders(await route(request, env, ctx));
+  },
+};
+
+async function route(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/enquiries") return handleEnquiry(request, env);
@@ -49,7 +55,6 @@ const worker = {
     }
 
     return handler.fetch(request, env, ctx);
-  },
-};
+}
 
 export default worker;
