@@ -12,7 +12,9 @@ export type PalmGuideSlug =
   | "palm-jebel-ali-coral-collection"
   | "palm-jebel-ali-vs-palm-jumeirah"
   | "sell-palm-jebel-ali-villa"
-  | "palm-jebel-ali-market-report-2026";
+  | "palm-jebel-ali-market-report-2026"
+  | "palm-central-private-residences"
+  | "palm-springs-nakheel";
 
 export type PalmGuide = {
   slug: PalmGuideSlug;
@@ -33,6 +35,14 @@ export type PalmGuide = {
   ctaCopy: string;
   whatsapp: string;
   article?: boolean;
+  /** Optional overrides for guides that are not about the Frond F villas. */
+  heroImage?: string;
+  reviewed?: string;
+  place?: string;
+  parent?: { href: string; label: string };
+  source?: { copy: string; label: string };
+  /** New developer launches: swap the resale-advisory wording in the shared template. */
+  launch?: { button: string; ctaEyebrow: string; footnote: string };
 };
 
 export const palmGuideSlugs: PalmGuideSlug[] = [
@@ -44,6 +54,8 @@ export const palmGuideSlugs: PalmGuideSlug[] = [
   "palm-jebel-ali-vs-palm-jumeirah",
   "sell-palm-jebel-ali-villa",
   "palm-jebel-ali-market-report-2026",
+  "palm-central-private-residences",
+  "palm-springs-nakheel",
 ];
 
 export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
@@ -228,6 +240,72 @@ export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
     whatsapp: "Hello Mark, please send me the current Palm Jebel Ali 2026 market brief and verified opportunities.",
     article: true,
   },
+  "palm-central-private-residences": {
+    slug: "palm-central-private-residences",
+    eyebrow: "Nakheel new launch · Palm Jebel Ali",
+    title: "Palm Central",
+    emphasis: "Private Residences.",
+    lede: "Nakheel's new release of Palm Central Private Residences on Frond D: beachfront apartments, townhouses and penthouses on Palm Jebel Ali. Paid EOIs are open now.",
+    description: "Palm Central Private Residences Frond D by Nakheel on Palm Jebel Ali: 1 to 5 bedroom apartments, townhouses and penthouses from AED 2.5M, payment plan and paid EOI.",
+    keywords: ["Palm Central Private Residences", "Palm Central Frond D", "Palm Central Palm Jebel Ali", "Palm Jebel Ali apartments", "Nakheel new launch"],
+    stats: [["Frond D", "new release"], ["AED 2.5M", "1 bedroom from*"], ["20%", "on booking*"], ["Oct 2030", "est. completion*"]],
+    summary: [
+      "Palm Central Private Residences - Frond D is Nakheel's newest release of beachfront homes on Palm Jebel Ali. The buildings rise in graceful steps so each home looks out to the coast, with landscaped gardens leading straight onto the beach.",
+      "The collection runs from one-bedroom apartments to five-bedroom residences, with four-bedroom townhouses at ground level and penthouses above. Nakheel has opened paid expressions of interest, and I can register yours and walk you through the price list and payment plan.",
+    ],
+    sections: [
+      { title: "The residences", copy: ["Floor-to-ceiling glazing and broad private terraces open every home to the sea. Select residences also include private garages and a maid's room."], points: ["1 and 2 bedroom apartments, and 2 bedroom with maid's room", "3, 4 and 5 bedroom residences", "4 bedroom townhouses with double-height living and gardens leading to the beach", "Penthouses with expansive terraces and sea views"] },
+      { title: "Amenities", copy: ["Residents share a resort-style deck between the buildings and the beach."], points: ["Infinity pool and private beach", "Padel court, beach volleyball and outdoor fitness zone", "Clubhouse, games room and gym with fitness studio", "Indoor and outdoor kids' play areas", "Outdoor BBQ, event lawn and lobby lounge"] },
+      { title: "Starting prices", copy: ["Nakheel's Frond D price list starts at AED 2.5 million for one bedroom, AED 4.4 million for two bedrooms, AED 5.4 million for two bedrooms with maid's room, AED 7.8 million for three bedrooms, AED 13.5 million for four bedrooms and AED 18.8 million for five bedrooms. Townhouses start at AED 14.3 million and penthouses at AED 35.2 million."] },
+      { title: "Payment plan", copy: ["All homes start with 20% on booking, and construction completion is estimated for October 2030.", "For one-bedroom to two-bedroom-with-maid apartments, 50% is paid in instalments from April 2027 to August 2029 and 30% at completion. For three-bedroom homes and larger, townhouses and penthouses, 40% is paid in instalments over the same period and 40% at completion."] },
+      { title: "Location", copy: ["Palm Central sits at the heart of Palm Jebel Ali, close to the island's community centre and mosque, sports and wellness centre and park. Nakheel lists it at 23 minutes from Bluewaters Island, 25 minutes from DWC Airport, 27 minutes from Mall of the Emirates and 28 minutes from Palm Jumeirah."] },
+    ],
+    advisorTitle: "How I help you buy at Palm Central",
+    advisorPoints: ["Choose the unit type and budget, then shortlist the best views and floors.", "Register your paid EOI early: Palm Jebel Ali releases move fast.", "Check the payment plan that applies to your unit type.", "Plan your cash flow to completion in October 2030.", "Compare with a Palm Jebel Ali villa if your budget allows."],
+    questions: [["Where is Palm Central Frond D?", "On Palm Jebel Ali, at the heart of the island, close to the community centre and mosque, sports and wellness centre and park."], ["What is the starting price?", "Nakheel's Frond D price list starts at AED 2.5 million for a one-bedroom apartment, rising to AED 35.2 million for a penthouse."], ["What is the payment plan?", "20% on booking. Apartments up to two bedrooms with maid's room pay 50% during construction and 30% at completion; larger homes pay 40% and 40%. Completion is estimated for October 2030."], ["How do I book?", "Nakheel has opened paid expressions of interest. Message me your unit type and budget and I will register your EOI and send the floor plans."]],
+    ctaTitle: "Register for Palm Central Frond D.",
+    ctaCopy: "Tell me the unit type, bedrooms and budget. I will send the floor plans and price list and register your paid EOI with Nakheel.",
+    whatsapp: "Hello Mark, I am interested in Palm Central Private Residences Frond D on Palm Jebel Ali. Please send me the floor plans, prices and EOI details.",
+    heroImage: "/pja/palm-central-frond-d.webp",
+    reviewed: "14 December 2026",
+    place: "Palm Jebel Ali",
+    parent: { href: "/new-launches", label: "New launches" },
+    source: { copy: "All project facts come from Nakheel: the Palm Central Private Residences project page, the Frond D brochure and the Frond D price list and payment plan. Prices are starting prices and can change; availability and the payment plan are confirmed by Nakheel at booking.", label: "Source: Nakheel · Palm Central Private Residences - Frond D" },
+    launch: { button: "Get prices & floor plans", ctaEyebrow: "Nakheel new launch", footnote: "*Starting prices and dates from Nakheel's current price list and payment plan. Subject to change and availability." },
+  },
+  "palm-springs-nakheel": {
+    slug: "palm-springs-nakheel",
+    eyebrow: "Nakheel new launch · Phase 2",
+    title: "Palm Springs",
+    emphasis: "by Nakheel.",
+    lede: "Nakheel's latest launch, 14 minutes from Palm Jebel Ali. Phase 1 sold out, and Phase 2 is open now for paid EOIs on Aliso townhouses and Rancho villas.",
+    description: "Palm Springs Phase 2 by Nakheel, 14 minutes from Palm Jebel Ali: 3 to 4 bed Aliso townhouses and 4 to 5 bed Rancho villas from AED 3.8M, 60/40 payment plan, paid EOI open.",
+    keywords: ["Palm Springs Nakheel", "Palm Springs Phase 2", "Palm Springs Dubai", "Palm Springs Jebel Ali", "Palm Springs townhouses", "Palm Springs villas"],
+    stats: [["Phase 2", "paid EOI open"], ["AED 3.8M", "townhouses from*"], ["60 / 40", "payment plan*"], ["14 min", "to Palm Jebel Ali"]],
+    summary: [
+      "Palm Springs is Nakheel's newest master community, 14 minutes from Palm Jebel Ali. Contemporary townhouses and villas sit around Canyon Park, a continuous green landscape of gardens, streams and waterways at the heart of the community.",
+      "Phase 1's 977 homes sold out at launch, worth AED 5.5 billion, as Nakheel announced on 22 November 2026. Phase 2 is now open for paid expressions of interest, and I can register yours and send the full price list and payment plan.",
+    ],
+    sections: [
+      { title: "The homes", copy: ["Two home families, both with private gardens."], points: ["Aliso townhouses: 3 and 4 bedrooms, with walkable streets to parks", "Rancho villas: 4 and 5 bedrooms, with gardens, courtyards and pools", "En-suite bedrooms in the villas", "Phase 2 clusters: Aliso Three to Aliso Seven and Rancho Three"] },
+      { title: "Lifestyle and amenities", copy: ["Everyday life is built around three destinations inside the community."], points: ["Canyon Park: sensory gardens, streams, ponds and small sandy beaches", "Thousand Palms Country Club: beach pool, kids' pools, splash pad, restaurants and gym", "Silver Spur Racquet Club: courts, gym and pool", "Schools, kids' play areas and event lawns", "Cycling and jogging tracks"] },
+      { title: "Starting prices", copy: ["Nakheel's Palm Springs price sheet starts at AED 3.8 million for a three-bedroom townhouse, AED 4.6 million for a four-bedroom townhouse (G+1) and AED 5.2 million for a four-bedroom townhouse (G+2). Villas start at AED 7.0 million for four bedrooms and AED 8.9 million for five bedrooms."] },
+      { title: "Payment plan", copy: ["10% on booking, then six instalments totalling 50% from April 2027 to May 2029, and 40% on handover in October 2030 (estimated construction completion)."] },
+      { title: "Location", copy: ["Nakheel lists Palm Springs at 14 minutes from Palm Jebel Ali, 20 minutes from Bluewaters Island, 23 minutes from Al Maktoum International Airport (DWC), 25 minutes from Palm Jumeirah and 30 minutes from Burj Al Arab."] },
+    ],
+    advisorTitle: "How I help you buy at Palm Springs",
+    advisorPoints: ["Decide townhouse or villa first, then pick your cluster.", "Register your paid EOI early: Phase 1 sold out at launch.", "Plan your cash flow: 60% before handover, 40% on handover.", "Choose a preferred unit and a back-up before allocation.", "Compare with Palm Jebel Ali if you want beachfront living."],
+    questions: [["Where is Palm Springs?", "In Jebel Ali, 14 minutes from Palm Jebel Ali and 23 minutes from Al Maktoum International Airport (DWC), according to Nakheel."], ["What is the starting price?", "Townhouses start at AED 3.8 million and villas at AED 7.0 million on Nakheel's price sheet."], ["What is the payment plan?", "10% on booking, 50% in instalments to May 2029 and 40% on handover, estimated for October 2030."], ["How do I book Phase 2?", "Nakheel has opened paid expressions of interest. Message me your preferred type, bedrooms and budget and I will register your EOI."]],
+    ctaTitle: "Register for Palm Springs Phase 2.",
+    ctaCopy: "Tell me townhouse or villa, bedrooms and budget. I will send the brochure and price list and register your paid EOI with Nakheel.",
+    whatsapp: "Hello Mark, I am interested in Palm Springs Phase 2 by Nakheel. Please send me the brochure, prices and EOI details.",
+    heroImage: "/palm-springs/rancho-villas-pool.webp",
+    reviewed: "14 December 2026",
+    place: "Jebel Ali",
+    parent: { href: "/new-launches", label: "New launches" },
+    source: { copy: "All project facts come from Nakheel: the Palm Springs project page and microsite, the Phase 2 brochure and the price list and payment plan. The Phase 1 sales figure is from Nakheel's announcement of 22 November 2026. Prices are starting prices and can change; availability is confirmed by Nakheel at booking.", label: "Source: Nakheel · Palm Springs Phase 2" },
+    launch: { button: "Get prices & brochure", ctaEyebrow: "Nakheel new launch", footnote: "*Starting prices and dates from Nakheel's current price list and payment plan. Subject to change and availability." },
+  },
 };
 
 /* Palm Jebel Ali hub = palmjebelali-resale.com (older, indexed). Guides that have a twin there
@@ -256,13 +334,13 @@ export function palmGuideMetadata(guide: PalmGuide): Metadata {
       siteName: SITE_NAME,
       type: guide.article ? "article" : "website",
       locale: "en_AE",
-      images: [{ url: "/frond-f-hero.jpg", alt: `${guide.title} ${guide.emphasis}` }],
+      images: [{ url: guide.heroImage ?? "/frond-f-hero.jpg", alt: `${guide.title} ${guide.emphasis}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${pageTitle} | ${SITE_NAME}`,
       description: guide.description,
-      images: ["/frond-f-hero.jpg"],
+      images: [guide.heroImage ?? "/frond-f-hero.jpg"],
     },
   };
 }
