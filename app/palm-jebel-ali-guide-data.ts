@@ -12,7 +12,9 @@ export type PalmGuideSlug =
   | "palm-jebel-ali-coral-collection"
   | "palm-jebel-ali-vs-palm-jumeirah"
   | "sell-palm-jebel-ali-villa"
-  | "palm-jebel-ali-market-report-2026";
+  | "palm-jebel-ali-market-report-2026"
+  | "palm-central-private-residences"
+  | "palm-springs-nakheel";
 
 export type PalmGuide = {
   slug: PalmGuideSlug;
@@ -33,6 +35,12 @@ export type PalmGuide = {
   ctaCopy: string;
   whatsapp: string;
   article?: boolean;
+  /** Optional overrides for guides that are not about the Frond F villas. */
+  heroImage?: string;
+  reviewed?: string;
+  place?: string;
+  parent?: { href: string; label: string };
+  source?: { copy: string; label: string };
 };
 
 export const palmGuideSlugs: PalmGuideSlug[] = [
@@ -44,6 +52,8 @@ export const palmGuideSlugs: PalmGuideSlug[] = [
   "palm-jebel-ali-vs-palm-jumeirah",
   "sell-palm-jebel-ali-villa",
   "palm-jebel-ali-market-report-2026",
+  "palm-central-private-residences",
+  "palm-springs-nakheel",
 ];
 
 export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
@@ -228,6 +238,67 @@ export const palmGuides: Record<PalmGuideSlug, PalmGuide> = {
     whatsapp: "Hello Mark, please send me the current Palm Jebel Ali 2026 market brief and verified opportunities.",
     article: true,
   },
+  "palm-central-private-residences": {
+    slug: "palm-central-private-residences",
+    eyebrow: "Palm Jebel Ali apartments & townhouses",
+    title: "Palm Central",
+    emphasis: "Private Residences.",
+    lede: "Beachfront apartments, townhouses and penthouses on the spine of Palm Jebel Ali, between Fronds M and N. Compare release prices, payment status and resale contracts before you commit.",
+    description: "Palm Central Private Residences on Palm Jebel Ali: 1 to 5 bedroom apartments, townhouses and penthouses by Nakheel. Launch prices, payment plan, amenities and resale guidance.",
+    keywords: ["Palm Central Private Residences", "Palm Central Palm Jebel Ali", "Palm Jebel Ali apartments", "Palm Central resale", "Palm Jebel Ali townhouse"],
+    stats: [["212", "homes in first release*"], ["222", "more homes, June 2026*"], ["AED 2.5M", "1 bedroom from*"], ["20 / 50 / 30", "launch payment plan*"]],
+    summary: [
+      "Palm Central Private Residences is Nakheel's collection of resort-style homes at the heart of Palm Jebel Ali, on the spine between Fronds M and N. The first release brought 212 homes across three stepped buildings, designed so the homes look out over the island, with direct beach access. A further 222 homes followed in June 2026.",
+      "For buyers who want to live on Palm Jebel Ali without the cost of a frond villa, it is the most accessible way in. Because both releases have been taken up, many of today's opportunities are resale contracts from original buyers, so the exact unit, amount paid and transfer conditions matter as much as the launch price.",
+    ],
+    sections: [
+      { title: "What Palm Central offers", copy: ["The mix runs from one-bedroom apartments to five-bedroom homes, with ground-floor duplex townhouses that open onto the amenities deck and beach, and penthouses with double-height living rooms, large private terraces and private pools. The three- and four-bedroom apartments have telescopic sliding doors onto private terraces."], points: ["1 to 4 bedroom apartments", "4 to 5 bedroom townhouses with private gardens", "5 bedroom penthouses with private pools", "Direct beach access and sea views from key units", "Next to a community centre and mosque, a sports and wellness centre, and a park"] },
+      { title: "Resort amenities", copy: ["The project briefing describes a resort-style deck between the buildings and the beach, with indoor and outdoor amenities for residents."], points: ["Infinity pool with jacuzzi and beach lounge", "Beach cinema, beach volleyball and event lawn", "Padel court, gym and fitness studio", "Indoor and outdoor kids' play areas and a games room", "Outdoor co-working, club lounge and multi-purpose room", "Private garages"] },
+      { title: "Launch prices and payment plan", copy: ["Nakheel's first-release price list showed starting prices of AED 2.5 million for one bedroom, AED 4.26 million for two bedrooms, AED 7.51 million for three bedrooms, AED 12.62 million for four bedrooms, AED 17.58 million for five bedrooms, AED 14.18 million for townhouses and AED 31.81 million for penthouses.", "The first-release schedule asked for 20% on booking, 50% in instalments during construction and 30% at estimated construction completion in August 2029. Later releases can carry different prices and dates, so every unit must be checked against its own SPA."] },
+      { title: "Buying a Palm Central resale", copy: ["A resale is judged on more than the premium. Compare the original price, the amount already paid, the next instalments and the seller's asking position on the same exact unit, floor and view.", "We verify the contract and payment statement, confirm transfer eligibility with the developer process and build one clear calculation of the cash you need now and at completion."], points: ["Building, floor, view and terrace size", "Original price versus asking price", "Amount paid and remaining instalments", "Developer NOC and transfer costs", "Comparable resales in the same building"] },
+    ],
+    advisorTitle: "How I compare Palm Central units",
+    advisorPoints: ["Start with the exact building, floor and view, not the brochure render.", "Translate every offer into cash needed now and at completion.", "Compare against other resales in the same release before agreeing a premium.", "Check the SPA, payment record and transfer conditions first.", "Keep a frond-villa alternative in view if your budget allows."],
+    questions: [["Where is Palm Central on Palm Jebel Ali?", "It sits on the spine of the island between Fronds M and N, next to a community centre and mosque, a sports and wellness centre, and a park."], ["What is the starting price?", "Nakheel's first-release price list started at AED 2.5 million for a one-bedroom apartment. Current resale prices depend on the unit, amount paid and seller, and must be confirmed at the time of enquiry."], ["When is completion?", "The first-release payment plan showed estimated construction completion in August 2029. Developer timelines can change and later releases may differ."], ["Can I still buy at Palm Central?", "Yes, through resale contracts from original buyers or any new developer release. Each unit's transfer eligibility must be confirmed before you commit."]],
+    ctaTitle: "Get the current Palm Central options.",
+    ctaCopy: "Tell me the bedroom count, budget and preferred view. I will come back with verified resale and release options, side by side.",
+    whatsapp: "Hello Mark, I am interested in Palm Central Private Residences on Palm Jebel Ali. Please send me the current resale and release options.",
+    heroImage: "/pja/palm-central-beach.webp",
+    reviewed: "13 December 2026",
+    place: "Palm Jebel Ali",
+    source: { copy: "Project facts come from Nakheel's Palm Central Private Residences brochure, project briefing and first-release price list and payment plan, and the 222-home release from Nakheel's June 2026 announcement. Market commentary is Mark Darsy's advisory view. Exact availability, price, area, schedule and transfer terms must be reconfirmed for each unit.", label: "Source: Nakheel, Palm Central Private Residences broker materials" },
+  },
+  "palm-springs-nakheel": {
+    slug: "palm-springs-nakheel",
+    eyebrow: "Nakheel townhouses & villas",
+    title: "Palm Springs",
+    emphasis: "by Nakheel.",
+    lede: "Nakheel's new townhouse and villa community beside Palm Jebel Ali. The first release of 977 homes sold out at launch, so here is how to buy a resale or get ready for the next release.",
+    description: "Palm Springs by Nakheel next to Palm Jebel Ali: Aliso townhouses and Rancho villas, launch prices from AED 3.8M, 60/40 payment plan, sell-out and resale guidance.",
+    keywords: ["Palm Springs Nakheel", "Palm Springs Dubai", "Palm Springs Jebel Ali", "Palm Springs townhouses", "Palm Springs resale"],
+    stats: [["977", "homes sold at launch"], ["AED 5.5bn", "first-release sales"], ["AED 3.8M", "townhouses from*"], ["60 / 40", "launch payment plan*"]],
+    summary: [
+      "Palm Springs is a new master-planned community by Nakheel on the mainland at Jebel Ali, right beside Palm Jebel Ali. It brings Aliso townhouses and Rancho villas set among parks and open space, with more than 35 km of walking, jogging and cycling routes planned.",
+      "All 977 homes in the first release sold at launch, worth AED 5.5 billion, as Nakheel announced on 22 November 2026. For most buyers the routes in now are a resale contract from an original purchaser or a place in line for the next release, and both need careful checking of the exact unit and payment position.",
+    ],
+    sections: [
+      { title: "The homes", copy: ["The first release combined two home families. Aliso townhouses suit buyers who want a family home with a garden at a lower entry price, while Rancho villas offer more space and larger plots."], points: ["Aliso townhouses: 3 and 4 bedrooms", "Rancho villas: 4 and 5 bedrooms", "Private gardens and parking", "Parks, schools and community facilities planned", "35 km+ of walking, jogging and cycling routes"] },
+      { title: "Launch prices and payment plan", copy: ["Nakheel's launch material showed Aliso townhouses from AED 3.8 million. Published launch factsheets showed four-bedroom townhouses from AED 4.6 million, four-bedroom Rancho villas from AED 7.0 million and five-bedroom villas from AED 8.9 million.", "The launch plan was 60/40: 10% on booking, 50% in instalments during construction and 40% on handover, with construction completion estimated for October 2030. Treat these as launch references, not current prices."] },
+      { title: "Buying a Palm Springs resale", copy: ["With the first release sold out, resale contracts are where most early choice now sits. A fair comparison looks at the exact cluster, plot and type, the original price, how much has been paid and the next instalment dates.", "We verify the SPA and payment statement, confirm the developer's transfer rules for the unit and lay out the total cash needed before you agree a premium."], points: ["Cluster, plot size and position", "Original price versus asking premium", "Amount paid and remaining instalments", "Developer NOC and transfer costs", "Comparable resales of the same type"] },
+      { title: "Palm Springs or Palm Jebel Ali?", copy: ["Palm Springs gives you a newer family community next to the Palm at a far lower entry point. A Palm Jebel Ali frond villa gives you private beachfront on the island itself. Many buyers compare both before deciding, and I can set them side by side on the same cash-flow basis."] },
+    ],
+    advisorTitle: "How I approach Palm Springs",
+    advisorPoints: ["Decide townhouse or villa first, then compare clusters and plots.", "Price the premium against the amount already paid, not the headline.", "Check transfer eligibility before paying any deposit.", "Register early interest for the next release as a second route.", "Compare with Palm Jebel Ali and other Nakheel villa communities on one basis."],
+    questions: [["Where is Palm Springs?", "On the mainland at Jebel Ali, right beside Palm Jebel Ali, developed by Nakheel."], ["Is Palm Springs sold out?", "Nakheel announced that all 977 homes in the first release sold at launch. Further releases and resale contracts from original buyers are the current routes in."], ["What did Palm Springs cost at launch?", "Launch material showed Aliso townhouses from AED 3.8 million and five-bedroom Rancho villas from AED 8.9 million. Resale prices today depend on the unit and must be confirmed individually."], ["What was the payment plan?", "The launch plan was 60/40, with 10% on booking and construction completion estimated for October 2030. Each SPA must be checked, as terms can vary."]],
+    ctaTitle: "Find a Palm Springs home after the sell-out.",
+    ctaCopy: "Tell me townhouse or villa, bedrooms and budget. I will send verified resale options and keep you first in line for the next release.",
+    whatsapp: "Hello Mark, I am interested in Palm Springs by Nakheel. Please send me resale options and let me know about the next release.",
+    heroImage: "/dubai-coast-satellite.webp",
+    reviewed: "13 December 2026",
+    place: "Jebel Ali",
+    parent: { href: "/new-launches", label: "New launches" },
+    source: { copy: "Sales figures come from Nakheel's announcement of 22 November 2026, as reported by Gulf News. Launch prices and payment plan come from Nakheel launch material and published launch factsheets. Market commentary is Mark Darsy's advisory view. Exact availability, price, area, schedule and transfer terms must be reconfirmed for each unit.", label: "Source: Nakheel announcement, 22 November 2026 · Gulf News" },
+  },
 };
 
 /* Palm Jebel Ali hub = palmjebelali-resale.com (older, indexed). Guides that have a twin there
@@ -256,13 +327,13 @@ export function palmGuideMetadata(guide: PalmGuide): Metadata {
       siteName: SITE_NAME,
       type: guide.article ? "article" : "website",
       locale: "en_AE",
-      images: [{ url: "/frond-f-hero.jpg", alt: `${guide.title} ${guide.emphasis}` }],
+      images: [{ url: guide.heroImage ?? "/frond-f-hero.jpg", alt: `${guide.title} ${guide.emphasis}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${pageTitle} | ${SITE_NAME}`,
       description: guide.description,
-      images: ["/frond-f-hero.jpg"],
+      images: [guide.heroImage ?? "/frond-f-hero.jpg"],
     },
   };
 }

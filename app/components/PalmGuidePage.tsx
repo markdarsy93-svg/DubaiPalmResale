@@ -16,6 +16,8 @@ const relatedOrder: PalmGuideSlug[] = [
   "palm-jebel-ali-vs-palm-jumeirah",
   "sell-palm-jebel-ali-villa",
   "palm-jebel-ali-market-report-2026",
+  "palm-central-private-residences",
+  "palm-springs-nakheel",
 ];
 
 function whatsappHref(message: string) {
@@ -24,6 +26,8 @@ function whatsappHref(message: string) {
 
 export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
   const path = `/${guide.slug}`;
+  const parent = guide.parent ?? { href: "/palm-jebel-ali-villas-for-sale", label: "Palm Jebel Ali villas for sale" };
+  const isPillar = guide.slug === "palm-jebel-ali-villas-for-sale";
   const related = relatedOrder.filter((slug) => slug !== guide.slug).slice(0, 4).map((slug) => palmGuides[slug]);
   const structuredData = {
     "@context": "https://schema.org",
@@ -35,11 +39,11 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         name: `${guide.title} ${guide.emphasis}`,
         headline: guide.article ? `${guide.title} ${guide.emphasis}` : undefined,
         description: guide.description,
-        dateModified: PALM_MODIFIED,
+        dateModified: guide.reviewed ? "2026-12-13" : PALM_MODIFIED,
         datePublished: guide.article ? PALM_MODIFIED : undefined,
         inLanguage: "en-AE",
         isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
-        about: { "@type": "Place", name: "Palm Jebel Ali", containedInPlace: { "@type": "City", name: "Dubai" } },
+        about: { "@type": "Place", name: guide.place ?? "Palm Jebel Ali", containedInPlace: { "@type": "City", name: "Dubai" } },
         author: guide.article ? { "@type": "Person", name: "Mark Darsy", jobTitle: "Senior Property Consultant · Dubai Villa Specialist" } : undefined,
         publisher: guide.article ? { "@type": "Organization", name: SITE_NAME, url: SITE_URL } : undefined,
       },
@@ -47,8 +51,8 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Palm Jebel Ali villas for sale", item: `${SITE_URL}/palm-jebel-ali-villas-for-sale` },
-          ...(guide.slug === "palm-jebel-ali-villas-for-sale" ? [] : [{ "@type": "ListItem", position: 3, name: `${guide.title} ${guide.emphasis}`, item: `${SITE_URL}${path}` }]),
+          { "@type": "ListItem", position: 2, name: parent.label, item: `${SITE_URL}${parent.href}` },
+          ...(isPillar ? [] : [{ "@type": "ListItem", position: 3, name: `${guide.title} ${guide.emphasis}`, item: `${SITE_URL}${path}` }]),
         ],
       },
       {
@@ -66,13 +70,13 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
   return <main className="palmGuide">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
 
-    <section className="palmGuideHero">
+    <section className="palmGuideHero" style={guide.heroImage ? { backgroundImage: `url("${guide.heroImage}")` } : undefined}>
       <div className="palmGuideShade" />
       <SiteHeader />
       <div className="shell palmGuideHeroBody">
         <nav className="palmBreadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span>
-          {guide.slug !== "palm-jebel-ali-villas-for-sale" && <><Link href="/palm-jebel-ali-villas-for-sale">Palm Jebel Ali</Link><span>/</span></>}
+          {!isPillar && <><Link href={parent.href}>{guide.parent ? parent.label : "Palm Jebel Ali"}</Link><span>/</span></>}
           <b>{guide.title.replace("Palm Jebel Ali", "Guide")}</b>
         </nav>
         <p className="eyebrow light">{guide.eyebrow}</p>
@@ -82,7 +86,7 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
           <a className="button gold" href={whatsappHref(guide.whatsapp)}>Request a private comparison </a>
           <a className="button ghost" href="#guide">Read the guide </a>
         </div>
-        <small className="reviewed">Reviewed {PALM_REVIEWED} · Dubai, UAE</small>
+        <small className="reviewed">Reviewed {guide.reviewed ?? PALM_REVIEWED} · Dubai, UAE</small>
       </div>
       <div className="shell palmGuideStats">
         {guide.stats.map(([value, label]) => <span key={`${value}-${label}`}><b>{value}</b>{label}</span>)}
@@ -136,8 +140,8 @@ export function PalmGuidePage({ guide }: { guide: PalmGuide }) {
       <div className="shell">
         <div><p className="eyebrow light">Facts, interpretation, verification</p><h2>Source-led.<br /><em>Unit-specific.</em></h2></div>
         <div>
-          <p>Official destination and Frond F facts are referenced from Nakheel’s 20 August 2026 release and supplied developer material. Market commentary is Mark Darsy’s advisory interpretation. Exact availability, price, area, schedule and transfer terms must be reconfirmed for the selected villa.</p>
-          <small>Source: Nakheel official release · 20 August 2026</small>
+          <p>{guide.source?.copy ?? "Official destination and Frond F facts are referenced from Nakheel’s 20 August 2026 release and supplied developer material. Market commentary is Mark Darsy’s advisory interpretation. Exact availability, price, area, schedule and transfer terms must be reconfirmed for the selected villa."}</p>
+          <small>{guide.source?.label ?? "Source: Nakheel official release · 20 August 2026"}</small>
           <small>*Launch figures are historical release references, not an offer or guarantee of present availability.</small>
         </div>
       </div>
