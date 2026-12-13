@@ -10,7 +10,7 @@ type FrondInfo = { title: string; copy: string; href?: string; cta?: string };
 
 function frondInfo(letter: string): FrondInfo {
   if (letter === "F") return { title: "Frond F", copy: "Nakheel's Frond F release. Beach Collection villas start from AED 29.34M and Coral Collection villas from AED 47.9M on Nakheel's price list, with 20% down and completion estimated for January 2030.", href: "/palm-jebel-ali-frond-f", cta: "Explore Frond F" };
-  if (letter === "M" || letter === "N") return { title: `Frond ${letter}`, copy: `Next to Palm Central Private Residences on the spine between Fronds M and N: 212 homes in three stepped buildings, from AED 2.5M (1 bedroom) to AED 31.81M (penthouse) on Nakheel's price list, with completion estimated for August 2029.`, href: "/palm-central-private-residences", cta: "Palm Central guide" };
+  if (letter === "M" || letter === "N") return { title: `Frond ${letter}`, copy: `Next to Palm Central Private Residences on the spine between Fronds M and N: 212 homes in three stepped buildings, from AED 2.5M (1 bedroom) to AED 31.81M (penthouse) on Nakheel's price list, with completion estimated for August 2029.`, href: "/palm-jebel-ali-resale", cta: "Resale guide" };
   if (letter === "E") return { title: "Frond E", copy: "Beachfront villas on the inner fronds. Ask Mark for current resale and assignment options, with the amount paid and remaining instalments.", href: "/palm-jebel-ali-villas-for-sale", cta: "Palm Jebel Ali villas" };
   return { title: `Frond ${letter}`, copy: `Resale and assignment villas on Frond ${letter}. Mark compares position, plot, amount paid and handover stage before you decide.`, href: "/palm-jebel-ali-resale", cta: "Resale guide" };
 }
