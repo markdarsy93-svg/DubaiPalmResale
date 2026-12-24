@@ -8,7 +8,7 @@ import WhyDubai from "./components/WhyDubai";
 import CinematicHero from "./components/CinematicHero";
 import EnquiryForm from "./components/EnquiryForm";
 import PalmFocus from "./components/PalmFocus";
-import NakheelMap3D from "./components/NakheelMap3D";
+import VillaMap3D from "./components/VillaMap3D";
 import BrandFilm from "./components/BrandFilm";
 import CommunityCards from "./components/CommunityCards";
 import StockBento from "./components/StockBento";
@@ -111,7 +111,7 @@ export default function Home() {
     <PalmExplorer />
     <PalmMasterplan />
     <PalmFocus />
-    <NakheelMap3D />
+    <VillaMap3D />
     <DldTransactions />
     <LuxurySales compact />
     <WhyDubai />

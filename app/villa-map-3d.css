@@ -1,0 +1,4 @@
+/* 3D map of the villa communities */
+.vm3{padding-bottom:0}
+.vm3Frame{position:relative;height:clamp(520px,82vh,860px);margin-top:44px;overflow:hidden;background:#cfdfe8;--m3d-gold:#8f7343}
+.vm3Frame>img{width:100%;height:100%;object-fit:cover;display:block}
